@@ -6,7 +6,11 @@ $inputFile = Join-Path $root "checkpoints/J80_Shocks_02.blend"
 $script = Join-Path $root "source/final01/final.py"
 & $Blender -b $inputFile -t 8 --python-exit-code 1 -P $script
 if ($LASTEXITCODE -ne 0) { throw "Blender build failed." }
-$built = Join-Path $root "source/final01/output/J80_Chassis_Complete_01.blend"
+$built = Join-Path $root "source/final01/output/J80_Chassis_Complete_02.blend"
 & $Blender -b $built -t 8 --python-exit-code 1 -P (Join-Path $root "source/final01/audit.py")
 if ($LASTEXITCODE -ne 0) { throw "Blender audit failed." }
-Write-Host "Rebuilt model at $built. Compare before replacing the tracked model."
+& python (Join-Path $root "source/kinematics.py")
+if ($LASTEXITCODE -ne 0) { throw "Pose solve failed. Install numpy and scipy." }
+& $Blender -b $built -t 8 --python-exit-code 1 -P (Join-Path $root "source/screen.py")
+if ($LASTEXITCODE -ne 0) { throw "Travel screen failed." }
+Write-Host "Rebuilt and checked $built."

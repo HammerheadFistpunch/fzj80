@@ -4,7 +4,7 @@ from pathlib import Path
 o=[o for o in bpy.context.scene.objects if o.type=='MESH' and not o.hide_render]
 t={i:BVHTree.FromPolygons([i.matrix_world@v.co for v in i.data.vertices],[p.vertices[:] for p in i.data.polygons]) for i in o}
 def select(st):return [i for i in o if i.name.startswith(st)]
-groups=[(('F Pinion','F Third','F Carrier'),('01 Panhard','02 Tie rod','03 Drag','Front stabilizer')), (('08 LH swept','08 RH swept','08 LH relay','08 RH relay'),('LH forward','RH forward','LH aft','RH aft','01 Panhard','F LH welded','F RH welded')), (('Front LH shock reservoir','Front RH shock reservoir','Front LH shock dust','Front RH shock dust'),('07 Coil','F LH','F RH','09 Panhard','Front stabilizer','02 Tie rod','03 Drag'))]
+groups=[(('F Pinion','F Third','F Carrier'),('01 Panhard','02 Tie rod','05 Drag','Front stabilizer')), (('08 LH knuckle swept','08 RH knuckle swept','08 LH knuckle relay','08 RH knuckle relay'),('LH forward','RH forward','LH aft','RH aft','01 Panhard','F LH welded','F RH welded')), (('Front LH shock reservoir','Front RH shock reservoir','Front LH shock dust','Front RH shock dust'),('07 Coil','F LH','F RH','09 Panhard','Front stabilizer','02 Tie rod','05 Drag'))]
 for a,b in groups:
  for i in select(a):
   hits=[j.name for j in select(b) if t[i].overlap(t[j])]

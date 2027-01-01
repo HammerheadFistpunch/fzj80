@@ -171,6 +171,18 @@ for o in list(scene.objects):
   elif ' rear ' in o.name:o.location.z-=.036
   elif 'relay horn' in o.name:worldmap(o,lambda p:(K@p).lerp(p,max(0,min(1,(-p.y-1.735)/.12))))
   elif ' front ' not in o.name:o.matrix_world=K@o.matrix_world
+# Restore the measured 29-inch span without moving wheel centers or frame.
+# Both estimated axle bores shift together. Keep the crown and welded feet put.
+bpy.context.view_layer.update()
+shift = -.003009156
+for o in list(scene.objects):
+ if o.type!='MESH':continue
+ if o.name.startswith(('LH forward ','RH forward ','LH aft ','RH aft ')):
+  o.matrix_world=Matrix.Translation(Y*shift)@o.matrix_world
+ elif ' | forged leading arm' in o.name:
+  worldmap(o,lambda p:p+Y*shift*max(0,min(1,(-p.y-1)/.50)))
+ elif o.name.startswith(('F LH radius clevis cheek','F RH radius clevis cheek')):
+  worldmap(o,lambda p:p+Y*shift*max(0,min(1,(.108-p.z)/.022)))
 # remove bent ends and replace with collinear forged ends.
 for o in list(scene.objects):
  if o.name.startswith('02 Tie rod '):
@@ -182,6 +194,34 @@ for s in [-1,1]:
  p=V((s*602,-1514.2,75));v=X*-s
  rod('straight forged end',p,p+v*117,12.7,metal,48)
  for t in range(90,106,2):cyl('end thread',p+v*t,v,13.55,1,bush,32)
+# Increase estimated steering lever lengths only at the ends. Keep the
+# kingpins, hub centers, gear, pitman and steering damper fixed.
+rear_shift=50.0
+front_shift=-63.0
+def ramp(x):return max(0,min(1,x))
+bpy.context.view_layer.update()
+for o in scene.objects:
+ if o.type!='MESH':continue
+ n=o.name
+ if ' | forged leading arm' in n:
+  # Keep the forged section, set the rise behind the steering sweep.
+  def relief(p):
+   a=ramp((p.y+1.570)/.135)
+   b=ramp((-p.y-1.110)/.245)
+   return p-Z*(.056*a*a*(3-2*a)*b*b*(3-2*b))
+  worldmap(o,relief)
+ if n.startswith(('02 Tie rod clamp','02 Tie rod pinch','02 Tie rod split sleeve')):
+  o.matrix_world=around(V((0,-1.5142,.075)),Matrix.Rotation(pi,4,'X'))@o.matrix_world
+ if n.startswith('02 Tie rod ') or (n.startswith('08 ') and ' knuckle rear ' in n):
+  o.matrix_world=Matrix.Translation(Y*(rear_shift*.001))@o.matrix_world
+ elif 'knuckle swept steering arm' in n:
+  worldmap(o,lambda p:p+Y*(rear_shift*.001*ramp((p.y+1.65)/.108)))
+ elif 'knuckle relay horn' in n:
+  worldmap(o,lambda p:p+Y*(front_shift*.001*ramp((-p.y-1.742)/.104)))
+ elif 'knuckle front ' in n or n.startswith('05 Drag link RH relay'):
+  o.matrix_world=Matrix.Translation(Y*(front_shift*.001))@o.matrix_world
+ elif n.startswith('05 Drag link ') and not ('pitman' in n or 'damper' in n):
+  worldmap(o,lambda p:p+Y*(front_shift*.001*ramp((.41043-p.x)/1.02643)))
 # shock geometry from shock02 refit by rerunning front portion; all existing front shock objects removed.
 for o in list(scene.objects):
  if o.name.startswith(('Front LH shock','Front RH shock')):bpy.data.objects.remove(o,do_unlink=True)
@@ -333,7 +373,7 @@ for s in [-1,1]:
   collar('link cushion',e+Z*j*12,Z,14,12,rub);ring('link cup',e+Z*j*19,Z,6.7,16,2,light)
  fast('end stem',e,Z,6.5,21)
  # path from outer tip to pivot, then centre arch clears nose
- pts=[e,V((s*327,-1388,150)),V((s*396,fy+70,fz)),c,V((s*332,fy,fz)),V((s*285,fy+55,fz+66)),V((s*142,fy+74,fz+77)),V((s*45,fy+74,fz+77))]
+ pts=[e,V((s*327,-1388,150)),V((s*440,fy+76,fz)),V((s*450,fy,fz)),V((s*361,fy,fz)),V((s*334,fy,fz)),V((s*285,fy+55,fz+66)),V((s*142,fy+74,fz+77)),V((s*45,fy+74,fz+77))]
  if s<0:fpath+=pts
  else:fpath+=pts[::-1]
 bend('28mm bar',fpath,14,metal)
@@ -345,9 +385,9 @@ rpath=[]
 for s in [-1,1]:
  c=rear((s*434,1254,34.25))
  barclamp(c,12.5,37,-(R.to_3x3()@Z),68)
- e=V((s*565.616,1090,155));q=V((s*565.616,1030,280.183))
- ring('bar end eye',e,Z,7,17,11,metal);linkstem(e,q)
- pts=[e,V((s*560,1145,155)),V((s*548,1207,155)),V((s*525,1248,105)),V((s*496,c.y+13,c.z)),c,V((s*382,c.y,c.z)),V((s*260,c.y+85,c.z)),V((s*45,c.y+85,c.z))]
+ e=V((s*636,946,65));q=V((s*565.616,1030,280.183))
+ ring('bar end eye',e,(q-e).normalized(),7,17,11,metal);linkstem(e,q)
+ pts=[e,V((s*640,980,144)),V((s*628,1065,177)),V((s*569,1180,190)),V((s*563,1285,139)),V((s*542,c.y+9,c.z)),V((s*477,c.y,c.z)),V((s*386,c.y,c.z)),V((s*260,c.y+105,c.z-32)),V((s*45,c.y+105,c.z-32))]
  if s<0:rpath+=pts
  else:rpath+=pts[::-1]
 bend('25mm bar',rpath,12.5,metal)
@@ -365,12 +405,13 @@ for s,side in [(-1,'RH'),(1,'LH')]:
  d=ctr('08 '+side+' knuckle upper outer race')-ctr('08 '+side+' knuckle lower outer race')
  print(side,'caster',math.degrees(math.atan2(d.y,d.z)),'sai',math.degrees(math.atan2(-s*d.x,d.z)))
 d=ctr('F Pinion nut')-ctr('F Pinion seal');print('front pinion nose up',math.degrees(math.atan2(d.z,d.y)))
-view('FrontUnder',(0,-.45,-1.14),(0,-1.53,.105),1.83,1650,950)
-view('RearUnder',(0,.21,-1.28),(0,1.16,.12),1.82,1650,950)
-cam=view('Front',(-1.66,-.48,-.56),(0,-1.53,.245),1.96,1720,950)
-viewport((0,-1.53,.245),1.32,cam)
+if '--quick' not in sys.argv:
+ view('FrontUnder',(0,-.45,-1.14),(0,-1.53,.105),1.83,1650,950)
+ view('RearUnder',(0,.21,-1.28),(0,1.16,.12),1.82,1650,950)
+ cam=view('Front',(-1.66,-.48,-.56),(0,-1.53,.245),1.96,1720,950)
+ viewport((0,-1.53,.245),1.32,cam)
 scene.render.filepath='//Front.png'
-bpy.ops.wm.save_as_mainfile(filepath=str(O/'J80_Chassis_Complete_01.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(O/'J80_Chassis_Complete_02.blend'),compress=True)
 
 
 

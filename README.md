@@ -1,6 +1,6 @@
 # J80 chassis engineering reference
 
-**Status:** visual chassis baseline, paused 2026-12-31. No new standalone BeamNG vehicle has been built yet. This repository is intended to become the source of truth for the independently developed J80 chassis, leading to a standalone rolling test vehicle and eventually a complete J80 mod.
+**Complete 02** is the current geometry trial. See the [kinematics audit](docs/KINEMATICS.md) for design changes, known limits and verification. Use the rebuild below to produce the updated assembly from the pinned checkpoint. The handoff documents describe Complete 01.
 
 ## Start here
 
@@ -8,14 +8,15 @@
 - [Build and test roadmap](docs/BUILD_AND_TEST.md): what to do next and how to translate into JBeam.
 - [Source and reference map](docs/SOURCES.md): exact revision sequence, rebuild instructions and local inputs.
 - [Current design points](data/current_design_points_mm.csv): 74 design-coordinate rows in mm, with provenance; not all directly measured from the mesh.
-- [Measured model geometry](validation/current_mesh_measurements.json): independently extracted from the saved Blender file, not from a real truck.
+- [Current steering, arm and axle screen](validation/screen.json) and [motion results](validation/kinematics.csv)
+- [Complete 01 measured model geometry](validation/current_mesh_measurements.json): independently extracted from the saved Blender file, not from a real truck.
 - [Damper lengths](data/shock_lengths_mm.json): current combined front and rear measurements.
-- [Object inventory](validation/mesh_inventory.csv): names, collections, centroids and bounds.
-- [Latest model preview](previews/Front.png).
+- [Complete 01 object inventory](validation/mesh_inventory.csv): names, collections, centroids and bounds.
+- [Complete 01 preview](previews/Front.png).
 
 ## Primary editable asset
 
-Open **models/J80_Chassis_Complete_01.blend** using Blender 4.5 LTS (checked with 4.5.9). No linked external image files were found. The scene is a visual assembly, not a simulation-ready rig and not a fabrication-certified CAD model. The assembly has 1,582 mesh objects, including two hidden mesh objects. Avoid exporting every visual detail into JBeam.
+Build and open **source/final01/output/J80_Chassis_Complete_02.blend** using Blender 4.5 LTS (checked with 4.5.9). No linked external image files were found. The scene is a visual assembly, not a simulation-ready rig and not a fabrication-certified CAD model. The assembly has 1,582 mesh objects, including two hidden mesh objects. Avoid exporting every visual detail into JBeam.
 
 The canonical coordinate frame is X positive toward vehicle left, Y increasing toward the rear, Z up. Blender is in metres; the engineering tables are in mm. Origin Y=0 is the F/f body-mount station, and Z=0 is Toyota's imaginary standard line, not the ground. Axle centerlines are Y=-1693.2 and +1156.8 mm, both Z=94 mm. Wheelbase = 2850 mm.
 
@@ -23,7 +24,7 @@ The canonical coordinate frame is X positive toward vehicle left, Y increasing t
 
 | Folder | Purpose |
 |---|---|
-| models/ | Current authoritative visual assembly; edits start here |
+| models/ | Archived Complete 01 baseline. Use the generator for Complete 02 |
 | checkpoints/ | One prior combined model required to reproduce the final stage |
 | source/ | Selected procedural Blender generators, inspections and verification scripts |
 | data/ | Current design points and shock lengths; prior tables clearly separated |
@@ -41,4 +42,4 @@ From the repository folder on Windows, with Blender 4.5 installed:
 
 If Blender is elsewhere, add -Blender followed by the full executable path. The script uses the saved pre-final checkpoint and writes to ignored source/final01/output/. It does not overwrite the tracked model. Inspect the result before replacing the authoritative model. This is an incremental repro path, not a claim that all predecessors have been rebuilt from scratch.
 
-The repository contains no copied BeamNG game archive, old mod, factory service manual, or third-party reference photos. Obtain local inputs separately and review their redistribution permissions before publishing. No remote repository was created and no license was chosen on your behalf.
+The repository contains no copied BeamNG game archive, old mod, factory service manual, or third-party reference photos. Obtain local inputs separately and review their redistribution permissions before publishing.

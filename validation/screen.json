@@ -1,0 +1,25 @@
+{
+  "pinions_deg": [
+    4.000055439708452,
+    3.999916041801451
+  ],
+  "meshes": 1580,
+  "LH": {
+    "span": 736.6016057361744,
+    "spacing": 185.73602283408206,
+    "caster": 3.999955544252452,
+    "sai": 12.999903085558525
+  },
+  "RH": {
+    "span": 736.6016158344706,
+    "spacing": 185.73602283408206,
+    "caster": 3.999846357492231,
+    "sai": 12.999958661710966
+  },
+  "F_wms": 1612.900146484375,
+  "R_wms": 1612.900146484375,
+  "tie_axis_max_mm": 0.0,
+  "steer_contacts": {},
+  "lever_contacts": {},
+  "scope": "Static steering sweep versus axle, stabilizer, track rod, coils, shocks, arms. Rotating bars versus axle-fixed parts only. No tires, moving shock envelopes or combined motions."
+}
