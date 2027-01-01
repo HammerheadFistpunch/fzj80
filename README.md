@@ -1,8 +1,8 @@
 # J80 chassis engineering reference
 
-**Complete 05** is the current geometry trial. See the [kinematics audit](docs/KINEMATICS.md) for design changes, known limits and verification. Use the rebuild below to produce the updated assembly from the pinned checkpoint. The handoff documents describe Complete 01.
+**Complete 07** includes the steering rebuild and [inclined swivel openings and wipers](docs/SWIVEL_07.md). Read the [caster and steering notes](docs/STEERING_06.md) and [frame-by-frame tie rod coordinates](validation/tie_path_mm.csv). The [suspension audit](docs/KINEMATICS.md) describes Complete 05. The handoff describes Complete 01.
 
-**Open steering issue.** The rearward front tie rod intersects the restored radius arms. See the steering contacts in `validation/screen.json`. The front stabilizer now pins directly to the axle and passes below the projected pinion line.
+The tie rod clears both radius arm bodies in the sampled poses. The unchanged front stabilizer, pinion assembly and locker cover still intersect the rod. See `validation/screen.json`.
 
 ## Start here
 
@@ -18,7 +18,7 @@
 
 ## Primary editable asset
 
-Build and open **source/final01/output/J80_Chassis_Complete_05.blend** using Blender 4.5 LTS (checked with 4.5.9). No linked external image files were found. The scene is a visual assembly, not a simulation-ready rig and not a fabrication-certified CAD model. The assembly has 1,596 visible mesh objects. Avoid exporting every visual detail into JBeam.
+Build and open **source/final01/output/J80_Chassis_Complete_07.blend** using Blender 4.5 LTS (checked with 4.5.9). No linked external image files were found. The scene is a visual assembly, not a simulation-ready rig and not a fabrication-certified CAD model. Scrub frames 1 through 141 for right to left steering at ride height. Frame 71 is straight ahead. Avoid exporting every visual detail into JBeam.
 
 The canonical coordinate frame is X positive toward vehicle left, Y increasing toward the rear, Z up. Blender is in metres; the engineering tables are in mm. Origin Y=0 is the F/f body-mount station, and Z=0 is Toyota's imaginary standard line, not the ground. Axle centerlines are Y=-1693.2 and +1156.8 mm, both Z=94 mm. Wheelbase = 2850 mm.
 
@@ -26,7 +26,7 @@ The canonical coordinate frame is X positive toward vehicle left, Y increasing t
 
 | Folder | Purpose |
 |---|---|
-| models/ | Archived Complete 01 baseline. Use the generator for Complete 05 |
+| models/ | Archived Complete 01 baseline. Use the generator for Complete 07 |
 | checkpoints/ | One prior combined model required to reproduce the final stage |
 | source/ | Selected procedural Blender generators, inspections and verification scripts |
 | data/ | Current design points and shock lengths; prior tables clearly separated |
@@ -38,7 +38,7 @@ Do not overwrite the current design table from a historical table. When changing
 
 ## Quick rebuild
 
-From the repository folder on Windows, with Blender 4.5 installed:
+From the repository folder on Windows, with Blender 4.5 and Python with NumPy and SciPy installed
 
     powershell -ExecutionPolicy Bypass -File .\rebuild-final.ps1
 

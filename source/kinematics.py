@@ -108,7 +108,10 @@ def steering(R,m,sector):
     result=dict(sector=sector,steer_closure=max(abs(sol.fun)))
     for i,s in enumerate(SIDES):
         lo,hi=axes[i]
-        direction=R@spin(hi-lo,sol.x[i])@(-Y)
+        # Tangent to the wheel plane at the road, with nominal 1 deg camber and 0.2 total toe-in.
+        sign=1 if i==0 else -1
+        normal=spin(Z,-sign*.1)@spin(Y,sign*1.)@(sign*X)
+        direction=sign*np.cross(R@spin(hi-lo,sol.x[i])@normal,Z)
         axis=R@(hi-lo)
         result[s+"_steer"]=np.rad2deg(np.arctan2(direction[0],-direction[1]))
         result[s+"_caster"]=np.rad2deg(np.arctan2(axis[1],axis[2]))
@@ -116,12 +119,22 @@ def steering(R,m,sector):
     result["toe_delta"]=result["LH_steer"]-result["RH_steer"]
     return result
 
+def rack_sweep():
+    # Keep the pitman on the continuous near-center branch. Find both stops by wheel heading.
+    from scipy.optimize import brentq
+    R=np.eye(3)
+    pose=lambda sector:steering(R,lambda p:p,sector)
+    lo=brentq(lambda u:pose(u)['RH_steer']+35,-60,-30)
+    hi=brentq(lambda u:pose(u)['LH_steer']-35,30,55)
+    sectors=np.r_[np.linspace(lo,0,71)[:-1],np.linspace(0,hi,71)]
+    return sectors
+
 def run():
     rows=[]
     for which,heaves in [("Front",[-75,-60,-30,0,20,36,60,80]),("Rear",[-160,-120,-60,0,50,90,104,120])]:
         for h,r in [(h,0) for h in heaves]+[(0,r) for r in (-6,-3,3,6)]:
             row,R,m=axle(which,h,r)
-            for sector in (range(-50,41,5) if which=="Front" and not h and not r else [0]):
+            for sector in (rack_sweep() if which=="Front" and not h and not r else [0]):
                 extra=steering(R,m,sector) if which=="Front" else {}
                 rows.append({k:round(float(v),9 if k.startswith("r") else 5) if k!="axle" else v for k,v in (row|extra).items()})
     with (ROOT/"validation/kinematics.csv").open("w",newline="") as f:

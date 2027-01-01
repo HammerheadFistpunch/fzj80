@@ -1,4 +1,4 @@
-"""Blender mesh checks on Complete 05. Use after kinematics.py."""
+"""Blender mesh checks on Complete 07. Use after kinematics.py."""
 import bpy,csv,math,json
 from pathlib import Path
 from mathutils import Vector as V, Matrix
@@ -43,41 +43,140 @@ for s in ["LH","RH"]:
     f,a,b=[center(s+" "+k+" crush tube") for k in ("forward","aft","frame")]
     v=center("08 "+s+" knuckle upper outer race")-center("08 "+s+" knuckle lower outer race")
     out[s]=dict(span=(a-b).length,spacing=(f-a).length,caster=math.degrees(math.atan2(v.y,v.z)),sai=math.degrees(math.atan2(abs(v.x),v.z)))
+    assert abs(out[s]['caster']-3)<.01 and abs(out[s]['sai']-13)<.01
+    assert (v.x<0)==(s=='LH') and v.z>0
     assert abs((a-b).length-736.6)<.01 and abs((a-f).length-185.7375)<.01
     for k,val in zip(("forward","aft","frame"),(f,a,b)):
         assert (P['front radius arm',s+' '+k]-val).length<.01
+# Measure the centers of the tilted faces; rim edges include a camber contribution.
 for ax in ("F","R"):
-    xs=[v.x for side in ("LH","RH") for v in points(ax+" "+side+" WMS")]
-    out[ax+"_wms"]=max(xs)-min(xs)
-    assert abs(max(xs)-min(xs)-1612.9)<.01
-out["tie_axis_max_mm"]=max(abs(center(n).z-75) for n in find(("02 Tie rod cross tube","02 Tie rod straight forged end")))
+    faces=[]
+    for sign,side in ((1,'LH'),(-1,'RH')):
+        vs=points(ax+" "+side+" WMS")
+        normal=V((sign,0,0))
+        if ax=="F":
+            normal=Matrix.Rotation(math.radians(-sign*.1),3,'Z')@Matrix.Rotation(math.radians(sign),3,'Y')@normal
+        end=max(v.dot(normal) for v in vs)
+        rim=[v for v in vs if end-v.dot(normal)<.01]
+        face=sum(rim,V())/len(rim)
+        assert (face-P['front' if ax=='F' else 'rear',side+' WMS']).length<.02,(ax,side,face)
+        faces.append(face)
+    out[ax+"_wms"]=(faces[0]-faces[1]).length
+out["tie_axis_max_mm"]=max(abs(center(n).z-102) for n in find(("02 Tie rod cross tube","02 Tie rod straight forged end")))
 assert out["tie_axis_max_mm"]<.01
 rows=list(csv.DictReader((root/"validation/kinematics.csv").open()))
-targets={n:tree(n) for n in find(("F ","09 Panhard","01 Panhard","Front stabilizer","Front LH shock","Front RH shock","07 Coil","LH | forged","RH | forged","LH aft ","RH aft ","LH forward ","RH forward ","LH tall formed","RH tall formed")) if not objects[n].users_collection[0].name.startswith("F 05")}
-out["steer_contacts"]={}
-for row in rows:
-    if not row["sector"] or float(row["roll"]) or float(row["heave"]):continue
-    sec=float(row["sector"])
-    pivots=[]
-    clashes={}
-    for s in ["LH","RH"]:
-        a,b=[P["08 "+s+" knuckle",k+" bearing center"] for k in ["lower","upper"]]
-        transform=rot(a,b-a,float(row[s+"_kingpin"]))
-        t=P["02 Tie rod",s+" ball center"]
-        pivots.append((t,transform(t)))
-        for n in find(("08 "+s+" knuckle swept","08 "+s+" knuckle relay horn")):
-            h=hits(tree(n,transform),targets)
-            if h:clashes[n]=h
-    (a,x),(b,y)=pivots
-    d=P["05 Drag link","RH relay ball center"]
-    p=P["05 Drag link","pitman ball center"]
-    q=rot(P["04 Pitman","sector"],'Z',sec)(p)
-    for names,fn in [(("02 Tie rod cross","02 Tie rod straight","02 Tie rod split sleeve","02 Tie rod clamp","02 Tie rod pinch"),move(a,b,x,y)),
-                     (("05 Drag link relay tube","05 Drag link end forging","05 Drag link split sleeve","05 Drag link clamp","05 Drag link pinch"),move(d,p,transform(d),q))]:
-        for n in find(names):
-            h=hits(tree(n,fn),targets)
-            if h:clashes[n]=h
-    if clashes:out["steer_contacts"][sec]=clashes
+# Evaluate the actual baked assembly, including stepped arms, nuts, studs, shock mount and clamps.
+# Evaluate both sides of the actual saved swivel. A zero-steer check suffices for
+# parts on one rigid carrier. Check stationary axle parts at every steering pose.
+def swivel_check(side):
+    prefix="F "+side+" "
+    bearing="08 "+side+" knuckle "
+    sign=1 if side=="LH" else -1
+    lo,hi=[center(bearing+end+" outer race") for end in ("lower","upper")]
+    c=(lo+hi)/2
+    k=(hi-lo).normalized()
+    felt=prefix+"felt wiper"
+    ret=prefix+"swivel retainer"
+    shell=prefix+"knuckle casting"
+    seal_parts=[felt,ret]+find(prefix+"wiper screw")
+    assert len(seal_parts)==18
+    attached=find((bearing,prefix+"upper trunnion",prefix+"lower trunnion",
+                   prefix+"upper journal",prefix+"lower journal",prefix+"stop",prefix+"adjuster"))
+    fixed=find((prefix+"swivel neck",prefix+"swivel ball",bearing+"upper outer race",bearing+"lower outer race"))
+    assert len(fixed)==4
+    moving_hardware={n:tree(n) for n in attached if n not in fixed}
+    for n in seal_parts:
+        h=hits(tree(n),moving_hardware)
+        assert not h,(n,h)
+    targets={n:tree(n) for n in fixed}
+    axis=(c-center(felt)).normalized()
+    assert abs(k.dot(axis))<.0001
+    v=[p-c for p in points(felt)]
+    track=[i for i,p in enumerate(v) if p.length<74.1]
+    assert len(track)==640
+    middle=[v[i] for i in track if abs(v[i].dot(axis)+26)<.01]
+    assert len(middle)==128
+    top=max(middle,key=lambda p:p.z)
+    bottom=min(middle,key=lambda p:p.z)
+    extra=sign*(bottom.x-top.x)
+    assert extra>30
+    info=dict(tilt_deg=math.degrees(math.asin(axis.z)),lower_exposure_delta_mm=extra,
+              min_axial_mm=0,max_axial_mm=0,frames=0)
+    def check(frame):
+        for n in seal_parts+[shell]:
+            h=hits(tree(n),targets)
+            assert not h,(frame,n,h)
+        vertices=points(felt)
+        lip=[vertices[i]-c for i in track]
+        assert max(abs(p.length-74.04) for p in lip)<.005
+        limits=[sign*p.x for p in lip]
+        info['min_axial_mm']=min(info['min_axial_mm'],min(limits))
+        info['max_axial_mm']=max(info['max_axial_mm'],max(limits))
+        assert min(limits)>-65 and max(limits)<44
+        info['frames']+=1
+    return info,check
+
+def steering_validation():
+    poses=[r for r in rows if r["sector"] and float(r["roll"])==float(r["heave"])==0]
+    assert len(poses)==141
+    targets={n:tree(n) for n in find(("F ","09 Panhard","01 Panhard","Front stabilizer","Front LH shock","Front RH shock","07 Coil","LH | forged","RH | forged","LH aft ","RH aft ","LH forward ","RH forward ","LH tall formed","RH tall formed","LH pressed box","RH pressed box","03 Steering gear","B_LHD")) if "steering_group" not in objects[n] and "swivel ball" not in n}
+    moving=[n for n in objects if "steering_group" in objects[n] and n.startswith(("08 LH knuckle swept","08 RH knuckle swept","08 RH knuckle relay","02 Tie rod","04 Pitman","05 Drag link","06 Steering damper","08 RH knuckle front","08 RH knuckle rear","08 LH knuckle rear","F LH caliper","F RH caliper","F LH splash","F RH splash","F RH rotor cheek","F LH rotor cheek","F LH stop","F RH stop"))]
+    collisions={};errors=[];heights=[];stroke=[]
+    arms={}
+    for state in rows:
+        if state["axle"]!="Front" or float(state["sector"]):continue
+        R=Matrix([[float(state[f"r{i}{j}"]) for j in range(3)] for i in range(3)])
+        C=V((0,-1693.2,94))
+        offset=V([float(state[key]) for key in ("dx","dy","heave")])
+        for side in ("LH","RH"):
+            a,b=[P["front radius arm",side+" "+n] for n in ("frame","aft")]
+            move_arm=move(a,b,a,C+offset+R@(b-C))
+            arms[(side,state['heave'],state['roll'])]=tree(side+" | forged leading arm",lambda x:C+R.transposed()@(move_arm(x)-C-offset))
+    tieparts=[n for n in moving if n.startswith("02 Tie rod")]
+    assert len(arms)==24 and '02 Tie rod cross tube' in tieparts
+    arm_hits=[]
+    path=[]
+    def loc(key,point):return bpy.data.objects["Motion | "+key].matrix_world@(point*.001)*1000
+    bpy.context.scene.frame_set(71)
+    swivels={side:swivel_check(side) for side in ('LH','RH')}
+    out['swivel']={side:info for side,(info,_) in swivels.items()}
+    for frame,row in enumerate(poses,1):
+        bpy.context.scene.frame_set(frame)
+        for _,check in swivels.values():check(frame)
+        l,r=[loc(s,P["02 Tie rod",s+" ball center"]) for s in ("LH","RH")]
+        d=loc("RH",P["05 Drag link","RH relay ball center"])
+        pit=loc("Pitman",P["05 Drag link","pitman ball center"])
+        errors.extend([abs((l-r).length-1233),abs((pit-d).length-1090)])
+        for key,group,point,x in [
+            ('Tie','02 Tie rod','LH ball center',l),('Tie','02 Tie rod','RH ball center',r),
+            ('Relay','05 Drag link','RH relay ball center',d),('Relay','05 Drag link','pitman ball center',pit)]:
+            errors.append((loc(key,P[group,point])-x).length)
+        m=loc("Relay",P["06 Steering damper","moving damper"])
+        stroke.append((m-P["06 Steering damper","fixed damper"]).length)
+        errors.append((center("06 Steering damper moving eye")-m).length)
+        mid=(l+r)/2
+        heights.append(mid.z)
+        path.append((frame,row["LH_steer"],row["RH_steer"],row["sector"],*l,*r,*mid))
+        for n in moving:
+            t=tree(n)
+            h=hits(t,targets)
+            if n in tieparts:
+                for state,arm in arms.items():
+                    if t.overlap(arm):arm_hits.append([frame,n,*state])
+            for part in h:
+                collisions.setdefault(n+" / "+part,[]).append(frame)
+    bpy.context.scene.frame_set(71)
+    out['steer_contacts']={pair:dict(count=len(fi),first=min(fi),last=max(fi)) for pair,fi in collisions.items()}
+    out['tie_arm_combined_tests']=dict(poses=len(poses)*len(arms)//2,contacts=arm_hits)
+    assert not arm_hits,arm_hits[:3]
+    out['sweep']=dict(frames=len(poses),closure_max_mm=max(errors),mid_height_mm=[min(heights),max(heights)],damper_span_mm=[min(stroke),max(stroke)])
+    print(out['sweep'],out['steer_contacts'],flush=True)
+    assert max(errors)<.02
+    with (root/"validation/tie_path_mm.csv").open("w",newline="") as fp:
+        writer=csv.writer(fp)
+        writer.writerow(["frame","LH_deg","RH_deg","sector_deg"]+[n+"_"+c for n in ("LH","RH","mid") for c in "xyz"])
+        writer.writerows(path)
+steering_validation()
 out["rear_lower_span_mm"]={}
 for s in ("LH","RH"):
     k="Rear "+s+" lower link"
@@ -257,13 +356,12 @@ for which,diam in [("Front",28),("Rear",25)]:
                 for item in hardware:
                     h+=["link vs "+n for n in hits(item,lower)]
         if h:out["lever_contacts"][which+" "+row["heave"]+" "+row["roll"]]=sorted(set(h))
-out["scope"]="Tie rod to restored radius arm contacts are recorded and deferred. Steering at nominal height. Front gap uses a 110 mm diameter envelope projected from the pinion. Bar tubes versus axle hardware, frame members, moving damper cans and shields, and rear lower links. Selected link and tip parts versus moving shock bodies and rear lower link tubes and welds. Independent poses only. No tires, springs in motion or full hardware sweep."
+out["scope"]="Steering checked at 141 ride-height poses. Pinion, locker cover and front stabilizer contacts deferred. Tie rod versus both radius arm bodies in 12 approximate suspension states per frame. Front gap uses a 110 mm diameter envelope projected from the pinion. Bar tubes versus axle hardware, frame members, moving damper cans and shields, and rear lower links. Selected link and tip parts versus moving shock bodies and rear lower link tubes and welds. Independent poses only. No tires, springs in motion or full hardware sweep."
 (root/"validation/screen.json").write_bytes((json.dumps(out,indent=2)+"\n").encode())
-print("Known tie rod / restored arm contacts at",len(out["steer_contacts"]),"steering positions. See validation/screen.json.")
-print("Stabilizer interference:",out["lever_contacts"])
-# Keep deferred steering interference visible and fail on other contact.
-for clashes in out["steer_contacts"].values():
-    for n,others in clashes.items():
-        assert n.startswith("02 Tie rod ") and all(t.endswith(" | forged leading arm") for t in others)
+for pair in out["steer_contacts"]:
+    part,obstacle=pair.split(' / ')
+    assert part=="02 Tie rod cross tube" and obstacle in {
+        "F Propeller flange","F Cast pinion snout","F seal lip","F Pinion seal",
+        "Front stabilizer 28mm bar","F cover bolt washer.002","F cover bolt.002","F drive cap"},pair
 assert min(out["front_pinion_gap_mm"].values())>0 and min(out["front_arm_gap_mm"].values())>0
 assert not out["lever_contacts"]

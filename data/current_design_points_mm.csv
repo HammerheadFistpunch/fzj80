@@ -11,24 +11,24 @@ front radius arm,RH aft,-396.875,-1590.3013,61.3081,X,Complete02; 29 inch arm sp
 front radius arm,RH frame,-398.5,-855.0,105.0,X,Complete02; 29 inch arm span restored
 01 Panhard,RH axle,-503.0,-1827.6268,152.766,Y,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
 01 Panhard,LH chassis,316.0,-1859.0,193.0,Y,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
-08 RH knuckle,lower bearing center,-655.588,-1697.6185,30.8124,kingpin,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
-08 RH knuckle,upper bearing center,-626.412,-1688.7815,157.1876,kingpin,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
-08 RH knuckle,RH tie rod seat,-602.0,-1464.2,35.0,Z,Complete02 steering trial
-08 RH knuckle,RH drag seat,-616.0,-1939.2,93.0,Z,Complete02 steering trial
-08 LH knuckle,lower bearing center,655.588,-1697.6185,30.8124,kingpin,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
-08 LH knuckle,upper bearing center,626.412,-1688.7815,157.1876,kingpin,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
-08 LH knuckle,LH tie rod seat,602.0,-1464.2,35.0,Z,Complete02 steering trial
-02 Tie rod,RH ball center,-602.0,-1464.2,75.0,XYZ,Complete02 steering trial
-02 Tie rod,LH ball center,602.0,-1464.2,75.0,XYZ,Complete02 steering trial
+08 RH knuckle,lower bearing center,-669.1733189,-1696.514878,30.7483593,kingpin,RM510U SA-5 nominal SAI and caster; inferred midpoint and 130 mm span
+08 RH knuckle,upper bearing center,-639.9677351,-1689.885122,157.2516407,kingpin,RM510U SA-5 nominal SAI and caster; inferred midpoint and 130 mm span
+08 RH knuckle,RH tie rod seat,-616.5,-1478.2,62.0,Z,"Complete06 steering study fit; inferred, verify physically"
+08 RH knuckle,RH drag seat,-653.4181749,-1913.2,85.0,Z,"Complete06 steering study fit; inferred, verify physically"
+08 LH knuckle,lower bearing center,669.1733189,-1696.514878,30.7483593,kingpin,RM510U SA-5 nominal SAI and caster; inferred midpoint and 130 mm span
+08 LH knuckle,upper bearing center,639.9677351,-1689.885122,157.2516407,kingpin,RM510U SA-5 nominal SAI and caster; inferred midpoint and 130 mm span
+08 LH knuckle,LH tie rod seat,616.5,-1478.2,62.0,Z,"Complete06 steering study fit; inferred, verify physically"
+02 Tie rod,RH ball center,-616.5,-1478.2,102.0,XYZ,RM510U SR-47 1233 mm nominal span; Y/Z study fit
+02 Tie rod,LH ball center,616.5,-1478.2,102.0,XYZ,RM510U SR-47 1233 mm nominal span; Y/Z study fit
 03 Steering gear,rail bolt,390.15,-1899.37,402.94,X,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
 03 Steering gear,rail bolt,390.15,-1891.27,354.29,X,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
 03 Steering gear,rail bolt,390.15,-1795.39,381.72,X,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
 03 Steering gear,rail bolt,390.15,-1778.35,418.27,X,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
 04 Pitman,sector,440.0,-1890.0,315.0,Z,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
-05 Drag link,RH relay ball center,-616.0,-1939.2,133.0,XYZ,Complete02 steering trial
-05 Drag link,pitman ball center,410.43,-2024.26,222.8,XYZ,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
+05 Drag link,RH relay ball center,-653.4181749,-1913.2,125.0,XYZ,RM510U SR-47 1090 mm nominal span; study horn fit
+05 Drag link,pitman ball center,425.0,-2050.0,205.0,XYZ,"Complete06 steering study fit; inferred, verify physically"
 06 Steering damper,fixed damper,-196.0,-2043.0,239.0,Y,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
-06 Steering damper,moving damper,352.2521,-2055.8682,217.7101,Y,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
+06 Steering damper,moving damper,366.6269061,-2090.5952294,200.6697248,Y,"Complete06 steering study fit; inferred, verify physically"
 07 Coil LH,bottom LH,488.0,-1703.7893,159.4207,Z,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
 07 Coil LH,upper LH,488.0,-1665.0,532.51,Z,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
 07 Coil RH,bottom RH,-488.0,-1703.7893,159.4207,Z,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots

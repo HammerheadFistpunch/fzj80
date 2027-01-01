@@ -1,4 +1,4 @@
-"""J80 digital chassis Complete 05. Blender 4.5. Dimensions in mm, exported in metres."""
+"""J80 digital chassis Complete 07. Blender 4.5. Dimensions in mm, exported in metres."""
 import bpy,bmesh,math,csv,json,sys
 from pathlib import Path
 from mathutils import Vector as V
@@ -144,7 +144,7 @@ def worldmap(o,fn):
  o.data.update()
 def lerpmap(o,f):worldmap(o,lambda p:p.lerp(T@p,f(p)))
 root=bpy.data.objects['J80   /   Front axle | center']
-# preserve wheel centers; pitch wheel-end castings by -1 degree around hub axis for caster.
+# Preserve the inherited wheel-end clocking. The steering stage locates the axis from both race centers.
 for o in list(scene.objects):
  if o.type!='MESH':continue
  if o.users_collection[0].name.startswith(('F ','Front | E-locker','09 Panhard bracket')):
@@ -160,17 +160,6 @@ for o in list(scene.objects):
   lerpmap(o,lambda p:max(0,min(1,(.316-p.x)/.819)))
  elif o.name.startswith('07 Coil '):
   worldmap(o,lambda p:p.lerp(T@p,1-max(0,min(1,(p.z-.21)/.28))))
- elif o.name.startswith('08 '):
-  side='LH' if ' LH ' in o.name else 'RH';s=1 if side=='LH' else -1
-  k=V((s*.641,-1.6932,.094))
-  a=V((-s*tan(radians(13)),tan(radians(3)),1)).normalized()
-  b=V((-s*tan(radians(13)),tan(radians(4)),1)).normalized()
-  K=around(k,a.rotation_difference(b).to_matrix().to_4x4())
-  if 'swept steering arm' in o.name:
-   worldmap(o,lambda p:(K@p).lerp(p-Z*.036,max(0,min(1,(p.y+1.65)/.12))))
-  elif ' rear ' in o.name:o.location.z-=.036
-  elif 'relay horn' in o.name:worldmap(o,lambda p:(K@p).lerp(p,max(0,min(1,(-p.y-1.735)/.12))))
-  elif ' front ' not in o.name:o.matrix_world=K@o.matrix_world
 # Restore the measured 29-inch span without moving wheel centers or frame.
 # Both estimated axle bores shift together. Keep the crown and welded feet put.
 bpy.context.view_layer.update()
@@ -183,39 +172,6 @@ for o in list(scene.objects):
   worldmap(o,lambda p:p+Y*shift*max(0,min(1,(-p.y-1)/.50)))
  elif o.name.startswith(('F LH radius clevis cheek','F RH radius clevis cheek')):
   worldmap(o,lambda p:p+Y*shift*max(0,min(1,(.108-p.z)/.022)))
-# remove bent ends and replace with collinear forged ends.
-for o in list(scene.objects):
- if o.name.startswith('02 Tie rod '):
-  if any(k in o.name for k in ['forged end','adjuster thread']):bpy.data.objects.remove(o,do_unlink=True)
-  elif o.name.startswith(('02 Tie rod RH','02 Tie rod LH')):o.location.z-=.036
-ax='02 Tie rod';group=bpy.data.objects['02 Tie rod cross tube'].users_collection[0]
-base=V()
-for s in [-1,1]:
- p=V((s*602,-1514.2,75));v=X*-s
- rod('straight forged end',p,p+v*117,12.7,metal,48)
- for t in range(90,106,2):cyl('end thread',p+v*t,v,13.55,1,bush,32)
-# Increase estimated steering lever lengths only at the ends. Keep the
-# kingpins, hub centers, gear, pitman and steering damper fixed.
-rear_shift=50.0
-front_shift=-63.0
-def ramp(x):return max(0,min(1,x))
-bpy.context.view_layer.update()
-for o in scene.objects:
- if o.type!='MESH':continue
- n=o.name
- # Leave the checkpoint arm contour intact after pickup alignment.
- if n.startswith(('02 Tie rod clamp','02 Tie rod pinch','02 Tie rod split sleeve')):
-  o.matrix_world=around(V((0,-1.5142,.075)),Matrix.Rotation(pi,4,'X'))@o.matrix_world
- if n.startswith('02 Tie rod ') or (n.startswith('08 ') and ' knuckle rear ' in n):
-  o.matrix_world=Matrix.Translation(Y*(rear_shift*.001))@o.matrix_world
- elif 'knuckle swept steering arm' in n:
-  worldmap(o,lambda p:p+Y*(rear_shift*.001*ramp((p.y+1.65)/.108)))
- elif 'knuckle relay horn' in n:
-  worldmap(o,lambda p:p+Y*(front_shift*.001*ramp((-p.y-1.742)/.104)))
- elif 'knuckle front ' in n or n.startswith('05 Drag link RH relay'):
-  o.matrix_world=Matrix.Translation(Y*(front_shift*.001))@o.matrix_world
- elif n.startswith('05 Drag link ') and not ('pitman' in n or 'damper' in n):
-  worldmap(o,lambda p:p+Y*(front_shift*.001*ramp((.41043-p.x)/1.02643)))
 # shock geometry from shock02 refit by rerunning front portion; all existing front shock objects removed.
 for o in list(scene.objects):
  if o.name.startswith(('Front LH shock','Front RH shock')):bpy.data.objects.remove(o,do_unlink=True)
@@ -311,7 +267,7 @@ def fast(n,p,a,r,h):
  rod(n+' bolt',p-a*h,p+a*(h+12),r,bolt)
  hexhead(n+' head',p-a*h,-a,r*1.6)
  hexhead(n+' nut',p+a*h,a,r*1.6)
-# Complete 05. All pickup locations below are in design-pose world mm.
+# Complete 07. All pickup locations below are in design-pose world mm.
 with (P.parents[1]/'data/current_design_points_mm.csv').open(encoding='utf-8-sig') as fp:
  design={(a,k):V(tuple(map(float,r[:3]))) for a,k,*r in list(csv.reader(fp))[1:]}
 
@@ -517,6 +473,8 @@ for s,side in [(-1,'RH'),(1,'LH')]:
  rpath+=pts if s<0 else pts[::-1]
 bend('25mm bar',rpath,12.5,enamel)
 bpy.context.view_layer.update()
+exec(compile((P/'steering.py').read_text(encoding='utf-8-sig'),str(P/'steering.py'),'exec'))
+bpy.context.view_layer.update()
 # Check overlaps involving the new bars and straight tie rod against the rest.
 ts={o:tree(o) for o in scene.objects if o.type=='MESH' and not o.hide_render}
 hits={}
@@ -531,24 +489,9 @@ for s,side in [(-1,'RH'),(1,'LH')]:
  print(side,'caster',math.degrees(math.atan2(d.y,d.z)),'sai',math.degrees(math.atan2(-s*d.x,d.z)))
 d=ctr('F Pinion nut')-ctr('F Pinion seal');print('front pinion nose up',math.degrees(math.atan2(d.z,d.y)))
 if '--quick' not in sys.argv:
- view('FrontMount',(.16,-1.096,.13),(.318,-1.37,.158),.363,1550,1120)
- view('FrontClevis',(.14,-1.431,.255),(.396,-1.575,.161),.242,1550,1120)
- view('FrontPinion',(-.164,-.964,.173),(-.164,-1.37,.153),.55,1550,1070)
- view('FrontBar',(0,-.987,.15),(0,-1.365,.15),1.08,1770,930)
- view('RadiusArm',(.844,-1.083,.017),(.396,-1.332,.107),1.18,1650,1080)
- view('RearAlignment',(1.35,.8034177,.18),(.55,.8034177,.18),.508,1550,1120)
- view('RearMount',(1.24,.503,-.052),(.551,.82,.169),.475,1550,1120)
- view('RearPassage',(.91,.55,-.202),(.516,1.024,.071),.752,1630,1120)
- view('RearLever',(.178,.892,-.251),(.534,1.015,.081),.724,1630,1120)
- view('FrontUnder',(0,-.45,-1.14),(0,-1.53,.105),1.83,1650,950)
- view('RearUnder',(0,.21,-1.28),(0,1.16,.12),1.82,1650,950)
- view('Front',(-1.66,-.48,-.56),(0,-1.53,.245),1.96,1720,950)
- cam=bpy.data.objects['FrontBar']
- scene.camera=cam
- scene.render.resolution_x=1770;scene.render.resolution_y=930
- viewport((0,-1.365,.15),.775,cam)
-scene.render.filepath='//FrontBar.png'
-bpy.ops.wm.save_as_mainfile(filepath=str(O/'J80_Chassis_Complete_05.blend'),compress=True)
+ steering_views()
+scene.render.filepath='//Steering.png'
+bpy.ops.wm.save_as_mainfile(filepath=str(O/'J80_Chassis_Complete_07.blend'),compress=True)
 
 
 
