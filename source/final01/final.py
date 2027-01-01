@@ -1,4 +1,4 @@
-"""J80 digital chassis Complete 03. Blender 4.5. Dimensions in mm, exported in metres."""
+"""J80 digital chassis Complete 04. Blender 4.5. Dimensions in mm, exported in metres."""
 import bpy,bmesh,math,csv,json,sys
 from pathlib import Path
 from mathutils import Vector as V
@@ -317,7 +317,7 @@ def fast(n,p,a,r,h):
  rod(n+' bolt',p-a*h,p+a*(h+12),r,bolt)
  hexhead(n+' head',p-a*h,-a,r*1.6)
  hexhead(n+' nut',p+a*h,a,r*1.6)
-# Complete 03. All pickup locations below are in design-pose world mm.
+# Complete 04. All pickup locations below are in design-pose world mm.
 with (P.parents[1]/'data/current_design_points_mm.csv').open(encoding='utf-8-sig') as fp:
  design={(a,k):V(tuple(map(float,r[:3]))) for a,k,*r in list(csv.reader(fp))[1:]}
 
@@ -409,32 +409,58 @@ for s,side in [(-1,'RH'),(1,'LH')]:
  fpath+=pts if s<0 else pts[::-1]
 bend('28mm bar',fpath,14,enamel)
 
+# Replace the two old pads and the bolt-on shelf on each side. The LH rail
+# has the measured pair of openings. Use its aft station for both brackets.
+old_shelves=[o for o in scene.objects if o.name.startswith(('LH rear stabilizer |','RH rear stabilizer |'))]
+assert len(old_shelves)==6
+for ob in old_shelves:bpy.data.objects.remove(ob,do_unlink=True)
+
 ax='Rear stabilizer';group=col(ax,root)
+def rear_shelf(q,side):
+ # Fit the two feet to the actual lower rail face, including the kick-up slope.
+ rail=tree(bpy.data.objects[side+' pressed box rail'])
+ def height(y):
+  p=rail.ray_cast(V((q.x,y,0))*.001,Z)[0]
+  assert p is not None
+  return p.z*1000
+ zf,za=height(q.y-53),height(q.y+53)
+ along=V((0,106,za-zf)).normalized()
+ normal=X.cross(along)
+ # A level pierced floor carries both rubber cushions. Splayed sides rise
+ # to two sloping feet with an open center for access to the stud nut.
+ plate(side+' stud shelf',q,X,Y,rect(50,83,4),4.5,steel,[(q,Z,14,24)],1.1)
+ for j in (-1,1):
+  top=V((q.x,q.y+j*53,zf if j<0 else za))
+  plate(side+' rail pad',top-normal*3,X,along,rect(54,32,4),6,plateM,b=.9)
+  foot=top-normal*8.25
+  plate(side+' bracket foot',foot,X,along,rect(50,31,3),4.5,steel,[(foot,normal,10.6,24)],.9)
+  rod(side+' pad stud',top-normal*21,top-normal*3,5,bolt)
+  hexhead(side+' foot nut',top-normal*10.5,-normal,8.7)
+ def underside(dy):
+  return (zf+za)*.5-q.z+dy*along.z/along.y-9.6/normal.z
+ outline=[(-39,.9),(39,.9),(43,5),(43,underside(43)-7),(48,underside(48)-2),
+          (65,underside(65)),(-65,underside(-65)),(-45,underside(-45)-1)]
+ for j in (-1,1):
+  plate(side+' folded bracket web',q+X*j*23,Y,Z,outline,4,steel,b=.85)
+
 rpath=[]
 for s,side in [(-1,'RH'),(1,'LH')]:
  key='rear sway '+side
  c,q,e=[design[key,k] for k in ('D-bushing center','frame stud','bar end eye')]
+ rear_shelf(q,side)
  barclamp(c,12.5,37,Matrix.Rotation(radians(-4),3,'X')@Z,68)
- # Transverse lower pin, rubber eye outboard of the forged blade, vertical top stud.
  joint('lower link',e,28)
  eye=e-X*s*20
  fast('lower pin',e-X*s*6,X*s,7,20)
- cushions(q,Z,2.2575,.08086)
- # Ease the link forward below its vertical stud to clear the inclined damper.
- neck=q-Z*16.2575
- rod('upper stud',q+Z*31,neck-Z*8,6.5,bolt)
- # Smooth tangency at the stud and transverse eye.
- a=neck-Z*21
- b=q+X*s*27-Y*29-Z*38
- mid=q+X*s*27-Y*62-Z*65
- tail=e+(q-e).normalized()*14
- def bezier(u,v,w,x,t):
-  return u*(1-t)**3+v*(3*t*(1-t)**2)+w*(3*t*t*(1-t))+x*t**3
- stempath=[bezier(neck,a,b,mid,i/24) for i in range(24)]
- stempath.extend(bezier(mid,2*mid-b,tail+(q-e).normalized()*37,tail,i/24) for i in range(25))
- sweep('end link',stempath,9,metal,32,X)
- tip=blade(eye,X,V((0,.66,-.7513)).normalized())
- pts=[tip,V((s*566,1007,-54)),V((s*568,1101,-85)),V((s*562,1157,-64)),V((s*548,1220,c.z)),V((s*507,c.y,c.z)),V((s*477,c.y,c.z)),V((s*386,c.y,c.z)),V((s*260,c.y+105,c.z-32)),V((s*45,c.y+105,c.z-32))]
+ cushions(q,Z,2.25)
+ assert (q-e).cross(Z).length<.01
+ rod('upper stud',q+Z*31,q-Z*26,6.5,bolt)
+ rod('end link',e+Z*14,q-Z*16.25,9,metal,40)
+ tip=blade(eye,X,V((0,1,-.35)).normalized())
+ # Long forward lever with a shallow bend between the clevis and shock box.
+ pts=[tip,V((s*558,970,-3)),V((s*566,1064,-52)),V((s*568,1119,-62)),
+      V((s*560,1154,-37)),V((s*547,1217,c.z)),V((s*507,c.y,c.z)),
+      V((s*477,c.y,c.z)),V((s*386,c.y,c.z)),V((s*260,c.y+105,c.z-32)),V((s*45,c.y+105,c.z-32))]
  rpath+=pts if s<0 else pts[::-1]
 bend('25mm bar',rpath,12.5,enamel)
 bpy.context.view_layer.update()
@@ -453,14 +479,19 @@ for s,side in [(-1,'RH'),(1,'LH')]:
 d=ctr('F Pinion nut')-ctr('F Pinion seal');print('front pinion nose up',math.degrees(math.atan2(d.z,d.y)))
 if '--quick' not in sys.argv:
  view('FrontMount',(.026,-1.10,.01),(.335,-1.453,.211),.54,1550,1120)
- view('RearMount',(.09,1.001,-.07),(.519,1.073,.078),.63,1550,1120)
- view('RearPassage',(.74,.654,-.254),(.519,1.073,.078),.63,1550,1120)
+ view('RearAlignment',(1.35,.8034177,.18),(.55,.8034177,.18),.508,1550,1120)
+ view('RearMount',(1.24,.503,-.052),(.551,.82,.169),.475,1550,1120)
+ view('RearPassage',(.91,.55,-.202),(.516,1.024,.071),.752,1630,1120)
+ view('RearLever',(.178,.892,-.251),(.534,1.015,.081),.724,1630,1120)
  view('FrontUnder',(0,-.45,-1.14),(0,-1.53,.105),1.83,1650,950)
  view('RearUnder',(0,.21,-1.28),(0,1.16,.12),1.82,1650,950)
- cam=view('Front',(-1.66,-.48,-.56),(0,-1.53,.245),1.96,1720,950)
- viewport((0,-1.53,.245),1.32,cam)
-scene.render.filepath='//Front.png'
-bpy.ops.wm.save_as_mainfile(filepath=str(O/'J80_Chassis_Complete_03.blend'),compress=True)
+ view('Front',(-1.66,-.48,-.56),(0,-1.53,.245),1.96,1720,950)
+ cam=bpy.data.objects['RearPassage']
+ scene.camera=cam
+ scene.render.resolution_x=1630;scene.render.resolution_y=1120
+ viewport((.516,1.024,.071),.56,cam)
+scene.render.filepath='//RearPassage.png'
+bpy.ops.wm.save_as_mainfile(filepath=str(O/'J80_Chassis_Complete_04.blend'),compress=True)
 
 
 

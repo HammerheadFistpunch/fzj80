@@ -3,7 +3,7 @@
     4.000055439708452,
     3.999916041801451
   ],
-  "meshes": 1588,
+  "meshes": 1608,
   "body_lips_error_mm": {
     "A": 0.0007330573821694527,
     "a": 0.000732421875,
@@ -38,6 +38,24 @@
     "LH": 690.5820224891148,
     "RH": 690.5820224891148
   },
+  "rear_stud_station_mm": 803.4177551269531,
+  "rear_link_span_mm": {
+    "RH": 140.0,
+    "LH": 140.0
+  },
+  "rear_bar_lowest_z_mm": -72.12422943115234,
+  "rear_passage_gap_mm": {
+    "LH": {
+      "gap": 3.276,
+      "part": "R LH shock box front",
+      "lever_deg": -21.57899
+    },
+    "RH": {
+      "gap": 3.276,
+      "part": "R RH shock box front",
+      "lever_deg": -21.57899
+    }
+  },
   "lever_contacts": {},
-  "scope": "Steering at nominal height. Bar tubes versus axle hardware, frame members, moving damper cans and shields, and rear lower links. Selected link and tip parts versus moving shock bodies. Independent poses only. No tires, springs in motion or full hardware sweep."
+  "scope": "Steering at nominal height. Bar tubes versus axle hardware, frame members, moving damper cans and shields, and rear lower links. Selected link and tip parts versus moving shock bodies and rear lower link tubes and welds. Independent poses only. No tires, springs in motion or full hardware sweep."
 }

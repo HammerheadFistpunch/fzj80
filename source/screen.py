@@ -1,4 +1,4 @@
-"""Blender mesh checks on Complete 03. Use after kinematics.py."""
+"""Blender mesh checks on Complete 04. Use after kinematics.py."""
 import bpy,csv,math,json
 from pathlib import Path
 from mathutils import Vector as V, Matrix
@@ -86,6 +86,60 @@ for s in ("LH","RH"):
         assert (center(k+" "+end+" inner sleeve")-p).length<.01
     assert (center(k+" tube")-(a+b)/2).length<.05
     out["rear_lower_span_mm"][s]=(a-b).length
+# The aft hole exists on the LH outer web. Mirror its station to RH.
+rim=[v for v in points("LH pressed box rail") if v.x>590 and
+     abs(math.hypot(v.y-803.4177,v.z-312.5123)-9.35)<.1]
+assert len(rim)>=32
+station=(min(v.y for v in rim)+max(v.y for v in rim))/2
+out["rear_stud_station_mm"]=station
+out["rear_link_span_mm"]={}
+for side,suffix in [("RH",""),("LH",".001")]:
+    key="rear sway "+side
+    q,e=P[key,"frame stud"],P[key,"bar end eye"]
+    assert abs(q.y-station)<.01 and (q-e).cross(V((0,0,1))).length<.01
+    assert (center("Rear stabilizer lower link sleeve"+suffix)-e).length<.01
+    stem=center("Rear stabilizer end link"+suffix)
+    assert math.hypot(stem.x-q.x,stem.y-q.y)<.01
+    assert not find(side+" rear stabilizer |")
+    rail=tree(side+" pressed box rail")
+    bracket="Rear stabilizer "+side
+    pads=find(bracket+" rail pad")
+    assert len(pads)==2 and all(rail.overlap(tree(n)) for n in pads)
+    shelf=tree(bracket+" stud shelf")
+    feet={n:tree(n) for n in find(bracket+" bracket foot")}
+    webs=find(bracket+" folded bracket web")
+    assert len(webs)==2 and all(shelf.overlap(tree(n)) and len(hits(tree(n),feet))==2 for n in webs)
+    out["rear_link_span_mm"][side]=(q-e).length
+out["rear_bar_lowest_z_mm"]=min(v.z for v in points("Rear stabilizer 25mm bar"))
+# Estimate the tube-to-hardware gap at the passage. Reconstruct the tube
+# centerline from its 24-vertex rings, then sample every mm and 0.25 degree.
+vs=points("Rear stabilizer 25mm bar")
+assert len(vs)%24==0
+line=[sum(vs[i:i+24],V())/24 for i in range(0,len(vs),24)]
+out["rear_passage_gap_mm"]={}
+for sign,side in ((1,"LH"),(-1,"RH")):
+    samples=[]
+    for a,b in zip(line,line[1:]):
+        if a.x*sign<500:continue
+        count=math.ceil((b-a).length)
+        samples.extend(a.lerp(b,t/count) for t in range(count))
+    angles=[float(row[side+"_lever"]) for row in rows if row["axle"]=="Rear"]
+    d=P["rear sway "+side,"D-bushing center"]
+    targets={n:tree(n) for n in find(("R "+side+" shock box","R "+side+" lower arm",
+             "Rear "+side+" lower link Axle head","R Pressed shell","R "+side+" sway saddle"))}
+    distance=100
+    for j in range(math.ceil((max(angles)-min(angles))*4)+1):
+        deg=min(max(angles),min(angles)+j*.25)
+        swing=rot(d,"X",deg)
+        for p in samples:
+            q=swing(p)
+            for n,t in targets.items():
+                r=t.find_nearest(q,distance)[3]
+                if r is not None and r<distance:
+                    distance=r
+                    closest=dict(gap=round(distance-12.5,3),part=n,lever_deg=deg)
+    assert distance>12.5
+    out["rear_passage_gap_mm"][side]=closest
 out["lever_contacts"]={}
 for which,diam in [("Front",28),("Rear",25)]:
     front=which=="Front"
@@ -130,9 +184,12 @@ for which,diam in [("Front",28),("Rear",25)]:
             if not front:
                 arm="Rear "+side+" lower link"
                 a,b=P[arm,"Frame"],P[arm,"Axle"]
-                h+=hits(bt,{n:tree(n,move(a,b,a,pose(b))) for n in find((arm+" tube",arm+" weld"))})
+                lower={n:tree(n,move(a,b,a,pose(b))) for n in find((arm+" tube",arm+" weld"))}
+                h+=hits(bt,lower)
+                for item in hardware:
+                    h+=["link vs "+n for n in hits(item,lower)]
         if h:out["lever_contacts"][which+" "+row["heave"]+" "+row["roll"]]=sorted(set(h))
-out["scope"]="Steering at nominal height. Bar tubes versus axle hardware, frame members, moving damper cans and shields, and rear lower links. Selected link and tip parts versus moving shock bodies. Independent poses only. No tires, springs in motion or full hardware sweep."
-(root/"validation/screen.json").write_text(json.dumps(out,indent=2)+"\n")
+out["scope"]="Steering at nominal height. Bar tubes versus axle hardware, frame members, moving damper cans and shields, and rear lower links. Selected link and tip parts versus moving shock bodies and rear lower link tubes and welds. Independent poses only. No tires, springs in motion or full hardware sweep."
+(root/"validation/screen.json").write_bytes((json.dumps(out,indent=2)+"\n").encode())
 print(json.dumps(out)[:1300])
 assert not out["steer_contacts"] and not out["lever_contacts"]
