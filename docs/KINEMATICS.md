@@ -10,6 +10,7 @@ The solve uses unloaded design-pose constraints, not a verified curb weight. Wit
 
 ## Changes from the handoff
 
+- Fixed an unintended rotation of the four pieces of RH body mount F. Only axle collections rotate. All twelve body-mount lip centers are checked against the original XY and the modeled 2 mm lip rise over each datum.
 - Restored 736.6 frame-to-aft span by moving both inferred axle holes 3.009 forward together. The old pitch edit had shortened this span. All frame pivots, 185.7375 eye spacing, wheelbase and wheel surfaces stay fixed.
 - The previous adjuster hit the leading arm at −20° sector and drag hardware hit the panhard at +15°. The **trial** moves rear steering balls 50 aft, relay ball 63 forward, turns the clamp lugs up and delays the leading-arm rise with up to 56 of downward relief. This is a packaging hypothesis. Verify the forgings on a truck. The tie tube and both end forgings stay collinear.
 - Straightened the bearing runs of the estimated 28/25 solid bars. With the original rear eye, the link missed closure by 35.6 at 60 droop. The trial routes the rear lever over the shock box and uses a longer inclined link. Both ends solve within 0.01 in sampled poses. Confirm actual bar diameter, shape, carrier offsets and link articulation.

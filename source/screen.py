@@ -30,6 +30,14 @@ def hits(t,targets):
     return sorted(n for n,T in targets.items() if t.overlap(T))
 P={(a,k):V(list(map(float,row[:3]))) for a,k,*row in list(csv.reader((root/"data/current_design_points_mm.csv").open(encoding="utf-8-sig")))[1:]}
 out={"pinions_deg":[angle("F",1),angle("R",-1)],"meshes":len(objects)}
+out["body_lips_error_mm"]={}
+with (root/"data/historical/rev12/J80_Frame_Hardpoints_1995-1997.csv").open(encoding="utf-8-sig") as f:
+    for row in csv.DictReader(f):
+        k=row["point_id"]
+        if k.upper() not in "ADFHKL":continue
+        expected=V([float(row[u]) for u in ("x_mm_left_positive","y_mm_rear_positive","z_mm_reference")])
+        out["body_lips_error_mm"][k]=(center(k+" rolled aperture lip")-expected-V((0,0,2))).length
+assert len(out["body_lips_error_mm"])==12 and max(out["body_lips_error_mm"].values())<.01
 for a in out["pinions_deg"]:assert abs(a-4)<.01
 for s in ["LH","RH"]:
     f,a,b=[center(s+" "+k+" crush tube") for k in ("forward","aft","frame")]

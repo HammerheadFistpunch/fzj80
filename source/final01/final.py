@@ -147,7 +147,7 @@ root=bpy.data.objects['J80   /   Front axle | center']
 # preserve wheel centers; pitch wheel-end castings by -1 degree around hub axis for caster.
 for o in list(scene.objects):
  if o.type!='MESH':continue
- if o.name.startswith(('F ','09 Panhard bracket')):
+ if o.users_collection[0].name.startswith(('F ','Front | E-locker','09 Panhard bracket')):
   r=T
   if o.users_collection[0].name.startswith('F 05'):
    r=around(C,Matrix.Rotation(radians(-1),4,'X'))
