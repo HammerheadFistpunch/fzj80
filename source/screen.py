@@ -1,4 +1,4 @@
-"""Blender mesh checks on Complete 02. Use after kinematics.py."""
+"""Blender mesh checks on Complete 03. Use after kinematics.py."""
 import bpy,csv,math,json
 from pathlib import Path
 from mathutils import Vector as V, Matrix
@@ -78,24 +78,61 @@ for row in rows:
             h=hits(tree(n,fn),targets)
             if h:clashes[n]=h
     if clashes:out["steer_contacts"][sec]=clashes
+out["rear_lower_span_mm"]={}
+for s in ("LH","RH"):
+    k="Rear "+s+" lower link"
+    a,b=[P[k,i] for i in ("Frame","Axle")]
+    for end,p in [("Axle",b),("Frame",a)]:
+        assert (center(k+" "+end+" inner sleeve")-p).length<.01
+    assert (center(k+" tube")-(a+b)/2).length<.05
+    out["rear_lower_span_mm"][s]=(a-b).length
 out["lever_contacts"]={}
 for which,diam in [("Front",28),("Rear",25)]:
+    front=which=="Front"
     prefix=which[0]+" "
-    targets={n:tree(n) for n in find((prefix,"09 Panhard","LH aft ","RH aft ")) if not objects[n].users_collection[0].name.startswith(("01 |","03 |"))}
-    n=which+" stabilizer "+str(diam)+"mm bar"
+    axles={n:tree(n) for n in find((prefix,"09 Panhard","LH aft ","RH aft ","Rear LH lower link Axle","Rear RH lower link Axle")) if not objects[n].users_collection[0].name.startswith(("01 |","03 |"))}
+    frame={n:tree(n) for n,o in objects.items() if o.users_collection[0].name.startswith(("01 | Boxed","02 | Welded","03 | Body","05 | Spring","06 | Ancillary"))}
+    bar=which+" stabilizer "+str(diam)+"mm bar"
     d=P[which.lower()+" sway LH","D-bushing center"]
+    C=(P[which.lower(),"LH WMS"]+P[which.lower(),"RH WMS"])/2
     for row in rows:
         if row["axle"]!=which or (row["sector"] and float(row["sector"])):continue
+        R=Matrix([[float(row[f"r{i}{j}"]) for j in range(3)] for i in range(3)])
+        delta=V([float(row[k]) for k in ("dx","dy","heave")])
+        def pose(v):return C+delta+R@(v-C)
+        def local(v):return C+R.transposed()@(v-C-delta)
         def swing(v):
             f=max(0,min(1,.5+v.x/600))
             return rot(d,'X',f*float(row['LH_lever'])+(1-f)*float(row['RH_lever']))(v)
-        bt=tree(n,swing)
-        h=hits(bt,targets)
-        for k in h:
-            i,j=bt.overlap(targets[k])[0]
-            print("contact",row["heave"],k,swing(points(n)[objects[n].data.polygons[i].vertices[0]]))
-        if h:out["lever_contacts"][which+" "+row["heave"]+" "+row["roll"]]=h
-out["scope"]="Static steering sweep versus axle, stabilizer, track rod, coils, shocks, arms. Rotating bars versus axle-fixed parts only. No tires, moving shock envelopes or combined motions."
+        # Front axis is frame-fixed. Rear axis follows the axle.
+        world=swing if front else lambda v:pose(swing(v))
+        rel=(lambda v:local(swing(v))) if front else swing
+        bt=tree(bar,world)
+        h=hits(tree(bar,rel),axles)+hits(bt,frame)
+        for side in ("LH","RH"):
+            shock=which+" "+side+" shock"
+            lo,hi=P[shock,"lower"],P[shock,"upper"]
+            x=pose(lo)
+            key=which.lower()+" sway "+side
+            eye=P[key,"bar end eye"]
+            pin=P[key,"axle link pivot" if front else "frame stud"]
+            joint=move(pin,eye,pose(pin) if front else pin,world(eye))
+            prefix=which+" stabilizer "
+            suffix="" if side=="RH" else ".001"
+            hardware=[tree(prefix+"forged tip"+suffix,world)]
+            for name in (("end link stem","axle end link eye") if front else ("end link","lower link eye","lower pin bolt")):
+                hardware.append(tree(prefix+name+suffix,joint))
+            for part,fn in [(" reservoir",move(lo,hi,x,hi)),(" dust shield",move(hi,lo,hi,x))]:
+                damper={n:tree(n,fn) for n in find(shock+part)}
+                h+=hits(bt,damper)
+                for item in hardware:
+                    h+=["link vs "+n for n in hits(item,damper)]
+            if not front:
+                arm="Rear "+side+" lower link"
+                a,b=P[arm,"Frame"],P[arm,"Axle"]
+                h+=hits(bt,{n:tree(n,move(a,b,a,pose(b))) for n in find((arm+" tube",arm+" weld"))})
+        if h:out["lever_contacts"][which+" "+row["heave"]+" "+row["roll"]]=sorted(set(h))
+out["scope"]="Steering at nominal height. Bar tubes versus axle hardware, frame members, moving damper cans and shields, and rear lower links. Selected link and tip parts versus moving shock bodies. Independent poses only. No tires, springs in motion or full hardware sweep."
 (root/"validation/screen.json").write_text(json.dumps(out,indent=2)+"\n")
 print(json.dumps(out)[:1300])
 assert not out["steer_contacts"] and not out["lever_contacts"]

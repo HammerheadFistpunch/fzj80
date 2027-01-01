@@ -1,6 +1,6 @@
 # J80 chassis engineering reference
 
-**Complete 02** is the current geometry trial. See the [kinematics audit](docs/KINEMATICS.md) for design changes, known limits and verification. Use the rebuild below to produce the updated assembly from the pinned checkpoint. The handoff documents describe Complete 01.
+**Complete 03** is the current geometry trial. See the [kinematics audit](docs/KINEMATICS.md) for design changes, known limits and verification. Use the rebuild below to produce the updated assembly from the pinned checkpoint. The handoff documents describe Complete 01.
 
 ## Start here
 
@@ -16,7 +16,7 @@
 
 ## Primary editable asset
 
-Build and open **source/final01/output/J80_Chassis_Complete_02.blend** using Blender 4.5 LTS (checked with 4.5.9). No linked external image files were found. The scene is a visual assembly, not a simulation-ready rig and not a fabrication-certified CAD model. The assembly has 1,582 mesh objects, including two hidden mesh objects. Avoid exporting every visual detail into JBeam.
+Build and open **source/final01/output/J80_Chassis_Complete_03.blend** using Blender 4.5 LTS (checked with 4.5.9). No linked external image files were found. The scene is a visual assembly, not a simulation-ready rig and not a fabrication-certified CAD model. The assembly has 1,588 visible mesh objects. Avoid exporting every visual detail into JBeam.
 
 The canonical coordinate frame is X positive toward vehicle left, Y increasing toward the rear, Z up. Blender is in metres; the engineering tables are in mm. Origin Y=0 is the F/f body-mount station, and Z=0 is Toyota's imaginary standard line, not the ground. Axle centerlines are Y=-1693.2 and +1156.8 mm, both Z=94 mm. Wheelbase = 2850 mm.
 
@@ -24,7 +24,7 @@ The canonical coordinate frame is X positive toward vehicle left, Y increasing t
 
 | Folder | Purpose |
 |---|---|
-| models/ | Archived Complete 01 baseline. Use the generator for Complete 02 |
+| models/ | Archived Complete 01 baseline. Use the generator for Complete 03 |
 | checkpoints/ | One prior combined model required to reproduce the final stage |
 | source/ | Selected procedural Blender generators, inspections and verification scripts |
 | data/ | Current design points and shock lengths; prior tables clearly separated |

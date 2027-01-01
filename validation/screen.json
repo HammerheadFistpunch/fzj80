@@ -3,7 +3,7 @@
     4.000055439708452,
     3.999916041801451
   ],
-  "meshes": 1580,
+  "meshes": 1588,
   "body_lips_error_mm": {
     "A": 0.0007330573821694527,
     "a": 0.000732421875,
@@ -34,6 +34,10 @@
   "R_wms": 1612.900146484375,
   "tie_axis_max_mm": 0.0,
   "steer_contacts": {},
+  "rear_lower_span_mm": {
+    "LH": 690.5820224891148,
+    "RH": 690.5820224891148
+  },
   "lever_contacts": {},
-  "scope": "Static steering sweep versus axle, stabilizer, track rod, coils, shocks, arms. Rotating bars versus axle-fixed parts only. No tires, moving shock envelopes or combined motions."
+  "scope": "Steering at nominal height. Bar tubes versus axle hardware, frame members, moving damper cans and shields, and rear lower links. Selected link and tip parts versus moving shock bodies. Independent poses only. No tires, springs in motion or full hardware sweep."
 }

@@ -38,11 +38,11 @@ F,Companion flange face,-164.0,-1465.253,160.0617,Y,Prior construction coordinat
 R,Carrier center,-108.0,1156.8,94.0,X,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
 R,Companion flange face,-142.0,896.9382,62.0492,Y,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
 Rear LH lower link,Frame,498.5,407.0,78.0,X,Rear05 design coordinates unchanged
-Rear LH lower link,Axle,498.5,1164.3695,-12.7881,X,Rear05 design coordinates unchanged
+Rear LH lower link,Axle,498.5,1093.9565,7.3300,X,Complete03 inferred forward clocking of rear axle bracket
 Rear LH upper link,Frame,249.5,828.0,232.0,X,Rear05 design coordinates unchanged
 Rear LH upper link,Axle,249.5,1178.8158,236.8121,X,Rear05 design coordinates unchanged
 Rear RH lower link,Frame,-498.5,407.0,78.0,X,Rear05 design coordinates unchanged
-Rear RH lower link,Axle,-498.5,1164.3695,-12.7881,X,Rear05 design coordinates unchanged
+Rear RH lower link,Axle,-498.5,1093.9565,7.3300,X,Complete03 inferred forward clocking of rear axle bracket
 Rear RH upper link,Frame,-249.5,828.0,232.0,X,Rear05 design coordinates unchanged
 Rear RH upper link,Axle,-249.5,1178.8158,236.8121,X,Rear05 design coordinates unchanged
 Rear panhard,Frame,-576.0,1371.0,188.0,Y,Rear05 design coordinates unchanged
@@ -59,17 +59,17 @@ Rear LH shock,lower,637.2402,1027.3657,-33.2812,eye,Final01 front / shock02 rear
 Rear LH shock,upper,427.0312,985.0908,408.2932,stem,Final01 front / shock02 rear mounting coordinates
 Rear RH shock,lower,-637.2401,1027.3657,-33.2812,eye,Final01 front / shock02 rear mounting coordinates
 Rear RH shock,upper,-427.0313,985.0908,408.2932,stem,Final01 front / shock02 rear mounting coordinates
-front sway LH,axle carrier pivot,396.875,-1590.346,171.3632,X,Final01 constructed geometry; photo estimate
-front sway LH,D-bushing center,396.875,-1546.346,179.3632,X,Final01 constructed geometry; photo estimate
-front sway LH,frame end-link eye,291.0,-1320.0,228.41,X,Final01 constructed geometry; photo estimate
-front sway LH,bar end eye,291.0,-1348.0,147.0,Z,Final01 constructed geometry; photo estimate
-rear sway LH,D-bushing center,434.0,1249.5953,27.6152,X,Final01 constructed geometry; photo estimate
-rear sway LH,frame stud,565.616,1030.0,280.183,Z,Final01 constructed geometry; photo estimate
-rear sway LH,bar end eye,636.0,946.0,65.0,link,Complete02 provisional rear droop solution
-front sway RH,axle carrier pivot,-396.875,-1590.346,171.3632,X,Final01 constructed geometry; photo estimate
-front sway RH,D-bushing center,-396.875,-1546.346,179.3632,X,Final01 constructed geometry; photo estimate
-front sway RH,frame end-link eye,-291.0,-1320.0,228.41,X,Final01 constructed geometry; photo estimate
-front sway RH,bar end eye,-291.0,-1348.0,147.0,Z,Final01 constructed geometry; photo estimate
-rear sway RH,D-bushing center,-434.0,1249.5953,27.6152,X,Final01 constructed geometry; photo estimate
-rear sway RH,frame stud,-565.616,1030.0,280.183,Z,Final01 constructed geometry; photo estimate
-rear sway RH,bar end eye,-636.0,946.0,65.0,link,Complete02 provisional rear droop solution
+front sway LH,axle link pivot,396.875,-1590.346,171.3632,X,Complete03 photo-informed layout / provisional dimensions
+front sway LH,frame hanger pivot,291,-1320,228.41,X,Complete03 photo-informed layout / provisional dimensions
+front sway LH,D-bushing center,291,-1320,165.41,X,Complete03 photo-informed layout / provisional dimensions
+front sway LH,bar end eye,396.875,-1571,240,stud,Complete03 photo-informed layout / provisional dimensions
+rear sway LH,D-bushing center,434,1249.5953,27.6152,X,Complete03 photo-informed layout / provisional dimensions
+rear sway LH,frame stud,565.616,1030,277.9945,Z,Complete03 photo-informed layout / provisional dimensions
+rear sway LH,bar end eye,565.616,887,83,X,Complete03 photo-informed layout / provisional dimensions
+front sway RH,axle link pivot,-396.875,-1590.346,171.3632,X,Complete03 photo-informed layout / provisional dimensions
+front sway RH,frame hanger pivot,-291,-1320,228.41,X,Complete03 photo-informed layout / provisional dimensions
+front sway RH,D-bushing center,-291,-1320,165.41,X,Complete03 photo-informed layout / provisional dimensions
+front sway RH,bar end eye,-396.875,-1571,240,stud,Complete03 photo-informed layout / provisional dimensions
+rear sway RH,D-bushing center,-434,1249.5953,27.6152,X,Complete03 photo-informed layout / provisional dimensions
+rear sway RH,frame stud,-565.616,1030,277.9945,Z,Complete03 photo-informed layout / provisional dimensions
+rear sway RH,bar end eye,-565.616,887,83,X,Complete03 photo-informed layout / provisional dimensions

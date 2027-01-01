@@ -56,6 +56,9 @@ def axle(which,travel,roll):
     result=dict(axle=which,heave=travel,roll=roll,dx=sol.x[0],dy=sol.x[1],
                 yaw=sol.x[3],pinion=np.rad2deg(np.arcsin(axis[2])),
                 closure_max=max(abs(sol.fun)),pan_error=sol.fun[-1])
+    # Save the solved axle transformation for the Blender bar sweep.
+    for i in range(3):
+        for j in range(3): result[f"r{i}{j}"]=R[i,j]
     for s in SIDES:
         label=which+" "+s+" shock"
         b,t=pair(label,"lower","upper")
@@ -64,10 +67,11 @@ def axle(which,travel,roll):
         result[s+"_droop"]=SHOCKS[label]["extended_mm"]-length
         bar=which.lower()+" sway "+s
         d,e=pair(bar,"D-bushing center","bar end eye")
-        q=P[bar,"frame end-link eye" if front else "frame stud"]
+        q=P[bar,"axle link pivot" if front else "frame stud"]
         # Solve each lever independently, then use the differential angle as twist.
         def link(theta):
-            return norm(m(d+spin(X,theta[0])@(e-d))-q)-norm(e-q)
+            tip=d+spin(X,theta[0])@(e-d)
+            return norm(tip-m(q) if front else m(tip)-q)-norm(e-q)
         arm=least_squares(link,[0.],bounds=(-89.,89.))
         result[s+"_lever"]=arm.x[0]
         result[s+"_link_error"]=abs(link(arm.x))
@@ -105,7 +109,7 @@ def run():
             row,R,m=axle(which,h,r)
             for sector in (range(-50,41,5) if which=="Front" and not h and not r else [0]):
                 extra=steering(R,m,sector) if which=="Front" else {}
-                rows.append({k:round(float(v),5) if k!="axle" else v for k,v in (row|extra).items()})
+                rows.append({k:round(float(v),9 if k.startswith("r") else 5) if k!="axle" else v for k,v in (row|extra).items()})
     with (ROOT/"validation/kinematics.csv").open("w",newline="") as f:
         w=csv.DictWriter(f,fieldnames=rows[0],lineterminator="\n")
         w.writeheader()

@@ -1,4 +1,4 @@
-"""J80 front suspension 01. Blender 4.5. Dimensions in mm, exported in metres."""
+"""J80 digital chassis Complete 03. Blender 4.5. Dimensions in mm, exported in metres."""
 import bpy,bmesh,math,csv,json,sys
 from pathlib import Path
 from mathutils import Vector as V
@@ -312,85 +312,131 @@ for front in (True,):
 bpy.context.view_layer.update()
 def tree(o):
  return BVHTree.FromPolygons([o.matrix_world@v.co for v in o.data.vertices],[p.vertices[:] for p in o.data.polygons])
-def collar(n,p,a,r,l,m=steel):return cyl(n,p,a,r,l,m)
 root=col('J80 | Anti-roll bars')
 def fast(n,p,a,r,h):
  rod(n+' bolt',p-a*h,p+a*(h+12),r,bolt)
  hexhead(n+' head',p-a*h,-a,r*1.6)
  hexhead(n+' nut',p+a*h,a,r*1.6)
-def barclamp(p,r,width,normal,sp):
- # rubber saddle with flat mounting land and rounded U strap, open bore along X
- w=width/2;a=normal.normalized();d=X.cross(a).normalized()
- rings=[]
+# Complete 03. All pickup locations below are in design-pose world mm.
+with (P.parents[1]/'data/current_design_points_mm.csv').open(encoding='utf-8-sig') as fp:
+ design={(a,k):V(tuple(map(float,r[:3]))) for a,k,*r in list(csv.reader(fp))[1:]}
+
+# Re-clock the existing clevis about the axle tube. Keep its pin bore concentric
+# and the frame eye fixed. Only the straight link tube changes length.
+for s,side in [(-1,'RH'),(1,'LH')]:
+ label='Rear '+side+' lower link'
+ fixed=design[label,'Frame']
+ old=V((s*498.5,1164.3695,-12.7881))
+ new=design[label,'Axle']
+ hub=V((old.x,1156.8,94))
+ assert abs((old-hub).length-(new-hub).length)<.01
+ clock=(old-hub).rotation_difference(new-hub)
+ align=(old-fixed).rotation_difference(new-fixed)
+ along=(old-fixed).normalized()
+ for o in list(scene.objects):
+  if o.type!='MESH':continue
+  if o.name.startswith('R '+side+' lower arm '):
+   worldmap(o,lambda v:(hub+clock@(v*1000-hub))*.001)
+  elif o.name.startswith(label+' Axle ') or o.name.startswith(label+' weld ') and o.name.endswith('.001'):
+   worldmap(o,lambda v:(new+align@(v*1000-old))*.001)
+  elif o.name.startswith(label+' weld '):
+   worldmap(o,lambda v:(fixed+align@(v*1000-fixed))*.001)
+  elif o.name==label+' tube':
+   def shorten(v):
+    u=v*1000-fixed
+    a=u.dot(along)
+    # Preserve the original overlap at each weld neck.
+    t=max(0,min(1,(a-27)/((old-fixed).length-54)))
+    return (fixed+align@u+(new-fixed).normalized()*(((new-fixed).length-(old-fixed).length)*t))*.001
+   worldmap(o,shorten)
+bpy.context.view_layer.update()
+enamel=mat('Stabilizer | blue enamel',(.046,.225,.321))
+def barclamp(p,r,width,up,spacing):
+ # The D-flat seats against the underside of the mounting plate.
+ y=up.cross(X);h=22.5;rad=r+7;w=width/2
+ section=[(rad*cos(k*pi/32),-rad*sin(k*pi/32)) for k in range(33)]
+ plate('D bushing',p,y,up,section+[(-rad,h),(rad,h)],width,rub,[(p,X,2*r,width+10)],.45)
+ profile=[(rad+3,h)]+[((rad+3)*cos(k*pi/32),-(rad+3)*sin(k*pi/32)) for k in range(33)]+[(-rad-3,h),(-rad,h)]+section[::-1]+[(rad,h)]
+ plate('formed clamp',p,y,up,profile,width-2,steel,b=.65)
  for j in [-1,1]:
-  pts=[]
-  for k in range(65):
-   theta=k*pi/32;u=cos(theta);v=sin(theta)
-   pts.append(p+X*j*w+d*(r+8)*u+a*max(-(r+8), (r+8)*v))
-  rings.append(pts)
- # use annular rubber bushing and formed strap with tabs
- ring('D bushing',p,X,r,r+7,width,rub)
- cross=[]
- for R,seq in [(r+10,range(33)),(r+7,reversed(range(33)))]:
-  for k in seq:
-   theta=k*pi/32;cross.append(a*(R*sin(theta))+d*(R*cos(theta)))
- wrap('formed clamp',[[p+X*j*w+v for v in cross] for j in [-1,1]],steel,True)
- for j in [-1,1]:
-  land=p+d*j*sp/2-a*(r+8)
-  plate('clamp tab',land,X,d,rect(width,15,3),4,steel,[(land,a,10.5,20)],.8)
-  rod('clamp bolt shank',land+a*3,land-a*10,5,bolt);hexhead('clamp bolt',land+a*2,a,8)
-def linkstem(p,q):
- d=(q-p).normalized()
- rod('link shank',p-d*28,q+d*28,6.5,bush,40)
- rod('link body',p+d*26,q-d*26,10,metal,40)
- for n,t,w in [('lower',p,d),('upper',q,-d)]:
-  for j in [-1,1]:
-   collar(n+' rubber cushion',t+w*j*12,w,15,14,rub)
-   ring(n+' cup',t+w*j*20,w,6.7,17,2.5,light)
-  hexhead(n+' nut',t-w*22,-w,10)
-# Front bar behind axle. D mount carrier via the axle crown clevis.
+  u=y*j;land=p+up*(h-2)+u*(spacing/2)
+  tab=[(rad+.4-spacing/2,-w+1),(7,-w+1),(10,-w+4),(10,w-4),(7,w-1),(rad+.4-spacing/2,w-1)]
+  plate('clamp tab',land,u,X,tab,4,steel,[(land,up,10.6,18)],.55)
+  rod('clamp bolt shank',land-up*2,land+up*10,5,bolt)
+  hexhead('clamp bolt',land-up*2,-up,8)
+def joint(n,p,width):
+ ring(n+' sleeve',p,X,7.1,9,width,bush)
+ ring(n+' rubber',p,X,9,13,width-1,rub)
+ ring(n+' eye',p,X,13,16,width-4,metal)
+def cushions(p,a,h,slope=0):
+ for j in (-1,1):
+  k=a*j
+  cushion=turn('link rubber',p,k,[(h,6.6),(h,13),(h+2,15),(h+10,15),(h+12,13),(h+12,6.6)],rub,40,True)
+  if slope:
+   # Conform only the seat to the inclined shelf. The steel cup stays square.
+   for v in cushion.data.vertices:
+    d=v.co*1000-p
+    v.co.z+=.001*slope*d.y*max(0,min(1,(h+12-d.dot(k))/12))
+   cushion.data.update()
+  turn('link cup',p,k,[(h+12,6.6),(h+12,13),(h+10,15),(h+11,16.5),(h+14,14),(h+14,6.6)],light,40,True)
+ hexhead('link nut',p+a*(h+14),a,10)
+def blade(p,a,t):
+ # Flatten the bar before the cross-drilled eye.
+ u=a.cross(t).normalized()
+ outline=[(16*cos(i*pi/24),-16*sin(i*pi/24)) for i in range(25)]+[(-14,24),(-10,35),(10,35),(14,24)]
+ plate('forged tip',p,u,t,outline,12,enamel,[(p,a,14.6,28)],1.5)
+ return p+t*29
 ax='Front stabilizer';group=col(ax,root)
 fpath=[]
-fa=mm((396.875,-1585.2,164))
-# transverse pivots behind crown, away from the steering tie rod.
-fy=fa.y+44;fz=fa.z+8
-for s in [-1,1]:
- p=V((s*fa.x,fa.y,fa.z));c=V((s*fa.x,fy,fz))
- ring('axle carrier sleeve',p,X,7.1,13.5,34,bush)
- fast('axle carrier',p,X,7,22)
- # offset D bushing bracket from carrier
- plate('carrier',p+X*15,Y,Z,rect(36,32,5),5,steel,[(p+X*15,X,14,20)],1)
- # bridge along y between bolt and bar saddle
- rod('carrier bridge',p,c-Z*18,11,steel)
- barclamp(c,14,34,Z,60)
- q=V((s*291,-1320,228.41));e=V((s*291,-1348,147))
- ring('upper link eye',q,X,7.1,16,23,metal);ring('upper rubber',q,X,7.1,12,27,rub)
- fast('frame link',q,X,7,17)
- ring('bar tip eye',e,Z,7.1,18,12,metal)
- # stem joint to upper eye with short stem and eye
- d=(q-e).normalized();rod('endlink body',e+d*18,q-d*13,9,metal)
+for s,side in [(-1,'RH'),(1,'LH')]:
+ key='front sway '+side
+ q,c,p,e=[design[key,k] for k in ('frame hanger pivot','D-bushing center','axle link pivot','bar end eye')]
+ joint('hanger',q,24.4)
+ fast('hanger pin',q-X*s*4,X*s,6.8,16)
+ sole=c+Z*25.5
+ plate('hanger foot',sole,X,Y,rect(39,92,5),6,steel,[(sole+j*Y*34,Z,10.6,25) for j in [-1,1]])
  for j in [-1,1]:
-  collar('link cushion',e+Z*j*12,Z,14,12,rub);ring('link cup',e+Z*j*19,Z,6.7,16,2,light)
- fast('end stem',e,Z,6.5,21)
- # path from outer tip to pivot, then centre arch clears nose
- pts=[e,V((s*327,-1388,150)),V((s*440,fy+76,fz)),V((s*450,fy,fz)),V((s*361,fy,fz)),V((s*334,fy,fz)),V((s*285,fy+55,fz+66)),V((s*142,fy+74,fz+77)),V((s*45,fy+74,fz+77))]
- if s<0:fpath+=pts
- else:fpath+=pts[::-1]
-bend('28mm bar',fpath,14,metal)
-# Rear bar rides under the matched axle saddles and returns forward.
+  plate('hanger web',sole+j*X*7,Y,Z,[(-26,2),(26,2),(12,26),(9,26),(6,24),(0,23),(-6,24),(-9,26),(-12,26)],4,steel,b=.7)
+ barclamp(c,14,34,Z,68)
+ joint('axle end link',p,34)
+ fast('axle end link pin',p,X*s,6.8,21)
+ a=(e-p).normalized()
+ rod('end link stem',p+a*13,e+a*33,6.5,bolt)
+ rod('end link shoulder',p+a*14,e-a*19,9,metal)
+ cushions(e,a,6)
+ tip=blade(e,a,a.cross(X))
+ pts=[tip,V((s*383,-1450,193)),V((s*359,c.y,c.z)),V((s*323,c.y,c.z)),V((s*250,c.y,c.z)),V((s*171,c.y+45,c.z+12)),V((s*50,c.y+45,c.z+12))]
+ fpath+=pts if s<0 else pts[::-1]
+bend('28mm bar',fpath,14,enamel)
+
 ax='Rear stabilizer';group=col(ax,root)
-R=around(V((0,1.1568,.094)),Matrix.Rotation(radians(-4),4,'X'))
-def rear(p):return R@(V(p)*.001)*1000
 rpath=[]
-for s in [-1,1]:
- c=rear((s*434,1254,34.25))
- barclamp(c,12.5,37,-(R.to_3x3()@Z),68)
- e=V((s*636,946,65));q=V((s*565.616,1030,280.183))
- ring('bar end eye',e,(q-e).normalized(),7,17,11,metal);linkstem(e,q)
- pts=[e,V((s*640,980,144)),V((s*628,1065,177)),V((s*569,1180,190)),V((s*563,1285,139)),V((s*542,c.y+9,c.z)),V((s*477,c.y,c.z)),V((s*386,c.y,c.z)),V((s*260,c.y+105,c.z-32)),V((s*45,c.y+105,c.z-32))]
- if s<0:rpath+=pts
- else:rpath+=pts[::-1]
-bend('25mm bar',rpath,12.5,metal)
+for s,side in [(-1,'RH'),(1,'LH')]:
+ key='rear sway '+side
+ c,q,e=[design[key,k] for k in ('D-bushing center','frame stud','bar end eye')]
+ barclamp(c,12.5,37,Matrix.Rotation(radians(-4),3,'X')@Z,68)
+ # Transverse lower pin, rubber eye outboard of the forged blade, vertical top stud.
+ joint('lower link',e,28)
+ eye=e-X*s*20
+ fast('lower pin',e-X*s*6,X*s,7,20)
+ cushions(q,Z,2.2575,.08086)
+ # Ease the link forward below its vertical stud to clear the inclined damper.
+ neck=q-Z*16.2575
+ rod('upper stud',q+Z*31,neck-Z*8,6.5,bolt)
+ # Smooth tangency at the stud and transverse eye.
+ a=neck-Z*21
+ b=q+X*s*27-Y*29-Z*38
+ mid=q+X*s*27-Y*62-Z*65
+ tail=e+(q-e).normalized()*14
+ def bezier(u,v,w,x,t):
+  return u*(1-t)**3+v*(3*t*(1-t)**2)+w*(3*t*t*(1-t))+x*t**3
+ stempath=[bezier(neck,a,b,mid,i/24) for i in range(24)]
+ stempath.extend(bezier(mid,2*mid-b,tail+(q-e).normalized()*37,tail,i/24) for i in range(25))
+ sweep('end link',stempath,9,metal,32,X)
+ tip=blade(eye,X,V((0,.66,-.7513)).normalized())
+ pts=[tip,V((s*566,1007,-54)),V((s*568,1101,-85)),V((s*562,1157,-64)),V((s*548,1220,c.z)),V((s*507,c.y,c.z)),V((s*477,c.y,c.z)),V((s*386,c.y,c.z)),V((s*260,c.y+105,c.z-32)),V((s*45,c.y+105,c.z-32))]
+ rpath+=pts if s<0 else pts[::-1]
+bend('25mm bar',rpath,12.5,enamel)
 bpy.context.view_layer.update()
 # Check overlaps involving the new bars and straight tie rod against the rest.
 ts={o:tree(o) for o in scene.objects if o.type=='MESH' and not o.hide_render}
@@ -406,12 +452,15 @@ for s,side in [(-1,'RH'),(1,'LH')]:
  print(side,'caster',math.degrees(math.atan2(d.y,d.z)),'sai',math.degrees(math.atan2(-s*d.x,d.z)))
 d=ctr('F Pinion nut')-ctr('F Pinion seal');print('front pinion nose up',math.degrees(math.atan2(d.z,d.y)))
 if '--quick' not in sys.argv:
+ view('FrontMount',(.026,-1.10,.01),(.335,-1.453,.211),.54,1550,1120)
+ view('RearMount',(.09,1.001,-.07),(.519,1.073,.078),.63,1550,1120)
+ view('RearPassage',(.74,.654,-.254),(.519,1.073,.078),.63,1550,1120)
  view('FrontUnder',(0,-.45,-1.14),(0,-1.53,.105),1.83,1650,950)
  view('RearUnder',(0,.21,-1.28),(0,1.16,.12),1.82,1650,950)
  cam=view('Front',(-1.66,-.48,-.56),(0,-1.53,.245),1.96,1720,950)
  viewport((0,-1.53,.245),1.32,cam)
 scene.render.filepath='//Front.png'
-bpy.ops.wm.save_as_mainfile(filepath=str(O/'J80_Chassis_Complete_02.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(O/'J80_Chassis_Complete_03.blend'),compress=True)
 
 
 
