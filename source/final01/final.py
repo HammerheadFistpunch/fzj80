@@ -1,4 +1,4 @@
-"""J80 digital chassis Complete 04. Blender 4.5. Dimensions in mm, exported in metres."""
+"""J80 digital chassis Complete 05. Blender 4.5. Dimensions in mm, exported in metres."""
 import bpy,bmesh,math,csv,json,sys
 from pathlib import Path
 from mathutils import Vector as V
@@ -203,13 +203,7 @@ bpy.context.view_layer.update()
 for o in scene.objects:
  if o.type!='MESH':continue
  n=o.name
- if ' | forged leading arm' in n:
-  # Keep the forged section, set the rise behind the steering sweep.
-  def relief(p):
-   a=ramp((p.y+1.570)/.135)
-   b=ramp((-p.y-1.110)/.245)
-   return p-Z*(.056*a*a*(3-2*a)*b*b*(3-2*b))
-  worldmap(o,relief)
+ # Leave the checkpoint arm contour intact after pickup alignment.
  if n.startswith(('02 Tie rod clamp','02 Tie rod pinch','02 Tie rod split sleeve')):
   o.matrix_world=around(V((0,-1.5142,.075)),Matrix.Rotation(pi,4,'X'))@o.matrix_world
  if n.startswith('02 Tie rod ') or (n.startswith('08 ') and ' knuckle rear ' in n):
@@ -317,7 +311,7 @@ def fast(n,p,a,r,h):
  rod(n+' bolt',p-a*h,p+a*(h+12),r,bolt)
  hexhead(n+' head',p-a*h,-a,r*1.6)
  hexhead(n+' nut',p+a*h,a,r*1.6)
-# Complete 04. All pickup locations below are in design-pose world mm.
+# Complete 05. All pickup locations below are in design-pose world mm.
 with (P.parents[1]/'data/current_design_points_mm.csv').open(encoding='utf-8-sig') as fp:
  design={(a,k):V(tuple(map(float,r[:3]))) for a,k,*r in list(csv.reader(fp))[1:]}
 
@@ -386,29 +380,88 @@ def blade(p,a,t):
  outline=[(16*cos(i*pi/24),-16*sin(i*pi/24)) for i in range(25)]+[(-14,24),(-10,35),(10,35),(14,24)]
  plate('forged tip',p,u,t,outline,12,enamel,[(p,a,14.6,28)],1.5)
  return p+t*29
-ax='Front stabilizer';group=col(ax,root)
-fpath=[]
-for s,side in [(-1,'RH'),(1,'LH')]:
- key='front sway '+side
- q,c,p,e=[design[key,k] for k in ('frame hanger pivot','D-bushing center','axle link pivot','bar end eye')]
- joint('hanger',q,24.4)
- fast('hanger pin',q-X*s*4,X*s,6.8,16)
+def ball_hanger(q,c,s):
+ # The stud bears on just the inboard plate. The socket, neck and foot
+ # articulate together. Coordinates along the stud increase outboard.
+ a=X*s
+ turn('ball stud',q,a,[(-42,5.5),(-41,6.65),(-22.2,6.8),(-22.2,8.7),(-20,8.7),
+      (-18,6.3),(-9,6.3)]+[(11*sin(radians(t)),11*cos(radians(t))) for t in range(-55,90,4)],light,48)
+ hexhead('ball stud nut',q-a*30.14,-a,10.6)
+ seat=[(11.16*sin(radians(t)),11.16*cos(radians(t))) for t in range(-36,85,3)]
+ turn('spherical socket',q,a,seat+[(14,1.2),(14,10),(12,14),(9,16),(-5,16),(-8,14),(-8,10)],steel,56,True)
+ cyl('socket cap',q+a*14,a,10.2,2,edge)
+ turn('joint boot',q,a,[(-20,6.4),(-20,9),(-18,9),(-15,13),(-12,14),(-10,13),(-9,14),
+      (-8,14),(-8,10),(-12,10),(-16,6.4)],rub,48,True)
+ ring('boot clip',q-a*18.6,a,9,9.6,1.5,light)
  sole=c+Z*25.5
  plate('hanger foot',sole,X,Y,rect(39,92,5),6,steel,[(sole+j*Y*34,Z,10.6,25) for j in [-1,1]])
- for j in [-1,1]:
-  plate('hanger web',sole+j*X*7,Y,Z,[(-26,2),(26,2),(12,26),(9,26),(6,24),(0,23),(-6,24),(-9,26),(-12,26)],4,steel,b=.7)
+ length=q.z-sole.z-3
+ turn('ball hanger link',q,-Z,[(12.2,6.8),(16,10),(22,9),(length-9,9),(length-3,12),(length+.6,14)],steel)
  barclamp(c,14,34,Z,68)
- joint('axle end link',p,34)
- fast('axle end link pin',p,X*s,6.8,21)
- a=(e-p).normalized()
- rod('end link stem',p+a*13,e+a*33,6.5,bolt)
- rod('end link shoulder',p+a*14,e-a*19,9,metal)
- cushions(e,a,6)
- tip=blade(e,a,a.cross(X))
- pts=[tip,V((s*383,-1450,193)),V((s*359,c.y,c.z)),V((s*323,c.y,c.z)),V((s*250,c.y,c.z)),V((s*171,c.y+45,c.z+12)),V((s*50,c.y+45,c.z+12))]
- fpath+=pts if s<0 else pts[::-1]
-bend('28mm bar',fpath,14,enamel)
 
+def axle_blade(p,s):
+ # A forged, transverse eye fits between the 34 mm clevis ears.
+ ring('eye sleeve',p,X,6.96,8.7,34,bush)
+ ring('eye bush',p,X,8.7,12,20,rub)
+ for j in (-1,1):
+  ring('eye thrust face',p+X*j*11,X,8.7,14.8,2,rub)
+  ring('eye spacer',p+X*j*14.5,X,8.7,12,5,light)
+ fast('clevis pin',p,X*s,6.8,21)
+ outline=[(17.5*cos(i*pi/32),-17.5*sin(i*pi/32)) for i in range(33)]
+ t=V((0,1,-.19)).normalized()
+ normal=X.cross(t)
+ plate('forged tip',p,normal,t,outline+[(-16,21),(-14,32),(14,32),(16,21)],20,enamel,[(p,X,24,50)],1.1)
+ # Blend from a rounded rectangular forging to the round section.
+ sections=[]
+ for l,w,h,power in [(23,9.8,15.2,.35),(31,10,14.3,.45),(41,12.5,14,.75),(55,14,14,1),(60,14,14,1)]:
+  def curve(x):return math.copysign(abs(x)**power,x)
+  sections.append([p+t*l+X*w*curve(cos(i*pi/16))+normal*h*curve(sin(i*pi/16)) for i in range(32)])
+ wrap('forged neck',sections,enamel,True)
+ return p+t*59.5
+
+def front_bar():
+ # Return from each direct axle eye to the chassis bearing.
+ halves=[]
+ for s,side in [(-1,'RH'),(1,'LH')]:
+  key='front sway '+side
+  q,c,e=[design[key,k] for k in ('frame ball center','D-bushing center','bar end eye')]
+  ball_hanger(q,c,s)
+  start=axle_blade(e,s)
+  stop=V((s*353,c.y-32,c.z))
+  pts=[]
+  for j in range(21):
+   t=j/20
+   u=min(1,t*1.48)
+   v=start.lerp(stop,u*u*(3-2*u))
+   v.y=start.y+(stop.y-start.y)*t
+   v.z-=.19*(stop.y-start.y)*t*(1-t)**2
+   pts.append(v)
+  for j in range(1,25):
+   t=j*pi/48
+   pts.append(V((s*(321+32*cos(t)),stop.y+32*sin(t),c.z)))
+  pts.extend([c,c-X*s*22])
+  halves.append(pts)
+ # Split the 124 mm change equally. Lower the hangers by 62 and
+ # change the old 12 mm rise to a 50 mm dip under the
+ # projected pinion line while keeping both bearing runs straight.
+ path=halves[0]
+ for x0,x1,depth0,depth1 in [(-279,-194,0,50),(-116,0,50,0)]:
+  for j in range(33):
+   u=j/32
+   p=V((x0+(x1-x0)*u,c.y,c.z-depth0-(depth1-depth0)*u*u*(3-2*u)))
+   if (p-path[-1]).length>.01:path.append(p)
+ path+=halves[1][::-1]
+ # Parallel transport keeps the tube section normal to its centerline.
+ rings=[];u=X
+ for j,p in enumerate(path):
+  t=(path[min(j+1,len(path)-1)]-path[max(0,j-1)]).normalized()
+  u=(u-t*u.dot(t)).normalized()
+  v=t.cross(u)
+  rings.append([p+14*(u*cos(i*pi/16)+v*sin(i*pi/16)) for i in range(32)])
+ wrap('28mm bar',rings,enamel,True)
+
+ax='Front stabilizer';group=col(ax,root)
+front_bar()
 # Replace the two old pads and the bolt-on shelf on each side. The LH rail
 # has the measured pair of openings. Use its aft station for both brackets.
 old_shelves=[o for o in scene.objects if o.name.startswith(('LH rear stabilizer |','RH rear stabilizer |'))]
@@ -478,7 +531,11 @@ for s,side in [(-1,'RH'),(1,'LH')]:
  print(side,'caster',math.degrees(math.atan2(d.y,d.z)),'sai',math.degrees(math.atan2(-s*d.x,d.z)))
 d=ctr('F Pinion nut')-ctr('F Pinion seal');print('front pinion nose up',math.degrees(math.atan2(d.z,d.y)))
 if '--quick' not in sys.argv:
- view('FrontMount',(.026,-1.10,.01),(.335,-1.453,.211),.54,1550,1120)
+ view('FrontMount',(.16,-1.096,.13),(.318,-1.37,.158),.363,1550,1120)
+ view('FrontClevis',(.14,-1.431,.255),(.396,-1.575,.161),.242,1550,1120)
+ view('FrontPinion',(-.164,-.964,.173),(-.164,-1.37,.153),.55,1550,1070)
+ view('FrontBar',(0,-.987,.15),(0,-1.365,.15),1.08,1770,930)
+ view('RadiusArm',(.844,-1.083,.017),(.396,-1.332,.107),1.18,1650,1080)
  view('RearAlignment',(1.35,.8034177,.18),(.55,.8034177,.18),.508,1550,1120)
  view('RearMount',(1.24,.503,-.052),(.551,.82,.169),.475,1550,1120)
  view('RearPassage',(.91,.55,-.202),(.516,1.024,.071),.752,1630,1120)
@@ -486,12 +543,12 @@ if '--quick' not in sys.argv:
  view('FrontUnder',(0,-.45,-1.14),(0,-1.53,.105),1.83,1650,950)
  view('RearUnder',(0,.21,-1.28),(0,1.16,.12),1.82,1650,950)
  view('Front',(-1.66,-.48,-.56),(0,-1.53,.245),1.96,1720,950)
- cam=bpy.data.objects['RearPassage']
+ cam=bpy.data.objects['FrontBar']
  scene.camera=cam
- scene.render.resolution_x=1630;scene.render.resolution_y=1120
- viewport((.516,1.024,.071),.56,cam)
-scene.render.filepath='//RearPassage.png'
-bpy.ops.wm.save_as_mainfile(filepath=str(O/'J80_Chassis_Complete_04.blend'),compress=True)
+ scene.render.resolution_x=1770;scene.render.resolution_y=930
+ viewport((0,-1.365,.15),.775,cam)
+scene.render.filepath='//FrontBar.png'
+bpy.ops.wm.save_as_mainfile(filepath=str(O/'J80_Chassis_Complete_05.blend'),compress=True)
 
 
 

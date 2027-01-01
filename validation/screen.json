@@ -3,7 +3,7 @@
     4.000055439708452,
     3.999916041801451
   ],
-  "meshes": 1608,
+  "meshes": 1596,
   "body_lips_error_mm": {
     "A": 0.0007330573821694527,
     "a": 0.000732421875,
@@ -33,7 +33,164 @@
   "F_wms": 1612.900146484375,
   "R_wms": 1612.900146484375,
   "tie_axis_max_mm": 0.0,
-  "steer_contacts": {},
+  "steer_contacts": {
+    "-50.0": {
+      "02 Tie rod cross tube": [
+        "RH | forged leading arm"
+      ],
+      "02 Tie rod split sleeve": [
+        "RH | forged leading arm"
+      ],
+      "02 Tie rod straight forged end": [
+        "RH | forged leading arm"
+      ]
+    },
+    "-45.0": {
+      "02 Tie rod cross tube": [
+        "RH | forged leading arm"
+      ],
+      "02 Tie rod split sleeve": [
+        "RH | forged leading arm"
+      ],
+      "02 Tie rod straight forged end": [
+        "RH | forged leading arm"
+      ]
+    },
+    "-40.0": {
+      "02 Tie rod cross tube": [
+        "RH | forged leading arm"
+      ],
+      "02 Tie rod split sleeve": [
+        "RH | forged leading arm"
+      ],
+      "02 Tie rod straight forged end": [
+        "RH | forged leading arm"
+      ]
+    },
+    "-35.0": {
+      "02 Tie rod cross tube": [
+        "RH | forged leading arm"
+      ],
+      "02 Tie rod split sleeve": [
+        "RH | forged leading arm"
+      ]
+    },
+    "-30.0": {
+      "02 Tie rod cross tube": [
+        "RH | forged leading arm"
+      ],
+      "02 Tie rod split sleeve": [
+        "RH | forged leading arm"
+      ]
+    },
+    "-25.0": {
+      "02 Tie rod cross tube": [
+        "LH | forged leading arm",
+        "RH | forged leading arm"
+      ],
+      "02 Tie rod split sleeve": [
+        "RH | forged leading arm"
+      ]
+    },
+    "-20.0": {
+      "02 Tie rod cross tube": [
+        "LH | forged leading arm",
+        "RH | forged leading arm"
+      ]
+    },
+    "-15.0": {
+      "02 Tie rod cross tube": [
+        "LH | forged leading arm",
+        "RH | forged leading arm"
+      ]
+    },
+    "-10.0": {
+      "02 Tie rod cross tube": [
+        "LH | forged leading arm",
+        "RH | forged leading arm"
+      ]
+    },
+    "-5.0": {
+      "02 Tie rod cross tube": [
+        "LH | forged leading arm",
+        "RH | forged leading arm"
+      ]
+    },
+    "0.0": {
+      "02 Tie rod cross tube": [
+        "LH | forged leading arm",
+        "RH | forged leading arm"
+      ]
+    },
+    "5.0": {
+      "02 Tie rod cross tube": [
+        "LH | forged leading arm",
+        "RH | forged leading arm"
+      ]
+    },
+    "10.0": {
+      "02 Tie rod cross tube": [
+        "LH | forged leading arm",
+        "RH | forged leading arm"
+      ]
+    },
+    "15.0": {
+      "02 Tie rod cross tube": [
+        "LH | forged leading arm",
+        "RH | forged leading arm"
+      ]
+    },
+    "20.0": {
+      "02 Tie rod cross tube": [
+        "LH | forged leading arm",
+        "RH | forged leading arm"
+      ],
+      "02 Tie rod split sleeve.001": [
+        "LH | forged leading arm"
+      ]
+    },
+    "25.0": {
+      "02 Tie rod cross tube": [
+        "LH | forged leading arm"
+      ],
+      "02 Tie rod split sleeve.001": [
+        "LH | forged leading arm"
+      ]
+    },
+    "30.0": {
+      "02 Tie rod cross tube": [
+        "LH | forged leading arm"
+      ],
+      "02 Tie rod split sleeve.001": [
+        "LH | forged leading arm"
+      ],
+      "02 Tie rod straight forged end.001": [
+        "LH | forged leading arm"
+      ]
+    },
+    "35.0": {
+      "02 Tie rod cross tube": [
+        "LH | forged leading arm"
+      ],
+      "02 Tie rod split sleeve.001": [
+        "LH | forged leading arm"
+      ],
+      "02 Tie rod straight forged end.001": [
+        "LH | forged leading arm"
+      ]
+    },
+    "40.0": {
+      "02 Tie rod cross tube": [
+        "LH | forged leading arm"
+      ],
+      "02 Tie rod split sleeve.001": [
+        "LH | forged leading arm"
+      ],
+      "02 Tie rod straight forged end.001": [
+        "LH | forged leading arm"
+      ]
+    }
+  },
   "rear_lower_span_mm": {
     "LH": 690.5820224891148,
     "RH": 690.5820224891148
@@ -57,5 +214,49 @@
     }
   },
   "lever_contacts": {},
-  "scope": "Steering at nominal height. Bar tubes versus axle hardware, frame members, moving damper cans and shields, and rear lower links. Selected link and tip parts versus moving shock bodies and rear lower link tubes and welds. Independent poses only. No tires, springs in motion or full hardware sweep."
+  "front_pinion_gap_mm": {
+    "-75.0 0.0": 6.446,
+    "-60.0 0.0": 14.862,
+    "-30.0 0.0": 31.335,
+    "0.0 0.0": 47.525,
+    "20.0 0.0": 55.87,
+    "36.0 0.0": 62.526,
+    "60.0 0.0": 72.686,
+    "80.0 0.0": 81.276,
+    "0.0 -6.0": 30.462,
+    "0.0 -3.0": 39.136,
+    "0.0 3.0": 53.174,
+    "0.0 6.0": 58.133
+  },
+  "front_arm_gap_mm": {
+    "LH -75.0 0.0": 23.438,
+    "RH -75.0 0.0": 27.832,
+    "LH -60.0 0.0": 19.402,
+    "RH -60.0 0.0": 22.862,
+    "LH -30.0 0.0": 14.031,
+    "RH -30.0 0.0": 15.497,
+    "LH 0.0 0.0": 12.985,
+    "RH 0.0 0.0": 12.986,
+    "LH 20.0 0.0": 12.996,
+    "RH 20.0 0.0": 12.606,
+    "LH 36.0 0.0": 12.889,
+    "RH 36.0 0.0": 12.478,
+    "LH 60.0 0.0": 11.483,
+    "RH 60.0 0.0": 11.399,
+    "LH 80.0 0.0": 9.679,
+    "RH 80.0 0.0": 10.064,
+    "LH 0.0 -6.0": 21.913,
+    "RH 0.0 -6.0": 11.357,
+    "LH 0.0 -3.0": 17.073,
+    "RH 0.0 -3.0": 10.338,
+    "LH 0.0 3.0": 10.493,
+    "RH 0.0 3.0": 16.946,
+    "LH 0.0 6.0": 11.935,
+    "RH 0.0 6.0": 21.464
+  },
+  "front_hanger_length_mm": {
+    "LH": 125.0,
+    "RH": 125.0
+  },
+  "scope": "Tie rod to restored radius arm contacts are recorded and deferred. Steering at nominal height. Front gap uses a 110 mm diameter envelope projected from the pinion. Bar tubes versus axle hardware, frame members, moving damper cans and shields, and rear lower links. Selected link and tip parts versus moving shock bodies and rear lower link tubes and welds. Independent poses only. No tires, springs in motion or full hardware sweep."
 }

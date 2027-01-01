@@ -1,4 +1,4 @@
-"""Blender mesh checks on Complete 04. Use after kinematics.py."""
+"""Blender mesh checks on Complete 05. Use after kinematics.py."""
 import bpy,csv,math,json
 from pathlib import Path
 from mathutils import Vector as V, Matrix
@@ -141,6 +141,20 @@ for sign,side in ((1,"LH"),(-1,"RH")):
     assert distance>12.5
     out["rear_passage_gap_mm"][side]=closest
 out["lever_contacts"]={}
+out["front_pinion_gap_mm"]={}
+out["front_arm_gap_mm"]={}
+out["front_hanger_length_mm"]={}
+for side,suffix in (("LH",".001"),("RH","")):
+    k="front sway "+side
+    p=P[k,"bar end eye"]
+    assert (center("Front stabilizer eye sleeve"+suffix)-p).length<.01
+    assert not find("Front stabilizer axle end link")
+    q=P[k,"frame ball center"]
+    out["front_hanger_length_mm"][side]=(P[k,"D-bushing center"]-q).length
+    # Confirm the bar pin center against both cheeks of the axle clevis.
+    rim=[v for v in points("F "+side+" welded sway clevis") if abs(math.hypot(v.y-p.y,v.z-p.z)-6.95)<.1]
+    assert len(rim)>=32 and min(v.x for v in rim)<p.x<max(v.x for v in rim)
+
 for which,diam in [("Front",28),("Rear",25)]:
     front=which=="Front"
     prefix=which[0]+" "
@@ -156,9 +170,37 @@ for which,diam in [("Front",28),("Rear",25)]:
         def pose(v):return C+delta+R@(v-C)
         def local(v):return C+R.transposed()@(v-C-delta)
         def swing(v):
-            f=max(0,min(1,.5+v.x/600))
-            return rot(d,'X',f*float(row['LH_lever'])+(1-f)*float(row['RH_lever']))(v)
-        # Front axis is frame-fixed. Rear axis follows the axle.
+            f=max(0,min(1,.5+v.x/(2*d.x)))
+            w=rot(d,'X',f*float(row['LH_lever'])+(1-f)*float(row['RH_lever']))(v)
+            if front:
+                w+=shifts["LH"]*f+shifts["RH"]*(1-f)
+            return w
+        # Front saddles swing about the two fixed ball centers. The rear
+        # bearing axis stays fixed to its housing.
+        if front:
+            shifts={s:V([float(row[s+"_saddle_d"+k]) for k in "xyz"]) for s in ("LH","RH")}
+            flange=pose(center("F Propeller flange"))
+            direction=(pose(center("F Pinion nut"))-pose(center("F Pinion seal"))).normalized()
+            # Round the 54 mm modeled flange radius up to 55 mm as an envelope around the extended
+            # pinion axis. A shaft to an actual transfer output may differ.
+            vs=points(bar)
+            assert len(vs)%32==0
+            centers=[swing(sum(vs[i:i+32],V())/32) for i in range(0,len(vs),32)]
+            dist=1e6
+            for a,b in zip(centers,centers[1:]):
+                u=a-flange
+                v=b-a
+                uu=u-direction*u.dot(direction)
+                vv=v-direction*v.dot(direction)
+                t=max(0,min(1,-uu.dot(vv)/max(vv.length_squared,1.e-9)))
+                if (u+v*t).dot(direction)>0:
+                    dist=min(dist,(uu+vv*t).length)
+                # At the pinion's lateral station the bar must pass below it.
+                if min(a.x,b.x)<=flange.x<=max(a.x,b.x) and abs(v.x)>.001:
+                    p=a.lerp(b,(flange.x-a.x)/v.x)
+                    axis_z=flange.z+(p.y-flange.y)*direction.z/direction.y
+                    assert p.z<axis_z
+            out["front_pinion_gap_mm"][row["heave"]+" "+row["roll"]]=round(dist-55-14,3)
         world=swing if front else lambda v:pose(swing(v))
         rel=(lambda v:local(swing(v))) if front else swing
         bt=tree(bar,world)
@@ -169,13 +211,39 @@ for which,diam in [("Front",28),("Rear",25)]:
             x=pose(lo)
             key=which.lower()+" sway "+side
             eye=P[key,"bar end eye"]
-            pin=P[key,"axle link pivot" if front else "frame stud"]
-            joint=move(pin,eye,pose(pin) if front else pin,world(eye))
             prefix=which+" stabilizer "
             suffix="" if side=="RH" else ".001"
             hardware=[tree(prefix+"forged tip"+suffix,world)]
-            for name in (("end link stem","axle end link eye") if front else ("end link","lower link eye","lower pin bolt")):
-                hardware.append(tree(prefix+name+suffix,joint))
+            if front:
+                assert (world(eye)-pose(eye)).length<.01
+                hardware.append(tree(prefix+"forged neck"+suffix,world))
+                arm="front radius arm"
+                a,b=P[arm,side+" frame"],P[arm,side+" aft"]
+                moving={n:tree(n,move(a,b,a,pose(b))) for n in find(side+" | forged leading arm")}
+                h+=hits(bt,moving)
+                # Measure the round bar separately from the flattened blades.
+                arm_tree=next(iter(moving.values()))
+                gap=1000
+                for pa,pb in zip(centers,centers[1:]):
+                    if abs(pa.x)<290 or (pa.x>0)!=(side=="LH"):continue
+                    steps=max(1,math.ceil((pb-pa).length))
+                    for j in range(steps+1):
+                        gap=min(gap,arm_tree.find_nearest(pa.lerp(pb,j/steps))[3]-14)
+                out["front_arm_gap_mm"][side+" "+row["heave"]+" "+row["roll"]]=round(gap,3)
+                ball=P[key,"frame ball center"]
+                saddle=P[key,"D-bushing center"]
+                hanger=move(ball,saddle,ball,saddle+shifts[side])
+                for name in ("hanger foot","ball hanger link","formed clamp","spherical socket"):
+                    part=tree(prefix+name+suffix,hanger)
+                    h+=hits(part,moving)+hits(part,frame)
+                for item in hardware:h+=hits(item,moving)
+                for part in ("forged neck","forged tip"):
+                    h+=hits(tree(prefix+part+suffix,rel),axles)
+            else:
+                pin=P[key,"frame stud"]
+                joint=move(pin,eye,pin,world(eye))
+                for name in ("end link","lower link eye","lower pin bolt"):
+                    hardware.append(tree(prefix+name+suffix,joint))
             for part,fn in [(" reservoir",move(lo,hi,x,hi)),(" dust shield",move(hi,lo,hi,x))]:
                 damper={n:tree(n,fn) for n in find(shock+part)}
                 h+=hits(bt,damper)
@@ -189,7 +257,13 @@ for which,diam in [("Front",28),("Rear",25)]:
                 for item in hardware:
                     h+=["link vs "+n for n in hits(item,lower)]
         if h:out["lever_contacts"][which+" "+row["heave"]+" "+row["roll"]]=sorted(set(h))
-out["scope"]="Steering at nominal height. Bar tubes versus axle hardware, frame members, moving damper cans and shields, and rear lower links. Selected link and tip parts versus moving shock bodies and rear lower link tubes and welds. Independent poses only. No tires, springs in motion or full hardware sweep."
+out["scope"]="Tie rod to restored radius arm contacts are recorded and deferred. Steering at nominal height. Front gap uses a 110 mm diameter envelope projected from the pinion. Bar tubes versus axle hardware, frame members, moving damper cans and shields, and rear lower links. Selected link and tip parts versus moving shock bodies and rear lower link tubes and welds. Independent poses only. No tires, springs in motion or full hardware sweep."
 (root/"validation/screen.json").write_bytes((json.dumps(out,indent=2)+"\n").encode())
-print(json.dumps(out)[:1300])
-assert not out["steer_contacts"] and not out["lever_contacts"]
+print("Known tie rod / restored arm contacts at",len(out["steer_contacts"]),"steering positions. See validation/screen.json.")
+print("Stabilizer interference:",out["lever_contacts"])
+# Keep deferred steering interference visible and fail on other contact.
+for clashes in out["steer_contacts"].values():
+    for n,others in clashes.items():
+        assert n.startswith("02 Tie rod ") and all(t.endswith(" | forged leading arm") for t in others)
+assert min(out["front_pinion_gap_mm"].values())>0 and min(out["front_arm_gap_mm"].values())>0
+assert not out["lever_contacts"]

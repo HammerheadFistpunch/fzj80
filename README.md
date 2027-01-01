@@ -1,13 +1,15 @@
 # J80 chassis engineering reference
 
-**Complete 04** is the current geometry trial. See the [kinematics audit](docs/KINEMATICS.md) for design changes, known limits and verification. Use the rebuild below to produce the updated assembly from the pinned checkpoint. The handoff documents describe Complete 01.
+**Complete 05** is the current geometry trial. See the [kinematics audit](docs/KINEMATICS.md) for design changes, known limits and verification. Use the rebuild below to produce the updated assembly from the pinned checkpoint. The handoff documents describe Complete 01.
+
+**Open steering issue.** The rearward front tie rod intersects the restored radius arms. See the steering contacts in `validation/screen.json`. The front stabilizer now pins directly to the axle and passes below the projected pinion line.
 
 ## Start here
 
 - [Handoff and decisions](docs/HANDOFF.md): completed work, assumptions, unresolved issues, and scope.
 - [Build and test roadmap](docs/BUILD_AND_TEST.md): what to do next and how to translate into JBeam.
 - [Source and reference map](docs/SOURCES.md): exact revision sequence, rebuild instructions and local inputs.
-- [Current design points](data/current_design_points_mm.csv): 74 design-coordinate rows in mm, with provenance; not all directly measured from the mesh.
+- [Current design points](data/current_design_points_mm.csv): 72 design-coordinate rows in mm, with provenance; not all directly measured from the mesh.
 - [Current steering, arm and axle screen](validation/screen.json) and [motion results](validation/kinematics.csv)
 - [Complete 01 measured model geometry](validation/current_mesh_measurements.json): independently extracted from the saved Blender file, not from a real truck.
 - [Damper lengths](data/shock_lengths_mm.json): current combined front and rear measurements.
@@ -16,7 +18,7 @@
 
 ## Primary editable asset
 
-Build and open **source/final01/output/J80_Chassis_Complete_04.blend** using Blender 4.5 LTS (checked with 4.5.9). No linked external image files were found. The scene is a visual assembly, not a simulation-ready rig and not a fabrication-certified CAD model. The assembly has 1,608 visible mesh objects. Avoid exporting every visual detail into JBeam.
+Build and open **source/final01/output/J80_Chassis_Complete_05.blend** using Blender 4.5 LTS (checked with 4.5.9). No linked external image files were found. The scene is a visual assembly, not a simulation-ready rig and not a fabrication-certified CAD model. The assembly has 1,596 visible mesh objects. Avoid exporting every visual detail into JBeam.
 
 The canonical coordinate frame is X positive toward vehicle left, Y increasing toward the rear, Z up. Blender is in metres; the engineering tables are in mm. Origin Y=0 is the F/f body-mount station, and Z=0 is Toyota's imaginary standard line, not the ground. Axle centerlines are Y=-1693.2 and +1156.8 mm, both Z=94 mm. Wheelbase = 2850 mm.
 
@@ -24,7 +26,7 @@ The canonical coordinate frame is X positive toward vehicle left, Y increasing t
 
 | Folder | Purpose |
 |---|---|
-| models/ | Archived Complete 01 baseline. Use the generator for Complete 04 |
+| models/ | Archived Complete 01 baseline. Use the generator for Complete 05 |
 | checkpoints/ | One prior combined model required to reproduce the final stage |
 | source/ | Selected procedural Blender generators, inspections and verification scripts |
 | data/ | Current design points and shock lengths; prior tables clearly separated |

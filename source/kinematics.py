@@ -67,12 +67,26 @@ def axle(which,travel,roll):
         result[s+"_droop"]=SHOCKS[label]["extended_mm"]-length
         bar=which.lower()+" sway "+s
         d,e=pair(bar,"D-bushing center","bar end eye")
-        q=P[bar,"axle link pivot" if front else "frame stud"]
-        # Solve each lever independently, then use the differential angle as twist.
-        def link(theta):
-            tip=d+spin(X,theta[0])@(e-d)
-            return norm(tip-m(q) if front else m(tip)-q)-norm(e-q)
-        arm=least_squares(link,[0.],bounds=(-89.,89.))
+        if front:
+            # Direct eye at the moving axle. The ball stays fixed and the
+            # D-saddle can swing in two planes. Solve the near-neutral branch.
+            q=P[bar,"frame ball center"]
+            target=m(e)
+            def center_at(theta):
+                return target-spin(X,theta[0])@(e-d)
+            def link(theta):
+                return norm(center_at(theta)-q)-norm(d-q)
+        else:
+            q=P[bar,"frame stud"]
+            def link(theta):
+                return norm(m(d+spin(X,theta[0])@(e-d))-q)-norm(e-q)
+        seed=np.rad2deg(np.arctan2(d[2]-target[2],d[1]-target[1])-np.arctan2(d[2]-e[2],d[1]-e[1])) if front else 0.
+        arm=least_squares(link,[seed],bounds=(-65.,65.))
+        if front:
+            center=center_at(arm.x)
+            assert center[2]<q[2], "Inverted front hanger"
+            result[s+"_ball_swing"]=np.rad2deg(np.arccos(np.clip(unit(d-q)@unit(center-q),-1,1)))
+            for k,v in zip("xyz",center-d):result[s+"_saddle_d"+k]=v
         result[s+"_lever"]=arm.x[0]
         result[s+"_link_error"]=abs(link(arm.x))
     result["twist"]=result["LH_lever"]-result["RH_lever"]
