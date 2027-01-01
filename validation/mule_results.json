@@ -1,0 +1,1105 @@
+{
+  "settle": {
+    "nodes": 787,
+    "beams": 3756,
+    "seconds": 10,
+    "roll_deg": 0,
+    "reference_height_m": 0.46,
+    "start_angles": [
+      4.0,
+      4.0,
+      4.0,
+      4.0
+    ],
+    "ground_angles_4s": [
+      4.217,
+      4.187,
+      3.8,
+      2.328
+    ],
+    "ground_angles_10s": [
+      3.89,
+      3.842,
+      4.154,
+      2.343
+    ],
+    "frame_relative_angles_4s": [
+      5.048,
+      5.04,
+      2.96,
+      3.171
+    ],
+    "frame_relative_angles_10s": [
+      4.687,
+      4.7,
+      3.328,
+      3.172
+    ],
+    "right_road_wheel_deg": [
+      -17.594,
+      -19.136
+    ],
+    "left_road_wheel_deg": [
+      23.996,
+      21.904
+    ],
+    "max_eye_shift_mm": 2.071,
+    "max_sleeve_tilt_deg": 3.439,
+    "max_cross_axle_mm": 3.915,
+    "wheelbase_mm_4s": 2854.79,
+    "wms_mm_4s": [
+      1613.76,
+      1612.151
+    ],
+    "max_twist_deg": [
+      0.56,
+      1.19
+    ],
+    "max_kingpin_split_deg": 0.376,
+    "max_link_span_change_mm": 0.217,
+    "peak_axle_roll_deg": [
+      0.952,
+      0.969
+    ],
+    "shock_rms_mm": 5.498,
+    "FL": {
+      "min_mm": 490.79,
+      "max_mm": 544.92,
+      "compression_margin_mm": 137.73,
+      "extension_margin_mm": 57.06,
+      "stop_compression_mm": 3.71,
+      "settled_spring_mm": 373.93,
+      "settled_shock_mm": 529.8
+    },
+    "FR": {
+      "min_mm": 491.83,
+      "max_mm": 541.41,
+      "compression_margin_mm": 138.77,
+      "extension_margin_mm": 60.57,
+      "stop_compression_mm": 3.33,
+      "settled_spring_mm": 371.51,
+      "settled_shock_mm": 527.77
+    },
+    "RL": {
+      "min_mm": 401.34,
+      "max_mm": 483.53,
+      "compression_margin_mm": 40.66,
+      "extension_margin_mm": 120.99,
+      "stop_compression_mm": 0,
+      "settled_spring_mm": 304.56,
+      "settled_shock_mm": 457.65
+    },
+    "RR": {
+      "min_mm": 393.89,
+      "max_mm": 477.39,
+      "compression_margin_mm": 33.21,
+      "extension_margin_mm": 127.13,
+      "stop_compression_mm": 0,
+      "settled_spring_mm": 300.83,
+      "settled_shock_mm": 449.74
+    }
+  },
+  "drop": {
+    "nodes": 787,
+    "beams": 3756,
+    "seconds": 10,
+    "roll_deg": 0,
+    "reference_height_m": 0.65,
+    "start_angles": [
+      4.0,
+      4.0,
+      4.0,
+      4.0
+    ],
+    "ground_angles_4s": [
+      4.413,
+      4.462,
+      3.525,
+      2.121
+    ],
+    "ground_angles_10s": [
+      3.744,
+      3.759,
+      4.281,
+      2.334
+    ],
+    "frame_relative_angles_4s": [
+      5.341,
+      5.422,
+      2.584,
+      3.066
+    ],
+    "frame_relative_angles_10s": [
+      4.549,
+      4.593,
+      3.463,
+      3.155
+    ],
+    "right_road_wheel_deg": [
+      -17.391,
+      -19.036
+    ],
+    "left_road_wheel_deg": [
+      24.108,
+      21.95
+    ],
+    "max_eye_shift_mm": 5.066,
+    "max_sleeve_tilt_deg": 3.156,
+    "max_cross_axle_mm": 18.947,
+    "wheelbase_mm_4s": 2855.121,
+    "wms_mm_4s": [
+      1613.784,
+      1612.196
+    ],
+    "max_twist_deg": [
+      1.987,
+      4.418
+    ],
+    "max_kingpin_split_deg": 0.379,
+    "max_link_span_change_mm": 1.269,
+    "peak_axle_roll_deg": [
+      1.538,
+      1.491
+    ],
+    "shock_rms_mm": 15.089,
+    "FL": {
+      "min_mm": 478.98,
+      "max_mm": 564.27,
+      "compression_margin_mm": 125.92,
+      "extension_margin_mm": 37.71,
+      "stop_compression_mm": 17.26,
+      "settled_spring_mm": 376.08,
+      "settled_shock_mm": 531.93
+    },
+    "FR": {
+      "min_mm": 480.49,
+      "max_mm": 563.3,
+      "compression_margin_mm": 127.43,
+      "extension_margin_mm": 38.68,
+      "stop_compression_mm": 17.1,
+      "settled_spring_mm": 373.14,
+      "settled_shock_mm": 529.54
+    },
+    "RL": {
+      "min_mm": 375.67,
+      "max_mm": 522.88,
+      "compression_margin_mm": 14.99,
+      "extension_margin_mm": 81.64,
+      "stop_compression_mm": 2.18,
+      "settled_spring_mm": 304.7,
+      "settled_shock_mm": 457.58
+    },
+    "RR": {
+      "min_mm": 370.48,
+      "max_mm": 517.59,
+      "compression_margin_mm": 9.8,
+      "extension_margin_mm": 86.93,
+      "stop_compression_mm": 1.92,
+      "settled_spring_mm": 301.96,
+      "settled_shock_mm": 450.18
+    }
+  },
+  "left": {
+    "nodes": 787,
+    "beams": 3756,
+    "seconds": 10,
+    "roll_deg": -4,
+    "reference_height_m": 0.61,
+    "start_angles": [
+      4.0,
+      4.0,
+      4.0,
+      4.0
+    ],
+    "ground_angles_4s": [
+      3.645,
+      3.664,
+      4.351,
+      2.266
+    ],
+    "ground_angles_10s": [
+      3.934,
+      3.947,
+      4.086,
+      2.335
+    ],
+    "frame_relative_angles_4s": [
+      4.527,
+      4.541,
+      3.474,
+      3.147
+    ],
+    "frame_relative_angles_10s": [
+      4.774,
+      4.788,
+      3.246,
+      3.176
+    ],
+    "right_road_wheel_deg": [
+      -17.315,
+      -19.071
+    ],
+    "left_road_wheel_deg": [
+      23.921,
+      21.873
+    ],
+    "max_eye_shift_mm": 3.538,
+    "max_sleeve_tilt_deg": 2.816,
+    "max_cross_axle_mm": 12.198,
+    "wheelbase_mm_4s": 2856.027,
+    "wms_mm_4s": [
+      1613.845,
+      1612.135
+    ],
+    "max_twist_deg": [
+      6.772,
+      12.615
+    ],
+    "max_kingpin_split_deg": 0.374,
+    "max_link_span_change_mm": 0.602,
+    "peak_axle_roll_deg": [
+      3.865,
+      3.906
+    ],
+    "shock_rms_mm": 11.826,
+    "FL": {
+      "min_mm": 474.92,
+      "max_mm": 569.46,
+      "compression_margin_mm": 121.86,
+      "extension_margin_mm": 32.52,
+      "stop_compression_mm": 12.05,
+      "settled_spring_mm": 377.75,
+      "settled_shock_mm": 531.83
+    },
+    "FR": {
+      "min_mm": 494.12,
+      "max_mm": 555.42,
+      "compression_margin_mm": 141.06,
+      "extension_margin_mm": 46.56,
+      "stop_compression_mm": 10.48,
+      "settled_spring_mm": 374.81,
+      "settled_shock_mm": 529.51
+    },
+    "RL": {
+      "min_mm": 372.96,
+      "max_mm": 507.25,
+      "compression_margin_mm": 12.28,
+      "extension_margin_mm": 97.27,
+      "stop_compression_mm": 1.97,
+      "settled_spring_mm": 304.45,
+      "settled_shock_mm": 457.0
+    },
+    "RR": {
+      "min_mm": 382.82,
+      "max_mm": 504.33,
+      "compression_margin_mm": 22.14,
+      "extension_margin_mm": 100.19,
+      "stop_compression_mm": 0,
+      "settled_spring_mm": 301.83,
+      "settled_shock_mm": 450.08
+    }
+  },
+  "right": {
+    "nodes": 787,
+    "beams": 3756,
+    "seconds": 10,
+    "roll_deg": 4,
+    "reference_height_m": 0.61,
+    "start_angles": [
+      4.0,
+      4.0,
+      4.0,
+      4.0
+    ],
+    "ground_angles_4s": [
+      4.111,
+      4.11,
+      3.913,
+      2.112
+    ],
+    "ground_angles_10s": [
+      3.877,
+      3.824,
+      4.177,
+      2.342
+    ],
+    "frame_relative_angles_4s": [
+      5.038,
+      5.096,
+      2.958,
+      3.07
+    ],
+    "frame_relative_angles_10s": [
+      4.676,
+      4.684,
+      3.349,
+      3.173
+    ],
+    "right_road_wheel_deg": [
+      -17.729,
+      -19.225
+    ],
+    "left_road_wheel_deg": [
+      24.015,
+      21.954
+    ],
+    "max_eye_shift_mm": 4.118,
+    "max_sleeve_tilt_deg": 3.765,
+    "max_cross_axle_mm": 13.998,
+    "wheelbase_mm_4s": 2854.176,
+    "wms_mm_4s": [
+      1613.755,
+      1612.217
+    ],
+    "max_twist_deg": [
+      6.688,
+      12.217
+    ],
+    "max_kingpin_split_deg": 0.376,
+    "max_link_span_change_mm": 0.601,
+    "peak_axle_roll_deg": [
+      3.509,
+      3.578
+    ],
+    "shock_rms_mm": 11.855,
+    "FL": {
+      "min_mm": 488.94,
+      "max_mm": 553.7,
+      "compression_margin_mm": 135.88,
+      "extension_margin_mm": 48.28,
+      "stop_compression_mm": 11.87,
+      "settled_spring_mm": 376.16,
+      "settled_shock_mm": 531.28
+    },
+    "FR": {
+      "min_mm": 480.04,
+      "max_mm": 566.54,
+      "compression_margin_mm": 126.98,
+      "extension_margin_mm": 35.44,
+      "stop_compression_mm": 13.46,
+      "settled_spring_mm": 373.96,
+      "settled_shock_mm": 529.41
+    },
+    "RL": {
+      "min_mm": 383.12,
+      "max_mm": 506.73,
+      "compression_margin_mm": 22.44,
+      "extension_margin_mm": 97.79,
+      "stop_compression_mm": 0,
+      "settled_spring_mm": 306.26,
+      "settled_shock_mm": 458.21
+    },
+    "RR": {
+      "min_mm": 370.03,
+      "max_mm": 502.27,
+      "compression_margin_mm": 9.35,
+      "extension_margin_mm": 102.25,
+      "stop_compression_mm": 2.32,
+      "settled_spring_mm": 301.59,
+      "settled_shock_mm": 450.59
+    }
+  },
+  "diagonal": {
+    "nodes": 787,
+    "beams": 3756,
+    "seconds": 10,
+    "roll_deg": 0,
+    "reference_height_m": 0.46,
+    "start_angles": [
+      4.0,
+      4.0,
+      4.0,
+      4.0
+    ],
+    "ground_angles_4s": [
+      4.143,
+      4.07,
+      3.914,
+      2.258
+    ],
+    "ground_angles_10s": [
+      4.402,
+      4.293,
+      3.678,
+      2.563
+    ],
+    "frame_relative_angles_4s": [
+      4.98,
+      4.936,
+      3.064,
+      3.112
+    ],
+    "frame_relative_angles_10s": [
+      4.937,
+      4.945,
+      3.084,
+      3.16
+    ],
+    "right_road_wheel_deg": [
+      -17.435,
+      -18.689
+    ],
+    "left_road_wheel_deg": [
+      24.843,
+      22.451
+    ],
+    "max_eye_shift_mm": 2.071,
+    "max_sleeve_tilt_deg": 3.439,
+    "max_cross_axle_mm": 450.679,
+    "wheelbase_mm_4s": 2854.541,
+    "wms_mm_4s": [
+      1613.51,
+      1611.895
+    ],
+    "max_twist_deg": [
+      10.179,
+      20.049
+    ],
+    "max_kingpin_split_deg": 0.48,
+    "max_link_span_change_mm": 0.217,
+    "peak_axle_roll_deg": [
+      6.965,
+      8.362
+    ],
+    "jack_N_per_corner": 6300,
+    "shock_rms_mm": 5.952,
+    "FL": {
+      "min_mm": 490.79,
+      "max_mm": 544.92,
+      "compression_margin_mm": 137.73,
+      "extension_margin_mm": 57.06,
+      "stop_compression_mm": 7.28,
+      "settled_spring_mm": 371.54,
+      "settled_shock_mm": 527.25
+    },
+    "FR": {
+      "min_mm": 491.83,
+      "max_mm": 576.73,
+      "compression_margin_mm": 138.77,
+      "extension_margin_mm": 25.25,
+      "stop_compression_mm": 3.33,
+      "settled_spring_mm": 373.96,
+      "settled_shock_mm": 530.03
+    },
+    "RL": {
+      "min_mm": 401.34,
+      "max_mm": 503.59,
+      "compression_margin_mm": 40.66,
+      "extension_margin_mm": 100.93,
+      "stop_compression_mm": 0,
+      "settled_spring_mm": 306.94,
+      "settled_shock_mm": 460.12
+    },
+    "RR": {
+      "min_mm": 393.89,
+      "max_mm": 477.39,
+      "compression_margin_mm": 33.21,
+      "extension_margin_mm": 127.13,
+      "stop_compression_mm": 0,
+      "settled_spring_mm": 298.94,
+      "settled_shock_mm": 446.82
+    }
+  },
+  "unbraced": {
+    "nodes": 787,
+    "beams": 3740,
+    "seconds": 10,
+    "roll_deg": 0,
+    "reference_height_m": 0.46,
+    "start_angles": [
+      4.0,
+      4.0,
+      4.0,
+      4.0
+    ],
+    "ground_angles_4s": [
+      4.66,
+      4.091,
+      3.959,
+      2.221
+    ],
+    "ground_angles_10s": [
+      4.724,
+      4.481,
+      3.445,
+      2.568
+    ],
+    "frame_relative_angles_4s": [
+      5.525,
+      4.981,
+      3.081,
+      3.102
+    ],
+    "frame_relative_angles_10s": [
+      5.229,
+      5.073,
+      2.896,
+      3.12
+    ],
+    "right_road_wheel_deg": [
+      -17.221,
+      -19.115
+    ],
+    "left_road_wheel_deg": [
+      24.832,
+      22.348
+    ],
+    "max_eye_shift_mm": 2.132,
+    "max_sleeve_tilt_deg": 3.047,
+    "max_cross_axle_mm": 467.899,
+    "wheelbase_mm_4s": 2853.892,
+    "wms_mm_4s": [
+      1612.942,
+      1611.901
+    ],
+    "max_twist_deg": [
+      9.543,
+      19.764
+    ],
+    "max_kingpin_split_deg": 9.516,
+    "max_link_span_change_mm": 0.19,
+    "peak_axle_roll_deg": [
+      7.694,
+      8.191
+    ],
+    "jack_N_per_corner": 6300,
+    "shock_rms_mm": 5.999,
+    "FL": {
+      "min_mm": 491.27,
+      "max_mm": 545.56,
+      "compression_margin_mm": 138.21,
+      "extension_margin_mm": 56.42,
+      "stop_compression_mm": 6.12,
+      "settled_spring_mm": 372.09,
+      "settled_shock_mm": 527.93
+    },
+    "FR": {
+      "min_mm": 492.27,
+      "max_mm": 578.27,
+      "compression_margin_mm": 139.21,
+      "extension_margin_mm": 23.71,
+      "stop_compression_mm": 3.38,
+      "settled_spring_mm": 374.1,
+      "settled_shock_mm": 530.21
+    },
+    "RL": {
+      "min_mm": 401.39,
+      "max_mm": 503.34,
+      "compression_margin_mm": 40.71,
+      "extension_margin_mm": 101.18,
+      "stop_compression_mm": 0,
+      "settled_spring_mm": 307.0,
+      "settled_shock_mm": 460.17
+    },
+    "RR": {
+      "min_mm": 394.78,
+      "max_mm": 477.65,
+      "compression_margin_mm": 34.1,
+      "extension_margin_mm": 126.87,
+      "stop_compression_mm": 0,
+      "settled_spring_mm": 299.03,
+      "settled_shock_mm": 446.96
+    }
+  },
+  "no_bars": {
+    "nodes": 787,
+    "beams": 3756,
+    "seconds": 10,
+    "roll_deg": 0,
+    "reference_height_m": 0.46,
+    "start_angles": [
+      4.0,
+      4.0,
+      4.0,
+      4.0
+    ],
+    "ground_angles_4s": [
+      4.154,
+      4.089,
+      3.894,
+      2.196
+    ],
+    "ground_angles_10s": [
+      4.18,
+      4.074,
+      3.893,
+      2.311
+    ],
+    "frame_relative_angles_4s": [
+      4.98,
+      4.96,
+      3.047,
+      3.049
+    ],
+    "frame_relative_angles_10s": [
+      4.967,
+      4.952,
+      3.061,
+      3.147
+    ],
+    "right_road_wheel_deg": [
+      -16.437,
+      -17.491
+    ],
+    "left_road_wheel_deg": [
+      24.506,
+      22.25
+    ],
+    "max_eye_shift_mm": 2.216,
+    "max_sleeve_tilt_deg": 6.428,
+    "max_cross_axle_mm": 877.58,
+    "wheelbase_mm_4s": 2854.41,
+    "wms_mm_4s": [
+      1613.488,
+      1611.891
+    ],
+    "max_twist_deg": [
+      20.212,
+      62.564
+    ],
+    "max_kingpin_split_deg": 0.529,
+    "max_link_span_change_mm": 0.298,
+    "peak_axle_roll_deg": [
+      11.756,
+      18.921
+    ],
+    "jack_N_per_corner": 6300,
+    "shock_rms_mm": 6.32,
+    "FL": {
+      "min_mm": 475.27,
+      "max_mm": 548.71,
+      "compression_margin_mm": 122.21,
+      "extension_margin_mm": 53.27,
+      "stop_compression_mm": 10.56,
+      "settled_spring_mm": 373.5,
+      "settled_shock_mm": 529.27
+    },
+    "FR": {
+      "min_mm": 491.71,
+      "max_mm": 593.19,
+      "compression_margin_mm": 138.65,
+      "extension_margin_mm": 8.79,
+      "stop_compression_mm": 5.61,
+      "settled_spring_mm": 371.91,
+      "settled_shock_mm": 527.98
+    },
+    "RL": {
+      "min_mm": 401.94,
+      "max_mm": 595.13,
+      "compression_margin_mm": 41.26,
+      "extension_margin_mm": 9.39,
+      "stop_compression_mm": 0,
+      "settled_spring_mm": 310.47,
+      "settled_shock_mm": 463.95
+    },
+    "RR": {
+      "min_mm": 370.05,
+      "max_mm": 473.36,
+      "compression_margin_mm": 9.37,
+      "extension_margin_mm": 131.16,
+      "stop_compression_mm": 0.65,
+      "settled_spring_mm": 295.13,
+      "settled_shock_mm": 442.78
+    }
+  },
+  "no_damping": {
+    "nodes": 787,
+    "beams": 3756,
+    "seconds": 10,
+    "roll_deg": 0,
+    "reference_height_m": 0.65,
+    "start_angles": [
+      4.0,
+      4.0,
+      4.0,
+      4.0
+    ],
+    "ground_angles_4s": [
+      7.092,
+      7.12,
+      0.874,
+      -2.089
+    ],
+    "ground_angles_10s": [
+      1.345,
+      1.383,
+      6.659,
+      4.096
+    ],
+    "frame_relative_angles_4s": [
+      7.191,
+      7.424,
+      0.686,
+      -1.881
+    ],
+    "frame_relative_angles_10s": [
+      1.761,
+      1.816,
+      6.234,
+      4.522
+    ],
+    "right_road_wheel_deg": [
+      -17.726,
+      -19.196
+    ],
+    "left_road_wheel_deg": [
+      25.352,
+      22.889
+    ],
+    "max_eye_shift_mm": 5.42,
+    "max_sleeve_tilt_deg": 3.834,
+    "max_cross_axle_mm": 23.645,
+    "wheelbase_mm_4s": 2849.408,
+    "wms_mm_4s": [
+      1612.507,
+      1611.799
+    ],
+    "max_twist_deg": [
+      3.568,
+      5.929
+    ],
+    "max_kingpin_split_deg": 0.491,
+    "max_link_span_change_mm": 0.995,
+    "peak_axle_roll_deg": [
+      1.791,
+      1.754
+    ],
+    "shock_rms_mm": 81.716,
+    "FL": {
+      "min_mm": 467.29,
+      "max_mm": 593.31,
+      "compression_margin_mm": 114.23,
+      "extension_margin_mm": 8.67,
+      "stop_compression_mm": 17.36,
+      "settled_spring_mm": 356.92,
+      "settled_shock_mm": 512.22
+    },
+    "FR": {
+      "min_mm": 468.42,
+      "max_mm": 592.13,
+      "compression_margin_mm": 115.36,
+      "extension_margin_mm": 9.85,
+      "stop_compression_mm": 16.32,
+      "settled_spring_mm": 364.17,
+      "settled_shock_mm": 519.32
+    },
+    "RL": {
+      "min_mm": 373.41,
+      "max_mm": 594.71,
+      "compression_margin_mm": 12.73,
+      "extension_margin_mm": 9.81,
+      "stop_compression_mm": 3.43,
+      "settled_spring_mm": 220.02,
+      "settled_shock_mm": 391.21
+    },
+    "RR": {
+      "min_mm": 370.33,
+      "max_mm": 594.74,
+      "compression_margin_mm": 9.65,
+      "extension_margin_mm": 9.78,
+      "stop_compression_mm": 2.13,
+      "settled_spring_mm": 214.95,
+      "settled_shock_mm": 381.13
+    }
+  },
+  "no_stops": {
+    "nodes": 787,
+    "beams": 3756,
+    "seconds": 10,
+    "roll_deg": 0,
+    "reference_height_m": 0.65,
+    "start_angles": [
+      4.0,
+      4.0,
+      4.0,
+      4.0
+    ],
+    "ground_angles_4s": [
+      3.625,
+      3.781,
+      4.288,
+      2.11
+    ],
+    "ground_angles_10s": [
+      3.75,
+      3.738,
+      4.281,
+      2.338
+    ],
+    "frame_relative_angles_4s": [
+      4.433,
+      4.596,
+      3.482,
+      2.921
+    ],
+    "frame_relative_angles_10s": [
+      4.591,
+      4.613,
+      3.424,
+      3.198
+    ],
+    "right_road_wheel_deg": [
+      -17.069,
+      -18.751
+    ],
+    "left_road_wheel_deg": [
+      24.072,
+      21.978
+    ],
+    "max_eye_shift_mm": 4.37,
+    "max_sleeve_tilt_deg": 2.817,
+    "max_cross_axle_mm": 11.091,
+    "wheelbase_mm_4s": 2855.192,
+    "wms_mm_4s": [
+      1613.984,
+      1612.19
+    ],
+    "max_twist_deg": [
+      1.733,
+      2.558
+    ],
+    "max_kingpin_split_deg": 0.387,
+    "max_link_span_change_mm": 0.563,
+    "peak_axle_roll_deg": [
+      1.302,
+      1.243
+    ],
+    "shock_rms_mm": 15.192,
+    "FL": {
+      "min_mm": 435.61,
+      "max_mm": 575.01,
+      "compression_margin_mm": 82.55,
+      "extension_margin_mm": 26.97,
+      "stop_compression_mm": 84.16,
+      "settled_spring_mm": 376.64,
+      "settled_shock_mm": 530.95
+    },
+    "FR": {
+      "min_mm": 431.54,
+      "max_mm": 569.01,
+      "compression_margin_mm": 78.48,
+      "extension_margin_mm": 32.97,
+      "stop_compression_mm": 81.79,
+      "settled_spring_mm": 373.38,
+      "settled_shock_mm": 528.39
+    },
+    "RL": {
+      "min_mm": 369.94,
+      "max_mm": 525.18,
+      "compression_margin_mm": 9.26,
+      "extension_margin_mm": 79.34,
+      "stop_compression_mm": 25.39,
+      "settled_spring_mm": 303.98,
+      "settled_shock_mm": 457.19
+    },
+    "RR": {
+      "min_mm": 369.84,
+      "max_mm": 516.14,
+      "compression_margin_mm": 9.16,
+      "extension_margin_mm": 88.38,
+      "stop_compression_mm": 20.35,
+      "settled_spring_mm": 301.25,
+      "settled_shock_mm": 450.35
+    }
+  },
+  "stiffer_coils": {
+    "nodes": 787,
+    "beams": 3756,
+    "seconds": 10,
+    "roll_deg": 0,
+    "reference_height_m": 0.46,
+    "start_angles": [
+      4.0,
+      4.0,
+      4.0,
+      4.0
+    ],
+    "ground_angles_4s": [
+      3.487,
+      3.458,
+      4.525,
+      2.673
+    ],
+    "ground_angles_10s": [
+      3.148,
+      3.144,
+      4.88,
+      2.691
+    ],
+    "frame_relative_angles_4s": [
+      4.366,
+      4.361,
+      3.636,
+      3.566
+    ],
+    "frame_relative_angles_10s": [
+      4.013,
+      4.037,
+      4.003,
+      3.571
+    ],
+    "right_road_wheel_deg": [
+      -17.54,
+      -19.043
+    ],
+    "left_road_wheel_deg": [
+      24.292,
+      22.168
+    ],
+    "max_eye_shift_mm": 2.06,
+    "max_sleeve_tilt_deg": 3.445,
+    "max_cross_axle_mm": 3.875,
+    "wheelbase_mm_4s": 2854.61,
+    "wms_mm_4s": [
+      1613.763,
+      1612.149
+    ],
+    "max_twist_deg": [
+      0.587,
+      1.224
+    ],
+    "max_kingpin_split_deg": 0.382,
+    "max_link_span_change_mm": 0.2,
+    "peak_axle_roll_deg": [
+      0.961,
+      0.989
+    ],
+    "shock_rms_mm": 5.653,
+    "FL": {
+      "min_mm": 492.51,
+      "max_mm": 554.68,
+      "compression_margin_mm": 139.45,
+      "extension_margin_mm": 47.3,
+      "stop_compression_mm": 2.58,
+      "settled_spring_mm": 383.97,
+      "settled_shock_mm": 538.26
+    },
+    "FR": {
+      "min_mm": 493.49,
+      "max_mm": 550.76,
+      "compression_margin_mm": 140.43,
+      "extension_margin_mm": 51.22,
+      "stop_compression_mm": 1.76,
+      "settled_spring_mm": 381.27,
+      "settled_shock_mm": 535.9
+    },
+    "RL": {
+      "min_mm": 410.73,
+      "max_mm": 495.39,
+      "compression_margin_mm": 50.05,
+      "extension_margin_mm": 109.13,
+      "stop_compression_mm": 0,
+      "settled_spring_mm": 317.32,
+      "settled_shock_mm": 467.84
+    },
+    "RR": {
+      "min_mm": 402.81,
+      "max_mm": 489.47,
+      "compression_margin_mm": 42.13,
+      "extension_margin_mm": 115.05,
+      "stop_compression_mm": 0,
+      "settled_spring_mm": 313.2,
+      "settled_shock_mm": 460.02
+    }
+  },
+  "firmer_rubber": {
+    "nodes": 787,
+    "beams": 3756,
+    "seconds": 10,
+    "roll_deg": 0,
+    "reference_height_m": 0.65,
+    "start_angles": [
+      4.0,
+      4.0,
+      4.0,
+      4.0
+    ],
+    "ground_angles_4s": [
+      4.359,
+      4.277,
+      3.695,
+      2.121
+    ],
+    "ground_angles_10s": [
+      4.083,
+      4.07,
+      3.932,
+      2.32
+    ],
+    "frame_relative_angles_4s": [
+      5.163,
+      5.088,
+      2.888,
+      2.929
+    ],
+    "frame_relative_angles_10s": [
+      4.94,
+      4.951,
+      3.065,
+      3.19
+    ],
+    "right_road_wheel_deg": [
+      -16.758,
+      -18.254
+    ],
+    "left_road_wheel_deg": [
+      23.68,
+      21.786
+    ],
+    "max_eye_shift_mm": 4.378,
+    "max_sleeve_tilt_deg": 2.69,
+    "max_cross_axle_mm": 18.714,
+    "wheelbase_mm_4s": 2853.625,
+    "wms_mm_4s": [
+      1613.645,
+      1612.299
+    ],
+    "max_twist_deg": [
+      1.936,
+      4.009
+    ],
+    "max_kingpin_split_deg": 0.381,
+    "max_link_span_change_mm": 1.032,
+    "peak_axle_roll_deg": [
+      1.545,
+      1.256
+    ],
+    "shock_rms_mm": 15.322,
+    "FL": {
+      "min_mm": 478.65,
+      "max_mm": 564.01,
+      "compression_margin_mm": 125.59,
+      "extension_margin_mm": 37.97,
+      "stop_compression_mm": 17.24,
+      "settled_spring_mm": 377.38,
+      "settled_shock_mm": 532.58
+    },
+    "FR": {
+      "min_mm": 480.28,
+      "max_mm": 563.04,
+      "compression_margin_mm": 127.22,
+      "extension_margin_mm": 38.94,
+      "stop_compression_mm": 17.08,
+      "settled_spring_mm": 373.94,
+      "settled_shock_mm": 529.91
+    },
+    "RL": {
+      "min_mm": 375.86,
+      "max_mm": 524.18,
+      "compression_margin_mm": 15.18,
+      "extension_margin_mm": 80.34,
+      "stop_compression_mm": 1.97,
+      "settled_spring_mm": 305.59,
+      "settled_shock_mm": 457.67
+    },
+    "RR": {
+      "min_mm": 370.58,
+      "max_mm": 519.96,
+      "compression_margin_mm": 9.9,
+      "extension_margin_mm": 84.56,
+      "stop_compression_mm": 1.99,
+      "settled_spring_mm": 302.05,
+      "settled_shock_mm": 450.93
+    }
+  }
+}

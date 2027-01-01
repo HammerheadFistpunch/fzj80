@@ -2,6 +2,12 @@
 
 **Complete 02** is the current geometry trial. See the [kinematics audit](docs/KINEMATICS.md) for design changes, known limits and verification. Use the rebuild below to produce the updated assembly from the pinned checkpoint. The handoff documents describe Complete 01.
 
+## BeamNG rolling chassis
+
+Download [HHFP_J80_Mule.zip](mule/HHFP_J80_Mule.zip?raw=true) from this branch. Put the ZIP in your BeamNG user folder under `mods` and select **HHFP J80 Chassis Mule**. This is an unpowered test chassis with steering and brakes. Use a slope or a tow vehicle.
+
+See [setup, test results and limitations](mule/README.md) and the [per-corner measurements](validation/mule_results.json). The generator uses the Complete 02 geometry. The older roadmap below is retained for context.
+
 ## Start here
 
 - [Handoff and decisions](docs/HANDOFF.md): completed work, assumptions, unresolved issues, and scope.
@@ -42,4 +48,4 @@ From the repository folder on Windows, with Blender 4.5 installed:
 
 If Blender is elsewhere, add -Blender followed by the full executable path. The script uses the saved pre-final checkpoint and writes to ignored source/final01/output/. It does not overwrite the tracked model. Inspect the result before replacing the authoritative model. This is an incremental repro path, not a claim that all predecessors have been rebuilt from scratch.
 
-The repository contains no copied BeamNG game archive, old mod, factory service manual, or third-party reference photos. Obtain local inputs separately and review their redistribution permissions before publishing.
+The public mule uses original wheel geometry. The repository contains no copied BeamNG game archive, old mod, factory service manual, or third-party reference photos. Obtain local inputs separately and review their redistribution permissions before publishing.

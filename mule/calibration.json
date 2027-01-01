@@ -1,0 +1,8 @@
+{
+  "ballast_height_mm": 180,
+  "internal_cushion_mm": 10,
+  "ballast_kg_per_side": {"A": 55,"D": 67,"F": 77,"H": 76,"K": 58,"L": 15},
+  "rubber": {"axial_mm": 3.0,"radial_mm": 4.5,"radial_N_m": 680000,"axial_N_m": 330000,"torsion_Nm_rad": 420},
+  "Front": {"rate_lb_in":162,"free_mm":[495.3,482.6],"compression":1850,"rebound":3880,"fast_compression":870,"fast_rebound":1740,"knee_m_s":0.25,"gap_mm":36,"stop_N_m":320000,"stop_zone_m":0.038,"bar_mm":28,"bar_efficiency":0.54},
+  "Rear": {"rate_lb_in":145,"free_mm":[476.25,469.9],"compression":2100,"rebound":4300,"fast_compression":980,"fast_rebound":1860,"knee_m_s":0.25,"gap_mm":104,"stop_N_m":630000,"stop_zone_m":0.018,"bar_mm":25,"bar_efficiency":0.5}
+}
