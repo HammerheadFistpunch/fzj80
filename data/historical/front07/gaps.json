@@ -1,0 +1,87 @@
+{
+  "01 vs F RH radius clevis": [
+    28.599,
+    "01 Panhard formed lateral rod",
+    "F RH leading arm front crown"
+  ],
+  "01 vs F Banjo": [
+    16.656,
+    "F Banjo bowl",
+    "01 Panhard formed lateral rod"
+  ],
+  "02 vs RH | forged leading": [
+    20.522,
+    "LH | forged leading arm",
+    "02 Tie rod cross tube"
+  ],
+  "02 vs F Cast pinion": [
+    16.671,
+    "F Cast pinion snout",
+    "02 Tie rod cross tube"
+  ],
+  "02 vs F assembly": [
+    15.065,
+    "F cover bolt.002",
+    "02 Tie rod cross tube"
+  ],
+  "02 vs F RH welded sway": [
+    58.589,
+    "F LH welded sway clevis",
+    "02 Tie rod cross tube"
+  ],
+  "02 vs F RH shock stem": [
+    19.095,
+    "F LH shock stem landing",
+    "02 Tie rod split sleeve.001"
+  ],
+  "06 Steering damper radiator vs 51201A": [
+    0.055,
+    "51201A | Front No.1 stamped crossmember",
+    "06 Steering damper radiator support foot"
+  ],
+  "07 Coil LH vs LH upper spring isolator": [
+    0.035,
+    "07 Coil LH stock coil",
+    "LH upper spring isolator"
+  ],
+  "07 Coil LH vs F LH lower coil pan": [
+    0.005,
+    "07 Coil LH stock coil",
+    "F LH lower coil pan"
+  ],
+  "07 Coil RH vs RH upper spring isolator": [
+    0.009,
+    "07 Coil RH stock coil",
+    "RH upper spring isolator"
+  ],
+  "07 Coil RH vs F RH lower coil pan": [
+    0.005,
+    "07 Coil RH stock coil",
+    "F RH lower coil pan"
+  ],
+  "05 vs 09": [
+    20.366,
+    "05 Drag link split sleeve",
+    "09 Panhard bracket pivot cheek"
+  ],
+  "05 vs 01": [
+    16.238,
+    "01 Panhard pivot head",
+    "05 Drag link relay tube"
+  ],
+  "01 formed vs 09": [
+    4.5,
+    "01 Panhard formed lateral rod",
+    "09 Panhard bracket pivot cheek"
+  ],
+  "01 vs F RH lower coil": [
+    4.779,
+    "01 Panhard pivot bolt",
+    "F RH lower coil pan"
+  ],
+  "09 vs F RH lower coil": [
+    15.5,
+    "F RH lower coil pan",
+    "09 Panhard bracket pivot cheek.001"
+  ]
+}

@@ -1,0 +1,44 @@
+# J80 chassis engineering reference
+
+**Status:** visual chassis baseline, paused 2026-12-31. No new standalone BeamNG vehicle has been built yet. This repository is intended to become the source of truth for the independently developed J80 chassis, leading to a standalone rolling test vehicle and eventually a complete J80 mod.
+
+## Start here
+
+- [Handoff and decisions](docs/HANDOFF.md): completed work, assumptions, unresolved issues, and scope.
+- [Build and test roadmap](docs/BUILD_AND_TEST.md): what to do next and how to translate into JBeam.
+- [Source and reference map](docs/SOURCES.md): exact revision sequence, rebuild instructions and local inputs.
+- [Current design points](data/current_design_points_mm.csv): 74 design-coordinate rows in mm, with provenance; not all directly measured from the mesh.
+- [Measured model geometry](validation/current_mesh_measurements.json): independently extracted from the saved Blender file, not from a real truck.
+- [Damper lengths](data/shock_lengths_mm.json): current combined front and rear measurements.
+- [Object inventory](validation/mesh_inventory.csv): names, collections, centroids and bounds.
+- [Latest model preview](previews/Front.png).
+
+## Primary editable asset
+
+Open **models/J80_Chassis_Complete_01.blend** using Blender 4.5 LTS (checked with 4.5.9). No linked external image files were found. The scene is a visual assembly, not a simulation-ready rig and not a fabrication-certified CAD model. The assembly has 1,582 mesh objects, including two hidden mesh objects. Avoid exporting every visual detail into JBeam.
+
+The canonical coordinate frame is X positive toward vehicle left, Y increasing toward the rear, Z up. Blender is in metres; the engineering tables are in mm. Origin Y=0 is the F/f body-mount station, and Z=0 is Toyota's imaginary standard line, not the ground. Axle centerlines are Y=-1693.2 and +1156.8 mm, both Z=94 mm. Wheelbase = 2850 mm.
+
+## Repository layout
+
+| Folder | Purpose |
+|---|---|
+| models/ | Current authoritative visual assembly; edits start here |
+| checkpoints/ | One prior combined model required to reproduce the final stage |
+| source/ | Selected procedural Blender generators, inspections and verification scripts |
+| data/ | Current design points and shock lengths; prior tables clearly separated |
+| validation/ | Saved output, measured angles and WMS, contact screening, mesh inventory |
+| docs/ | Handoff, roadmap, source index and prior engineering audits |
+| previews/ | Current PNG renders |
+
+Do not overwrite the current design table from a historical table. When changing a joint or component, update design coordinates, mesh, JBeam mapping (once built) and test record in the same commit.
+
+## Quick rebuild
+
+From the repository folder on Windows, with Blender 4.5 installed:
+
+    powershell -ExecutionPolicy Bypass -File .\rebuild-final.ps1
+
+If Blender is elsewhere, add -Blender followed by the full executable path. The script uses the saved pre-final checkpoint and writes to ignored source/final01/output/. It does not overwrite the tracked model. Inspect the result before replacing the authoritative model. This is an incremental repro path, not a claim that all predecessors have been rebuilt from scratch.
+
+The repository contains no copied BeamNG game archive, old mod, factory service manual, or third-party reference photos. Obtain local inputs separately and review their redistribution permissions before publishing. No remote repository was created and no license was chosen on your behalf.

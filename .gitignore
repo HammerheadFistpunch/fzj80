@@ -1,0 +1,17 @@
+# Generated Blender products and local settings
+*.blend1
+*.blend2
+__pycache__/
+*.pyc
+/source/**/output/*
+!/source/front07/output/native_fit.json
+/source/rev12/deliverable/
+/build/
+/dist/
+/local_inputs/
+/.env
+*.log
+!validation/final01/build.log
+.DS_Store
+Thumbs.db
+!validation/final01/rebuild.log

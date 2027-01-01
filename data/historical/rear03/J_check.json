@@ -1,0 +1,18 @@
+{
+  "J lateral pivot reinforcement 0": {
+    "center_mm": [
+      -576.0,
+      1342.0,
+      188.0
+    ],
+    "bore_mm": 16.499890481633255
+  },
+  "J lateral pivot reinforcement 1": {
+    "center_mm": [
+      -576.0,
+      1400.0,
+      188.0
+    ],
+    "bore_mm": 16.499890481633255
+  }
+}

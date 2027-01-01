@@ -1,0 +1,7 @@
+{
+ "flexbodies":[
+  ["mesh","[group]:"],
+  ["pickup_steeringbox_4link",["j80_frame_steering"],{"pos":{"x":0.12501,"y":-0.06495,"z":-0.14337},"rot":{"x":0,"y":0,"z":0}}],
+  ["pickup_pitman_4link",["j80_pitman"],{"pos":{"x":0.75499,"y":-3.71505,"z":-0.14337},"rot":{"x":0,"y":0,"z":180}}]
+ ]
+}

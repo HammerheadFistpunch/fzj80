@@ -1,0 +1,23 @@
+point_id,side,function,x_mm_left_positive,y_mm_rear_positive,z_mm_reference,z_mm_relative_to_F,nominal_hole_diameter_mm,reference_printed_page
+A,RH,Front body mount,-426,-2237,357,63,60,351
+a,LH,Front body mount,426,-2237,357,63,60,351
+B,RH,Front lateral control rod frame point,-316,-1831,193,-101,18.5,351
+C,RH,Front shock mount,-448,-1501,693,399,24,351
+c,LH,Front shock mount,448,-1501,693,399,24,351
+D,RH,Body mount,-554,-1015,285,-9,28,351
+d,LH,Body mount,554,-1015,285,-9,28,351
+E,RH,Leading arm inner pivot,-362,-855,105,-189,18.5,351
+e,LH,Leading arm inner pivot,362,-855,105,-189,18.5,351
+F,RH,Body mount datum,-575,0,294,0,24,351
+f,LH,Body mount datum,575,0,294,0,24,351
+G,RH,Rear lower control arm inner pivot,-461,407,78,-216,18.5,351
+g,LH,Rear lower control arm inner pivot,461,407,78,-216,18.5,351
+H,RH,Body mount,-628,585,291,-3,24,351
+h,LH,Body mount,628,585,291,-3,24,351
+I,RH,Rear upper control arm inner pivot,-221,828,232,-62,18.5,351
+i,LH,Rear upper control arm inner pivot,221,828,232,-62,18.5,351
+J,RH,Rear lateral control rod frame point,-576,1342,188,-106,16.5,351
+K,RH,Body mount,-460,1380,435,141,22,351
+k,LH,Body mount,460,1380,435,141,22,351
+L,RH,Rear body mount,-635,2015,359,65,60,351
+l,LH,Rear body mount,635,2015,359,65,60,351

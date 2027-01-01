@@ -1,0 +1,2557 @@
+{
+  "parts": 220,
+  "physical_frame_parts": 206,
+  "bounds_native_m": [
+    [
+      -0.6790000200271606,
+      0.6790000200271606
+    ],
+    [
+      -2.397657871246338,
+      2.2829999923706055
+    ],
+    [
+      0.039000000804662704,
+      0.7008682489395142
+    ]
+  ],
+  "joint_contact_checks": [
+    {
+      "part": "51205 | No.4 upper-link crossmember",
+      "meets": "RH pressed box rail",
+      "interface": "coped crossmember end",
+      "intersecting_triangle_pairs": 88,
+      "contact_verified": true
+    },
+    {
+      "part": "51205 | No.4 upper-link crossmember",
+      "meets": "LH pressed box rail",
+      "interface": "coped crossmember end",
+      "intersecting_triangle_pairs": 88,
+      "contact_verified": true
+    },
+    {
+      "part": "51252A | No.5 lower formed channel",
+      "meets": "LH pressed box rail",
+      "interface": "coped No.5 lower channel",
+      "intersecting_triangle_pairs": 32,
+      "contact_verified": true
+    },
+    {
+      "part": "51252A | No.5 lower formed channel",
+      "meets": "RH pressed box rail",
+      "interface": "coped No.5 lower channel",
+      "intersecting_triangle_pairs": 32,
+      "contact_verified": true
+    },
+    {
+      "part": "51205C | No.5 perforated cover",
+      "meets": "LH pressed box rail",
+      "interface": "coped closure panel",
+      "intersecting_triangle_pairs": 20,
+      "contact_verified": true
+    },
+    {
+      "part": "51205C | No.5 perforated cover",
+      "meets": "RH pressed box rail",
+      "interface": "coped closure panel",
+      "intersecting_triangle_pairs": 20,
+      "contact_verified": true
+    },
+    {
+      "part": "51949A | Spare winch corrugated pressing",
+      "meets": "LH pressed box rail",
+      "interface": "coped spare winch pressing",
+      "intersecting_triangle_pairs": 50,
+      "contact_verified": true
+    },
+    {
+      "part": "51949A | Spare winch corrugated pressing",
+      "meets": "RH pressed box rail",
+      "interface": "coped spare winch pressing",
+      "intersecting_triangle_pairs": 50,
+      "contact_verified": true
+    },
+    {
+      "part": "51291 | Rear tie crossmember",
+      "meets": "LH rear end return",
+      "interface": "end return",
+      "intersecting_triangle_pairs": 52,
+      "contact_verified": true
+    },
+    {
+      "part": "51291 | Rear tie crossmember",
+      "meets": "LH pressed box rail",
+      "interface": "rail end",
+      "intersecting_triangle_pairs": 68,
+      "contact_verified": true
+    },
+    {
+      "part": "51291 | Rear tie crossmember",
+      "meets": "LH rear diagonal brace",
+      "interface": "brace inner",
+      "intersecting_triangle_pairs": 62,
+      "contact_verified": true
+    },
+    {
+      "part": "LH rear diagonal brace",
+      "meets": "LH pressed box rail",
+      "interface": "brace outer",
+      "intersecting_triangle_pairs": 128,
+      "contact_verified": true
+    },
+    {
+      "part": "51291 | Rear tie crossmember",
+      "meets": "RH rear end return",
+      "interface": "end return",
+      "intersecting_triangle_pairs": 52,
+      "contact_verified": true
+    },
+    {
+      "part": "51291 | Rear tie crossmember",
+      "meets": "RH pressed box rail",
+      "interface": "rail end",
+      "intersecting_triangle_pairs": 68,
+      "contact_verified": true
+    },
+    {
+      "part": "51291 | Rear tie crossmember",
+      "meets": "RH rear diagonal brace",
+      "interface": "brace inner",
+      "intersecting_triangle_pairs": 62,
+      "contact_verified": true
+    },
+    {
+      "part": "RH rear diagonal brace",
+      "meets": "RH pressed box rail",
+      "interface": "brace outer",
+      "intersecting_triangle_pairs": 128,
+      "contact_verified": true
+    },
+    {
+      "part": "A curved body web -1",
+      "meets": "A RH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "A curved body web -1",
+      "meets": "RH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 8,
+      "contact_verified": true
+    },
+    {
+      "part": "A curved body web 1",
+      "meets": "A RH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 6,
+      "contact_verified": true
+    },
+    {
+      "part": "A curved body web 1",
+      "meets": "RH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 8,
+      "contact_verified": true
+    },
+    {
+      "part": "a curved body web -1",
+      "meets": "a LH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 6,
+      "contact_verified": true
+    },
+    {
+      "part": "a curved body web -1",
+      "meets": "LH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 8,
+      "contact_verified": true
+    },
+    {
+      "part": "a curved body web 1",
+      "meets": "a LH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "a curved body web 1",
+      "meets": "LH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 8,
+      "contact_verified": true
+    },
+    {
+      "part": "D curved body web -1",
+      "meets": "D RH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 6,
+      "contact_verified": true
+    },
+    {
+      "part": "D curved body web -1",
+      "meets": "RH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "D curved body web 1",
+      "meets": "D RH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 6,
+      "contact_verified": true
+    },
+    {
+      "part": "D curved body web 1",
+      "meets": "RH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "d curved body web -1",
+      "meets": "d LH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 6,
+      "contact_verified": true
+    },
+    {
+      "part": "d curved body web -1",
+      "meets": "LH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "d curved body web 1",
+      "meets": "d LH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 6,
+      "contact_verified": true
+    },
+    {
+      "part": "d curved body web 1",
+      "meets": "LH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "F curved body web -1",
+      "meets": "F RH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "F curved body web -1",
+      "meets": "RH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 11,
+      "contact_verified": true
+    },
+    {
+      "part": "F curved body web 1",
+      "meets": "F RH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "F curved body web 1",
+      "meets": "RH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 10,
+      "contact_verified": true
+    },
+    {
+      "part": "f curved body web -1",
+      "meets": "f LH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "f curved body web -1",
+      "meets": "LH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 11,
+      "contact_verified": true
+    },
+    {
+      "part": "f curved body web 1",
+      "meets": "f LH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "f curved body web 1",
+      "meets": "LH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 10,
+      "contact_verified": true
+    },
+    {
+      "part": "H curved body web -1",
+      "meets": "H RH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "H curved body web -1",
+      "meets": "RH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 6,
+      "contact_verified": true
+    },
+    {
+      "part": "H curved body web 1",
+      "meets": "H RH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "H curved body web 1",
+      "meets": "RH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "h curved body web -1",
+      "meets": "h LH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "h curved body web -1",
+      "meets": "LH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 6,
+      "contact_verified": true
+    },
+    {
+      "part": "h curved body web 1",
+      "meets": "h LH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "h curved body web 1",
+      "meets": "LH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "K curved body web -1",
+      "meets": "K RH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 6,
+      "contact_verified": true
+    },
+    {
+      "part": "K curved body web -1",
+      "meets": "RH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "K curved body web 1",
+      "meets": "K RH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 6,
+      "contact_verified": true
+    },
+    {
+      "part": "K curved body web 1",
+      "meets": "RH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 10,
+      "contact_verified": true
+    },
+    {
+      "part": "k curved body web -1",
+      "meets": "k LH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 6,
+      "contact_verified": true
+    },
+    {
+      "part": "k curved body web -1",
+      "meets": "LH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "k curved body web 1",
+      "meets": "k LH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 6,
+      "contact_verified": true
+    },
+    {
+      "part": "k curved body web 1",
+      "meets": "LH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 10,
+      "contact_verified": true
+    },
+    {
+      "part": "L curved body web -1",
+      "meets": "L RH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "L curved body web -1",
+      "meets": "RH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 8,
+      "contact_verified": true
+    },
+    {
+      "part": "L curved body web 1",
+      "meets": "L RH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 7,
+      "contact_verified": true
+    },
+    {
+      "part": "L curved body web 1",
+      "meets": "RH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 8,
+      "contact_verified": true
+    },
+    {
+      "part": "l curved body web -1",
+      "meets": "l LH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 7,
+      "contact_verified": true
+    },
+    {
+      "part": "l curved body web -1",
+      "meets": "LH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 8,
+      "contact_verified": true
+    },
+    {
+      "part": "l curved body web 1",
+      "meets": "l LH body mount pressed flange",
+      "interface": "pad underside",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "l curved body web 1",
+      "meets": "LH pressed box rail",
+      "interface": "curved web root",
+      "intersecting_triangle_pairs": 8,
+      "contact_verified": true
+    },
+    {
+      "part": "E E inner pressed cheek",
+      "meets": "RH pressed box rail",
+      "interface": "formed cheek weld root",
+      "intersecting_triangle_pairs": 892,
+      "contact_verified": true
+    },
+    {
+      "part": "E E outer pressed cheek",
+      "meets": "RH pressed box rail",
+      "interface": "formed cheek weld root",
+      "intersecting_triangle_pairs": 128,
+      "contact_verified": true
+    },
+    {
+      "part": "e E inner pressed cheek",
+      "meets": "LH pressed box rail",
+      "interface": "formed cheek weld root",
+      "intersecting_triangle_pairs": 881,
+      "contact_verified": true
+    },
+    {
+      "part": "e E outer pressed cheek",
+      "meets": "LH pressed box rail",
+      "interface": "formed cheek weld root",
+      "intersecting_triangle_pairs": 128,
+      "contact_verified": true
+    },
+    {
+      "part": "G G inner pressed cheek | integral forward return",
+      "meets": "G G inner pressed cheek",
+      "interface": "formed front return connects to cheek",
+      "intersecting_triangle_pairs": 145,
+      "contact_verified": true
+    },
+    {
+      "part": "G G inner pressed cheek",
+      "meets": "RH pressed box rail",
+      "interface": "formed cheek weld root",
+      "intersecting_triangle_pairs": 223,
+      "contact_verified": true
+    },
+    {
+      "part": "G G outer pressed cheek | integral forward return",
+      "meets": "G G outer pressed cheek",
+      "interface": "formed front return connects to cheek",
+      "intersecting_triangle_pairs": 86,
+      "contact_verified": true
+    },
+    {
+      "part": "G G outer pressed cheek",
+      "meets": "RH pressed box rail",
+      "interface": "formed cheek weld root",
+      "intersecting_triangle_pairs": 162,
+      "contact_verified": true
+    },
+    {
+      "part": "g G inner pressed cheek | integral forward return",
+      "meets": "g G inner pressed cheek",
+      "interface": "formed front return connects to cheek",
+      "intersecting_triangle_pairs": 145,
+      "contact_verified": true
+    },
+    {
+      "part": "g G inner pressed cheek",
+      "meets": "LH pressed box rail",
+      "interface": "formed cheek weld root",
+      "intersecting_triangle_pairs": 223,
+      "contact_verified": true
+    },
+    {
+      "part": "g G outer pressed cheek | integral forward return",
+      "meets": "g G outer pressed cheek",
+      "interface": "formed front return connects to cheek",
+      "intersecting_triangle_pairs": 86,
+      "contact_verified": true
+    },
+    {
+      "part": "g G outer pressed cheek",
+      "meets": "LH pressed box rail",
+      "interface": "formed cheek weld root",
+      "intersecting_triangle_pairs": 162,
+      "contact_verified": true
+    },
+    {
+      "part": "I I inner pressed cheek",
+      "meets": "51205 | No.4 upper-link crossmember",
+      "interface": "hanger overlaps front web",
+      "intersecting_triangle_pairs": 32,
+      "contact_verified": true
+    },
+    {
+      "part": "I I outer pressed cheek",
+      "meets": "51205 | No.4 upper-link crossmember",
+      "interface": "hanger overlaps front web",
+      "intersecting_triangle_pairs": 32,
+      "contact_verified": true
+    },
+    {
+      "part": "I upper-link formed beam saddle",
+      "meets": "51205 | No.4 upper-link crossmember",
+      "interface": "formed hanger saddle",
+      "intersecting_triangle_pairs": 62,
+      "contact_verified": true
+    },
+    {
+      "part": "i I inner pressed cheek",
+      "meets": "51205 | No.4 upper-link crossmember",
+      "interface": "hanger overlaps front web",
+      "intersecting_triangle_pairs": 32,
+      "contact_verified": true
+    },
+    {
+      "part": "i I outer pressed cheek",
+      "meets": "51205 | No.4 upper-link crossmember",
+      "interface": "hanger overlaps front web",
+      "intersecting_triangle_pairs": 32,
+      "contact_verified": true
+    },
+    {
+      "part": "i upper-link formed beam saddle",
+      "meets": "51205 | No.4 upper-link crossmember",
+      "interface": "formed hanger saddle",
+      "intersecting_triangle_pairs": 62,
+      "contact_verified": true
+    },
+    {
+      "part": "B_LHD | Front lateral bracket formed inboard return",
+      "meets": "B_LHD front lateral-rod cheek 0",
+      "interface": "bracket return to rear cheek",
+      "intersecting_triangle_pairs": 18,
+      "contact_verified": true
+    },
+    {
+      "part": "B_LHD | Front lateral bracket formed inboard return",
+      "meets": "B_LHD front lateral-rod cheek 1",
+      "interface": "bracket return to forward cheek",
+      "intersecting_triangle_pairs": 18,
+      "contact_verified": true
+    },
+    {
+      "part": "51547 | Diagonal front lateral-control-arm support tube",
+      "meets": "RH pressed box rail",
+      "interface": "tube upper end at underside",
+      "intersecting_triangle_pairs": 86,
+      "contact_verified": true
+    },
+    {
+      "part": "51547 | Diagonal front lateral-control-arm support tube",
+      "meets": "B_LHD | Front lateral bracket formed inboard return",
+      "interface": "tube lower end on bracket return",
+      "intersecting_triangle_pairs": 194,
+      "contact_verified": true
+    },
+    {
+      "part": "B_LHD front lateral-rod cheek 0",
+      "meets": "LH pressed box rail",
+      "interface": "lateral-control-arm bracket cheek root",
+      "intersecting_triangle_pairs": 36,
+      "contact_verified": true
+    },
+    {
+      "part": "B_LHD front lateral-rod cheek 1",
+      "meets": "LH pressed box rail",
+      "interface": "lateral-control-arm bracket cheek root",
+      "intersecting_triangle_pairs": 57,
+      "contact_verified": true
+    },
+    {
+      "part": "J rear lateral-rod cheek 0",
+      "meets": "RH pressed box rail",
+      "interface": "lateral-control-arm bracket cheek root",
+      "intersecting_triangle_pairs": 60,
+      "contact_verified": true
+    },
+    {
+      "part": "J rear lateral-rod cheek 1",
+      "meets": "RH pressed box rail",
+      "interface": "lateral-control-arm bracket cheek root",
+      "intersecting_triangle_pairs": 71,
+      "contact_verified": true
+    },
+    {
+      "part": "LH coil box full depth saddle",
+      "meets": "LH pressed box rail",
+      "interface": "under rail saddle",
+      "intersecting_triangle_pairs": 242,
+      "contact_verified": true
+    },
+    {
+      "part": "LH front spring pressed cap",
+      "meets": "LH perch front half lip",
+      "interface": "outer lip",
+      "intersecting_triangle_pairs": 216,
+      "contact_verified": true
+    },
+    {
+      "part": "LH front spring pressed cap",
+      "meets": "LH front perch tapered steel downstand",
+      "interface": "sleeve",
+      "intersecting_triangle_pairs": 264,
+      "contact_verified": true
+    },
+    {
+      "part": "LH coil box crown",
+      "meets": "LH front spring pressed cap",
+      "interface": "crown to dish",
+      "intersecting_triangle_pairs": 222,
+      "contact_verified": true
+    },
+    {
+      "part": "LH coil box crown",
+      "meets": "LH coil box full depth saddle",
+      "interface": "crown to upright",
+      "intersecting_triangle_pairs": 200,
+      "contact_verified": true
+    },
+    {
+      "part": "LH coil box folded bottom channel",
+      "meets": "LH coil box full depth saddle",
+      "interface": "bottom return",
+      "intersecting_triangle_pairs": 22,
+      "contact_verified": true
+    },
+    {
+      "part": "LH coil box side wall -1",
+      "meets": "LH perch front half lip",
+      "interface": "spring arch",
+      "intersecting_triangle_pairs": 9,
+      "contact_verified": true
+    },
+    {
+      "part": "LH coil box side wall -1",
+      "meets": "LH coil box full depth saddle",
+      "interface": "box side to saddle",
+      "intersecting_triangle_pairs": 20,
+      "contact_verified": true
+    },
+    {
+      "part": "LH coil box side wall -1",
+      "meets": "LH coil box crown",
+      "interface": "upper edge",
+      "intersecting_triangle_pairs": 111,
+      "contact_verified": true
+    },
+    {
+      "part": "LH coil box side wall 1",
+      "meets": "LH perch front half lip",
+      "interface": "spring arch",
+      "intersecting_triangle_pairs": 8,
+      "contact_verified": true
+    },
+    {
+      "part": "LH coil box side wall 1",
+      "meets": "LH coil box full depth saddle",
+      "interface": "box side to saddle",
+      "intersecting_triangle_pairs": 14,
+      "contact_verified": true
+    },
+    {
+      "part": "LH coil box side wall 1",
+      "meets": "LH coil box crown",
+      "interface": "upper edge",
+      "intersecting_triangle_pairs": 54,
+      "contact_verified": true
+    },
+    {
+      "part": "LH perch hollow boss -0.046",
+      "meets": "LH rear perch pierced doubler",
+      "interface": "service plate boss",
+      "intersecting_triangle_pairs": 251,
+      "contact_verified": true
+    },
+    {
+      "part": "LH perch hollow boss 0.046",
+      "meets": "LH rear perch pierced doubler",
+      "interface": "service plate boss",
+      "intersecting_triangle_pairs": 254,
+      "contact_verified": true
+    },
+    {
+      "part": "LH shock shelf rib -1",
+      "meets": "LH rear perch forward extension",
+      "interface": "inclined pad rib",
+      "intersecting_triangle_pairs": 6,
+      "contact_verified": true
+    },
+    {
+      "part": "LH shock shelf rib -1",
+      "meets": "51205 | No.4 upper-link crossmember",
+      "interface": "shock rib to crossmember",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "LH shock shelf rib 1",
+      "meets": "LH rear perch forward extension",
+      "interface": "inclined pad rib",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "LH shock shelf rib 1",
+      "meets": "51205 | No.4 upper-link crossmember",
+      "interface": "shock rib to crossmember",
+      "intersecting_triangle_pairs": 24,
+      "contact_verified": true
+    },
+    {
+      "part": "LH rear perch forward extension",
+      "meets": "LH rear deep-drawn spring seat",
+      "interface": "forward flange to drawn seat",
+      "intersecting_triangle_pairs": 49,
+      "contact_verified": true
+    },
+    {
+      "part": "LH rear perch pierced doubler",
+      "meets": "LH rear perch forward extension",
+      "interface": "service plate overlap",
+      "intersecting_triangle_pairs": 141,
+      "contact_verified": true
+    },
+    {
+      "part": "LH rear perch aft tie flange",
+      "meets": "LH rear deep-drawn spring seat",
+      "interface": "seat aft tie",
+      "intersecting_triangle_pairs": 128,
+      "contact_verified": true
+    },
+    {
+      "part": "LH rear perch aft tie flange",
+      "meets": "51252A | No.5 lower formed channel",
+      "interface": "aft return meets front wall of No.5",
+      "intersecting_triangle_pairs": 54,
+      "contact_verified": true
+    },
+    {
+      "part": "LH rear annular spring isolator",
+      "meets": "LH rear deep-drawn spring seat",
+      "interface": "flat rubber seat",
+      "intersecting_triangle_pairs": 226,
+      "contact_verified": true
+    },
+    {
+      "part": "LH rear central support cup",
+      "meets": "LH rear deep-drawn spring seat",
+      "interface": "cup rim to perch",
+      "intersecting_triangle_pairs": 688,
+      "contact_verified": true
+    },
+    {
+      "part": "LH rear central support cup",
+      "meets": "LH rear rubber isolator",
+      "interface": "isolator seat contact",
+      "intersecting_triangle_pairs": 192,
+      "contact_verified": true
+    },
+    {
+      "part": "RH coil box full depth saddle",
+      "meets": "RH pressed box rail",
+      "interface": "under rail saddle",
+      "intersecting_triangle_pairs": 217,
+      "contact_verified": true
+    },
+    {
+      "part": "RH front spring pressed cap",
+      "meets": "RH perch front half lip",
+      "interface": "outer lip",
+      "intersecting_triangle_pairs": 217,
+      "contact_verified": true
+    },
+    {
+      "part": "RH front spring pressed cap",
+      "meets": "RH front perch tapered steel downstand",
+      "interface": "sleeve",
+      "intersecting_triangle_pairs": 260,
+      "contact_verified": true
+    },
+    {
+      "part": "RH coil box crown",
+      "meets": "RH front spring pressed cap",
+      "interface": "crown to dish",
+      "intersecting_triangle_pairs": 223,
+      "contact_verified": true
+    },
+    {
+      "part": "RH coil box crown",
+      "meets": "RH coil box full depth saddle",
+      "interface": "crown to upright",
+      "intersecting_triangle_pairs": 200,
+      "contact_verified": true
+    },
+    {
+      "part": "RH coil box folded bottom channel",
+      "meets": "RH coil box full depth saddle",
+      "interface": "bottom return",
+      "intersecting_triangle_pairs": 22,
+      "contact_verified": true
+    },
+    {
+      "part": "RH coil box side wall -1",
+      "meets": "RH perch front half lip",
+      "interface": "spring arch",
+      "intersecting_triangle_pairs": 8,
+      "contact_verified": true
+    },
+    {
+      "part": "RH coil box side wall -1",
+      "meets": "RH coil box full depth saddle",
+      "interface": "box side to saddle",
+      "intersecting_triangle_pairs": 20,
+      "contact_verified": true
+    },
+    {
+      "part": "RH coil box side wall -1",
+      "meets": "RH coil box crown",
+      "interface": "upper edge",
+      "intersecting_triangle_pairs": 111,
+      "contact_verified": true
+    },
+    {
+      "part": "RH coil box side wall 1",
+      "meets": "RH perch front half lip",
+      "interface": "spring arch",
+      "intersecting_triangle_pairs": 7,
+      "contact_verified": true
+    },
+    {
+      "part": "RH coil box side wall 1",
+      "meets": "RH coil box full depth saddle",
+      "interface": "box side to saddle",
+      "intersecting_triangle_pairs": 14,
+      "contact_verified": true
+    },
+    {
+      "part": "RH coil box side wall 1",
+      "meets": "RH coil box crown",
+      "interface": "upper edge",
+      "intersecting_triangle_pairs": 53,
+      "contact_verified": true
+    },
+    {
+      "part": "RH perch hollow boss -0.046",
+      "meets": "RH rear perch pierced doubler",
+      "interface": "service plate boss",
+      "intersecting_triangle_pairs": 254,
+      "contact_verified": true
+    },
+    {
+      "part": "RH perch hollow boss 0.046",
+      "meets": "RH rear perch pierced doubler",
+      "interface": "service plate boss",
+      "intersecting_triangle_pairs": 247,
+      "contact_verified": true
+    },
+    {
+      "part": "RH shock shelf rib -1",
+      "meets": "RH rear perch forward extension",
+      "interface": "inclined pad rib",
+      "intersecting_triangle_pairs": 8,
+      "contact_verified": true
+    },
+    {
+      "part": "RH shock shelf rib -1",
+      "meets": "51205 | No.4 upper-link crossmember",
+      "interface": "shock rib to crossmember",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "RH shock shelf rib 1",
+      "meets": "RH rear perch forward extension",
+      "interface": "inclined pad rib",
+      "intersecting_triangle_pairs": 4,
+      "contact_verified": true
+    },
+    {
+      "part": "RH shock shelf rib 1",
+      "meets": "51205 | No.4 upper-link crossmember",
+      "interface": "shock rib to crossmember",
+      "intersecting_triangle_pairs": 24,
+      "contact_verified": true
+    },
+    {
+      "part": "RH rear perch forward extension",
+      "meets": "RH rear deep-drawn spring seat",
+      "interface": "forward flange to drawn seat",
+      "intersecting_triangle_pairs": 51,
+      "contact_verified": true
+    },
+    {
+      "part": "RH rear perch pierced doubler",
+      "meets": "RH rear perch forward extension",
+      "interface": "service plate overlap",
+      "intersecting_triangle_pairs": 140,
+      "contact_verified": true
+    },
+    {
+      "part": "RH rear perch aft tie flange",
+      "meets": "RH rear deep-drawn spring seat",
+      "interface": "seat aft tie",
+      "intersecting_triangle_pairs": 128,
+      "contact_verified": true
+    },
+    {
+      "part": "RH rear perch aft tie flange",
+      "meets": "51252A | No.5 lower formed channel",
+      "interface": "aft return meets front wall of No.5",
+      "intersecting_triangle_pairs": 54,
+      "contact_verified": true
+    },
+    {
+      "part": "RH rear annular spring isolator",
+      "meets": "RH rear deep-drawn spring seat",
+      "interface": "flat rubber seat",
+      "intersecting_triangle_pairs": 219,
+      "contact_verified": true
+    },
+    {
+      "part": "RH rear central support cup",
+      "meets": "RH rear deep-drawn spring seat",
+      "interface": "cup rim to perch",
+      "intersecting_triangle_pairs": 688,
+      "contact_verified": true
+    },
+    {
+      "part": "RH rear central support cup",
+      "meets": "RH rear rubber isolator",
+      "interface": "isolator seat contact",
+      "intersecting_triangle_pairs": 192,
+      "contact_verified": true
+    },
+    {
+      "part": "RH square shock top",
+      "meets": "RH tall formed U-channel shock tower",
+      "interface": "flat top to channel",
+      "intersecting_triangle_pairs": 42,
+      "contact_verified": true
+    },
+    {
+      "part": "RH tall formed U-channel shock tower",
+      "meets": "RH pressed box rail",
+      "interface": "shock tower foot",
+      "intersecting_triangle_pairs": 214,
+      "contact_verified": true
+    },
+    {
+      "part": "LH square shock top",
+      "meets": "LH tall formed U-channel shock tower",
+      "interface": "flat top to channel",
+      "intersecting_triangle_pairs": 44,
+      "contact_verified": true
+    },
+    {
+      "part": "LH tall formed U-channel shock tower",
+      "meets": "LH pressed box rail",
+      "interface": "shock tower foot",
+      "intersecting_triangle_pairs": 214,
+      "contact_verified": true
+    },
+    {
+      "part": "LH engine pedestal formed web -1",
+      "meets": "LH sloped engine mounting face",
+      "interface": "engine pad to skirt",
+      "intersecting_triangle_pairs": 18,
+      "contact_verified": true
+    },
+    {
+      "part": "LH engine pedestal formed web -1",
+      "meets": "LH pressed box rail",
+      "interface": "pedestal web to inner rail",
+      "intersecting_triangle_pairs": 8,
+      "contact_verified": true
+    },
+    {
+      "part": "LH pedestal wrap foot -1",
+      "meets": "LH engine pedestal formed web -1",
+      "interface": "rolled root return",
+      "intersecting_triangle_pairs": 12,
+      "contact_verified": true
+    },
+    {
+      "part": "LH pedestal wrap foot -1",
+      "meets": "LH pressed box rail",
+      "interface": "foot to rail web",
+      "intersecting_triangle_pairs": 12,
+      "contact_verified": true
+    },
+    {
+      "part": "LH engine pedestal formed web 1",
+      "meets": "LH sloped engine mounting face",
+      "interface": "engine pad to skirt",
+      "intersecting_triangle_pairs": 17,
+      "contact_verified": true
+    },
+    {
+      "part": "LH engine pedestal formed web 1",
+      "meets": "LH pressed box rail",
+      "interface": "pedestal web to inner rail",
+      "intersecting_triangle_pairs": 8,
+      "contact_verified": true
+    },
+    {
+      "part": "LH pedestal wrap foot 1",
+      "meets": "LH engine pedestal formed web 1",
+      "interface": "rolled root return",
+      "intersecting_triangle_pairs": 12,
+      "contact_verified": true
+    },
+    {
+      "part": "LH pedestal wrap foot 1",
+      "meets": "LH pressed box rail",
+      "interface": "foot to rail web",
+      "intersecting_triangle_pairs": 14,
+      "contact_verified": true
+    },
+    {
+      "part": "LH engine pedestal lower cradle",
+      "meets": "LH engine pedestal formed web -1",
+      "interface": "cradle side",
+      "intersecting_triangle_pairs": 40,
+      "contact_verified": true
+    },
+    {
+      "part": "LH engine pedestal lower cradle",
+      "meets": "LH engine pedestal formed web 1",
+      "interface": "cradle side",
+      "intersecting_triangle_pairs": 39,
+      "contact_verified": true
+    },
+    {
+      "part": "LH engine pedestal lower cradle",
+      "meets": "LH coil box full depth saddle",
+      "interface": "shared under rail flange",
+      "intersecting_triangle_pairs": 10,
+      "contact_verified": true
+    },
+    {
+      "part": "RH engine pedestal formed web -1",
+      "meets": "RH sloped engine mounting face",
+      "interface": "engine pad to skirt",
+      "intersecting_triangle_pairs": 17,
+      "contact_verified": true
+    },
+    {
+      "part": "RH engine pedestal formed web -1",
+      "meets": "RH pressed box rail",
+      "interface": "pedestal web to inner rail",
+      "intersecting_triangle_pairs": 8,
+      "contact_verified": true
+    },
+    {
+      "part": "RH pedestal wrap foot -1",
+      "meets": "RH engine pedestal formed web -1",
+      "interface": "rolled root return",
+      "intersecting_triangle_pairs": 12,
+      "contact_verified": true
+    },
+    {
+      "part": "RH pedestal wrap foot -1",
+      "meets": "RH pressed box rail",
+      "interface": "foot to rail web",
+      "intersecting_triangle_pairs": 12,
+      "contact_verified": true
+    },
+    {
+      "part": "RH engine pedestal formed web 1",
+      "meets": "RH sloped engine mounting face",
+      "interface": "engine pad to skirt",
+      "intersecting_triangle_pairs": 18,
+      "contact_verified": true
+    },
+    {
+      "part": "RH engine pedestal formed web 1",
+      "meets": "RH pressed box rail",
+      "interface": "pedestal web to inner rail",
+      "intersecting_triangle_pairs": 8,
+      "contact_verified": true
+    },
+    {
+      "part": "RH pedestal wrap foot 1",
+      "meets": "RH engine pedestal formed web 1",
+      "interface": "rolled root return",
+      "intersecting_triangle_pairs": 12,
+      "contact_verified": true
+    },
+    {
+      "part": "RH pedestal wrap foot 1",
+      "meets": "RH pressed box rail",
+      "interface": "foot to rail web",
+      "intersecting_triangle_pairs": 14,
+      "contact_verified": true
+    },
+    {
+      "part": "RH engine pedestal lower cradle",
+      "meets": "RH engine pedestal formed web -1",
+      "interface": "cradle side",
+      "intersecting_triangle_pairs": 41,
+      "contact_verified": true
+    },
+    {
+      "part": "RH engine pedestal lower cradle",
+      "meets": "RH engine pedestal formed web 1",
+      "interface": "cradle side",
+      "intersecting_triangle_pairs": 40,
+      "contact_verified": true
+    },
+    {
+      "part": "RH engine pedestal lower cradle",
+      "meets": "RH coil box full depth saddle",
+      "interface": "shared under rail flange",
+      "intersecting_triangle_pairs": 10,
+      "contact_verified": true
+    },
+    {
+      "part": "LH front stabilizer | single shear cup",
+      "meets": "LH pressed box rail",
+      "interface": "symmetric sides and closed top to inner web",
+      "intersecting_triangle_pairs": 20,
+      "contact_verified": true
+    },
+    {
+      "part": "LH rear stabilizer | frame landing -0.066",
+      "meets": "LH pressed box rail",
+      "interface": "underside frame landing",
+      "intersecting_triangle_pairs": 82,
+      "contact_verified": true
+    },
+    {
+      "part": "LH rear stabilizer | offset stud shelf",
+      "meets": "LH rear stabilizer | frame landing -0.066",
+      "interface": "removable shelf contacts landing",
+      "intersecting_triangle_pairs": 87,
+      "contact_verified": true
+    },
+    {
+      "part": "LH rear stabilizer | frame landing +0.059",
+      "meets": "LH pressed box rail",
+      "interface": "underside frame landing",
+      "intersecting_triangle_pairs": 79,
+      "contact_verified": true
+    },
+    {
+      "part": "LH rear stabilizer | offset stud shelf",
+      "meets": "LH rear stabilizer | frame landing +0.059",
+      "interface": "removable shelf contacts landing",
+      "intersecting_triangle_pairs": 58,
+      "contact_verified": true
+    },
+    {
+      "part": "RH front stabilizer | single shear cup",
+      "meets": "RH pressed box rail",
+      "interface": "symmetric sides and closed top to inner web",
+      "intersecting_triangle_pairs": 20,
+      "contact_verified": true
+    },
+    {
+      "part": "RH rear stabilizer | frame landing -0.066",
+      "meets": "RH pressed box rail",
+      "interface": "underside frame landing",
+      "intersecting_triangle_pairs": 84,
+      "contact_verified": true
+    },
+    {
+      "part": "RH rear stabilizer | offset stud shelf",
+      "meets": "RH rear stabilizer | frame landing -0.066",
+      "interface": "removable shelf contacts landing",
+      "intersecting_triangle_pairs": 89,
+      "contact_verified": true
+    },
+    {
+      "part": "RH rear stabilizer | frame landing +0.059",
+      "meets": "RH pressed box rail",
+      "interface": "underside frame landing",
+      "intersecting_triangle_pairs": 79,
+      "contact_verified": true
+    },
+    {
+      "part": "RH rear stabilizer | offset stud shelf",
+      "meets": "RH rear stabilizer | frame landing +0.059",
+      "interface": "removable shelf contacts landing",
+      "intersecting_triangle_pairs": 59,
+      "contact_verified": true
+    },
+    {
+      "part": "LH 51321B | Frame-side transmission saddle",
+      "meets": "LH pressed box rail",
+      "interface": "formed saddle meets lower rail",
+      "intersecting_triangle_pairs": 54,
+      "contact_verified": true
+    },
+    {
+      "part": "51203 | Removable transmission crossmember lower hat pressing",
+      "meets": "LH 51321B | Frame-side transmission saddle",
+      "interface": "bolted lower member contacts upper saddle",
+      "intersecting_triangle_pairs": 494,
+      "contact_verified": true
+    },
+    {
+      "part": "LH 51321B | Saddle return gusset -0.098",
+      "meets": "LH pressed box rail",
+      "interface": "gusset rail root",
+      "intersecting_triangle_pairs": 30,
+      "contact_verified": true
+    },
+    {
+      "part": "LH 51321B | Saddle return gusset -0.098",
+      "meets": "LH 51321B | Frame-side transmission saddle",
+      "interface": "gusset saddle flange",
+      "intersecting_triangle_pairs": 19,
+      "contact_verified": true
+    },
+    {
+      "part": "LH 51321B | Saddle return gusset +0.098",
+      "meets": "LH pressed box rail",
+      "interface": "gusset rail root",
+      "intersecting_triangle_pairs": 38,
+      "contact_verified": true
+    },
+    {
+      "part": "LH 51321B | Saddle return gusset +0.098",
+      "meets": "LH 51321B | Frame-side transmission saddle",
+      "interface": "gusset saddle flange",
+      "intersecting_triangle_pairs": 19,
+      "contact_verified": true
+    },
+    {
+      "part": "RH 51321B | Frame-side transmission saddle",
+      "meets": "RH pressed box rail",
+      "interface": "formed saddle meets lower rail",
+      "intersecting_triangle_pairs": 54,
+      "contact_verified": true
+    },
+    {
+      "part": "51203 | Removable transmission crossmember lower hat pressing",
+      "meets": "RH 51321B | Frame-side transmission saddle",
+      "interface": "bolted lower member contacts upper saddle",
+      "intersecting_triangle_pairs": 504,
+      "contact_verified": true
+    },
+    {
+      "part": "RH 51321B | Saddle return gusset -0.098",
+      "meets": "RH pressed box rail",
+      "interface": "gusset rail root",
+      "intersecting_triangle_pairs": 30,
+      "contact_verified": true
+    },
+    {
+      "part": "RH 51321B | Saddle return gusset -0.098",
+      "meets": "RH 51321B | Frame-side transmission saddle",
+      "interface": "gusset saddle flange",
+      "intersecting_triangle_pairs": 19,
+      "contact_verified": true
+    },
+    {
+      "part": "RH 51321B | Saddle return gusset +0.098",
+      "meets": "RH pressed box rail",
+      "interface": "gusset rail root",
+      "intersecting_triangle_pairs": 38,
+      "contact_verified": true
+    },
+    {
+      "part": "RH 51321B | Saddle return gusset +0.098",
+      "meets": "RH 51321B | Frame-side transmission saddle",
+      "interface": "gusset saddle flange",
+      "intersecting_triangle_pairs": 19,
+      "contact_verified": true
+    },
+    {
+      "part": "51203 | Central landing folded support -0.049",
+      "meets": "51203 | Removable transmission mount landing",
+      "interface": "landing folded return",
+      "intersecting_triangle_pairs": 10,
+      "contact_verified": true
+    },
+    {
+      "part": "51203 | Central landing folded support -0.049",
+      "meets": "51203 | Removable transmission crossmember lower hat pressing",
+      "interface": "landing return to lower pressing",
+      "intersecting_triangle_pairs": 74,
+      "contact_verified": true
+    },
+    {
+      "part": "51203 | Central landing folded support +0.049",
+      "meets": "51203 | Removable transmission mount landing",
+      "interface": "landing folded return",
+      "intersecting_triangle_pairs": 12,
+      "contact_verified": true
+    },
+    {
+      "part": "51203 | Central landing folded support +0.049",
+      "meets": "51203 | Removable transmission crossmember lower hat pressing",
+      "interface": "landing return to lower pressing",
+      "intersecting_triangle_pairs": 72,
+      "contact_verified": true
+    },
+    {
+      "part": "G G inner pressed cheek | integral forward return",
+      "meets": "G G outer pressed cheek | integral forward return",
+      "interface": "paired pressed nose returns meet at seam",
+      "intersecting_triangle_pairs": 21,
+      "contact_verified": true
+    },
+    {
+      "part": "g G inner pressed cheek | integral forward return",
+      "meets": "g G outer pressed cheek | integral forward return",
+      "interface": "paired pressed nose returns meet at seam",
+      "intersecting_triangle_pairs": 21,
+      "contact_verified": true
+    },
+    {
+      "part": "E closed end gusset",
+      "meets": "E E inner pressed cheek",
+      "interface": "gusset side",
+      "intersecting_triangle_pairs": 272,
+      "contact_verified": true
+    },
+    {
+      "part": "E closed end gusset",
+      "meets": "E E outer pressed cheek",
+      "interface": "gusset side",
+      "intersecting_triangle_pairs": 50,
+      "contact_verified": true
+    },
+    {
+      "part": "e closed end gusset",
+      "meets": "e E inner pressed cheek",
+      "interface": "gusset side",
+      "intersecting_triangle_pairs": 272,
+      "contact_verified": true
+    },
+    {
+      "part": "e closed end gusset",
+      "meets": "e E outer pressed cheek",
+      "interface": "gusset side",
+      "intersecting_triangle_pairs": 50,
+      "contact_verified": true
+    },
+    {
+      "part": "G closed end gusset",
+      "meets": "G G inner pressed cheek",
+      "interface": "gusset side",
+      "intersecting_triangle_pairs": 28,
+      "contact_verified": true
+    },
+    {
+      "part": "G closed end gusset",
+      "meets": "G G outer pressed cheek",
+      "interface": "gusset side",
+      "intersecting_triangle_pairs": 20,
+      "contact_verified": true
+    },
+    {
+      "part": "g closed end gusset",
+      "meets": "g G inner pressed cheek",
+      "interface": "gusset side",
+      "intersecting_triangle_pairs": 28,
+      "contact_verified": true
+    },
+    {
+      "part": "g closed end gusset",
+      "meets": "g G outer pressed cheek",
+      "interface": "gusset side",
+      "intersecting_triangle_pairs": 20,
+      "contact_verified": true
+    },
+    {
+      "part": "I closed end gusset",
+      "meets": "I I inner pressed cheek",
+      "interface": "gusset side",
+      "intersecting_triangle_pairs": 10,
+      "contact_verified": true
+    },
+    {
+      "part": "I closed end gusset",
+      "meets": "I I outer pressed cheek",
+      "interface": "gusset side",
+      "intersecting_triangle_pairs": 10,
+      "contact_verified": true
+    },
+    {
+      "part": "i closed end gusset",
+      "meets": "i I inner pressed cheek",
+      "interface": "gusset side",
+      "intersecting_triangle_pairs": 10,
+      "contact_verified": true
+    },
+    {
+      "part": "i closed end gusset",
+      "meets": "i I outer pressed cheek",
+      "interface": "gusset side",
+      "intersecting_triangle_pairs": 10,
+      "contact_verified": true
+    },
+    {
+      "part": "J closed end gusset",
+      "meets": "J rear lateral-rod cheek 0",
+      "interface": "gusset side",
+      "intersecting_triangle_pairs": 14,
+      "contact_verified": true
+    },
+    {
+      "part": "J closed end gusset",
+      "meets": "J rear lateral-rod cheek 1",
+      "interface": "gusset side",
+      "intersecting_triangle_pairs": 14,
+      "contact_verified": true
+    }
+  ],
+  "formed_cheek_apertures": [
+    {
+      "part": "E E inner pressed cheek",
+      "y_mm": -855.0000190734863,
+      "z_mm": 104.99999672174454,
+      "center_ray_clear": true
+    },
+    {
+      "part": "E E inner pressed cheek",
+      "y_mm": -871.999979019165,
+      "z_mm": 187.00000643730164,
+      "center_ray_clear": true
+    },
+    {
+      "part": "E E inner pressed cheek",
+      "y_mm": -814.0000104904175,
+      "z_mm": 187.0000064373016,
+      "center_ray_clear": true
+    },
+    {
+      "part": "E E outer pressed cheek",
+      "y_mm": -855.0000190734863,
+      "z_mm": 104.99999672174454,
+      "center_ray_clear": true
+    },
+    {
+      "part": "E E outer pressed cheek",
+      "y_mm": -871.999979019165,
+      "z_mm": 187.00000643730164,
+      "center_ray_clear": true
+    },
+    {
+      "part": "E E outer pressed cheek",
+      "y_mm": -814.0000104904175,
+      "z_mm": 187.0000064373016,
+      "center_ray_clear": true
+    },
+    {
+      "part": "e E inner pressed cheek",
+      "y_mm": -855.0000190734863,
+      "z_mm": 104.99999672174454,
+      "center_ray_clear": true
+    },
+    {
+      "part": "e E inner pressed cheek",
+      "y_mm": -871.999979019165,
+      "z_mm": 187.00000643730164,
+      "center_ray_clear": true
+    },
+    {
+      "part": "e E inner pressed cheek",
+      "y_mm": -814.0000104904175,
+      "z_mm": 187.0000064373016,
+      "center_ray_clear": true
+    },
+    {
+      "part": "e E outer pressed cheek",
+      "y_mm": -855.0000190734863,
+      "z_mm": 104.99999672174454,
+      "center_ray_clear": true
+    },
+    {
+      "part": "e E outer pressed cheek",
+      "y_mm": -871.999979019165,
+      "z_mm": 187.00000643730164,
+      "center_ray_clear": true
+    },
+    {
+      "part": "e E outer pressed cheek",
+      "y_mm": -814.0000104904175,
+      "z_mm": 187.0000064373016,
+      "center_ray_clear": true
+    },
+    {
+      "part": "G G inner pressed cheek",
+      "y_mm": 407.00000524520874,
+      "z_mm": 78.00000160932541,
+      "center_ray_clear": true
+    },
+    {
+      "part": "G G inner pressed cheek",
+      "y_mm": 425.00001192092896,
+      "z_mm": 170.7059592008591,
+      "center_ray_clear": true
+    },
+    {
+      "part": "G G inner pressed cheek",
+      "y_mm": 425.00001192092896,
+      "z_mm": 227.46470570564264,
+      "center_ray_clear": true
+    },
+    {
+      "part": "G G outer pressed cheek",
+      "y_mm": 407.00000524520874,
+      "z_mm": 78.00000160932541,
+      "center_ray_clear": true
+    },
+    {
+      "part": "G G outer pressed cheek",
+      "y_mm": 342.99999475479126,
+      "z_mm": 124.99999944120646,
+      "center_ray_clear": true
+    },
+    {
+      "part": "G G outer pressed cheek",
+      "y_mm": 455.00001311302185,
+      "z_mm": 126.0000014677644,
+      "center_ray_clear": true
+    },
+    {
+      "part": "g G inner pressed cheek",
+      "y_mm": 407.00000524520874,
+      "z_mm": 78.00000160932541,
+      "center_ray_clear": true
+    },
+    {
+      "part": "g G inner pressed cheek",
+      "y_mm": 425.00001192092896,
+      "z_mm": 170.7059592008591,
+      "center_ray_clear": true
+    },
+    {
+      "part": "g G inner pressed cheek",
+      "y_mm": 425.00001192092896,
+      "z_mm": 227.46470570564264,
+      "center_ray_clear": true
+    },
+    {
+      "part": "g G outer pressed cheek",
+      "y_mm": 407.00000524520874,
+      "z_mm": 78.00000160932541,
+      "center_ray_clear": true
+    },
+    {
+      "part": "g G outer pressed cheek",
+      "y_mm": 342.99999475479126,
+      "z_mm": 124.99999944120646,
+      "center_ray_clear": true
+    },
+    {
+      "part": "g G outer pressed cheek",
+      "y_mm": 455.00001311302185,
+      "z_mm": 126.0000014677644,
+      "center_ray_clear": true
+    }
+  ],
+  "rail_aperture_count": 141,
+  "rail_apertures_verified": 141,
+  "rail_apertures_not_verified": 0,
+  "rail_apertures_excluded": 0,
+  "bore_checks": [
+    {
+      "point_id": "A",
+      "x_mm": -426.0,
+      "y_mm": -2237.0,
+      "z_mm": 357.0,
+      "diameter_mm": 60.0,
+      "part": "A RH body mount pressed flange",
+      "center_error_mm": 0,
+      "center_ray_clear": true,
+      "inside_8_radial_samples_clear": 8,
+      "assembly_center_obstructions_near_datum": [],
+      "basis": "factory p351"
+    },
+    {
+      "point_id": "a",
+      "x_mm": 426.0,
+      "y_mm": -2237.0,
+      "z_mm": 357.0,
+      "diameter_mm": 60.0,
+      "part": "a LH body mount pressed flange",
+      "center_error_mm": 0,
+      "center_ray_clear": true,
+      "inside_8_radial_samples_clear": 8,
+      "assembly_center_obstructions_near_datum": [],
+      "basis": "factory p351"
+    },
+    {
+      "point_id": "D",
+      "x_mm": -554.0,
+      "y_mm": -1014.9999999999999,
+      "z_mm": 285.0,
+      "diameter_mm": 28.0,
+      "part": "D RH body mount pressed flange",
+      "center_error_mm": 0,
+      "center_ray_clear": true,
+      "inside_8_radial_samples_clear": 8,
+      "assembly_center_obstructions_near_datum": [],
+      "basis": "factory p351"
+    },
+    {
+      "point_id": "d",
+      "x_mm": 554.0,
+      "y_mm": -1014.9999999999999,
+      "z_mm": 285.0,
+      "diameter_mm": 28.0,
+      "part": "d LH body mount pressed flange",
+      "center_error_mm": 0,
+      "center_ray_clear": true,
+      "inside_8_radial_samples_clear": 8,
+      "assembly_center_obstructions_near_datum": [],
+      "basis": "factory p351"
+    },
+    {
+      "point_id": "F",
+      "x_mm": -575.0,
+      "y_mm": 0.0,
+      "z_mm": 294.0,
+      "diameter_mm": 24.0,
+      "part": "F RH body mount pressed flange",
+      "center_error_mm": 0,
+      "center_ray_clear": true,
+      "inside_8_radial_samples_clear": 8,
+      "assembly_center_obstructions_near_datum": [],
+      "basis": "factory p351"
+    },
+    {
+      "point_id": "f",
+      "x_mm": 575.0,
+      "y_mm": 0.0,
+      "z_mm": 294.0,
+      "diameter_mm": 24.0,
+      "part": "f LH body mount pressed flange",
+      "center_error_mm": 0,
+      "center_ray_clear": true,
+      "inside_8_radial_samples_clear": 8,
+      "assembly_center_obstructions_near_datum": [],
+      "basis": "factory p351"
+    },
+    {
+      "point_id": "H",
+      "x_mm": -628.0,
+      "y_mm": 585.0,
+      "z_mm": 291.0,
+      "diameter_mm": 24.0,
+      "part": "H RH body mount pressed flange",
+      "center_error_mm": 0,
+      "center_ray_clear": true,
+      "inside_8_radial_samples_clear": 8,
+      "assembly_center_obstructions_near_datum": [],
+      "basis": "factory p351"
+    },
+    {
+      "point_id": "h",
+      "x_mm": 628.0,
+      "y_mm": 585.0,
+      "z_mm": 291.0,
+      "diameter_mm": 24.0,
+      "part": "h LH body mount pressed flange",
+      "center_error_mm": 0,
+      "center_ray_clear": true,
+      "inside_8_radial_samples_clear": 8,
+      "assembly_center_obstructions_near_datum": [],
+      "basis": "factory p351"
+    },
+    {
+      "point_id": "K",
+      "x_mm": -460.0,
+      "y_mm": 1380.0,
+      "z_mm": 435.0,
+      "diameter_mm": 22.0,
+      "part": "K RH body mount pressed flange",
+      "center_error_mm": 0,
+      "center_ray_clear": true,
+      "inside_8_radial_samples_clear": 8,
+      "assembly_center_obstructions_near_datum": [],
+      "basis": "factory p351"
+    },
+    {
+      "point_id": "k",
+      "x_mm": 460.0,
+      "y_mm": 1380.0,
+      "z_mm": 435.0,
+      "diameter_mm": 22.0,
+      "part": "k LH body mount pressed flange",
+      "center_error_mm": 0,
+      "center_ray_clear": true,
+      "inside_8_radial_samples_clear": 8,
+      "assembly_center_obstructions_near_datum": [],
+      "basis": "factory p351"
+    },
+    {
+      "point_id": "L",
+      "x_mm": -635.0,
+      "y_mm": 2015.0000000000002,
+      "z_mm": 359.0,
+      "diameter_mm": 60.0,
+      "part": "L RH body mount pressed flange",
+      "center_error_mm": 0,
+      "center_ray_clear": true,
+      "inside_8_radial_samples_clear": 8,
+      "assembly_center_obstructions_near_datum": [],
+      "basis": "factory p351"
+    },
+    {
+      "point_id": "l",
+      "x_mm": 635.0,
+      "y_mm": 2015.0000000000002,
+      "z_mm": 359.0,
+      "diameter_mm": 60.0,
+      "part": "l LH body mount pressed flange",
+      "center_error_mm": 0,
+      "center_ray_clear": true,
+      "inside_8_radial_samples_clear": 8,
+      "assembly_center_obstructions_near_datum": [],
+      "basis": "factory p351"
+    },
+    {
+      "point_id": "E",
+      "x_mm": -362.0,
+      "y_mm": -855.0,
+      "z_mm": 105.0,
+      "diameter_mm": 18.5,
+      "part": "E E inner pressed cheek",
+      "center_error_mm": 0,
+      "center_ray_clear": true,
+      "inside_8_radial_samples_clear": 8,
+      "assembly_center_obstructions_near_datum": [],
+      "basis": "factory p351"
+    },
+    {
+      "point_id": "e",
+      "x_mm": 362.0,
+      "y_mm": -855.0,
+      "z_mm": 105.0,
+      "diameter_mm": 18.5,
+      "part": "e E inner pressed cheek",
+      "center_error_mm": 0,
+      "center_ray_clear": true,
+      "inside_8_radial_samples_clear": 8,
+      "assembly_center_obstructions_near_datum": [],
+      "basis": "factory p351"
+    },
+    {
+      "point_id": "G",
+      "x_mm": -461.0,
+      "y_mm": 407.0,
+      "z_mm": 78.0,
+      "diameter_mm": 18.5,
+      "part": "G G inner pressed cheek",
+      "center_error_mm": 0,
+      "center_ray_clear": true,
+      "inside_8_radial_samples_clear": 8,
+      "assembly_center_obstructions_near_datum": [],
+      "basis": "factory p351"
+    },
+    {
+      "point_id": "g",
+      "x_mm": 461.0,
+      "y_mm": 407.0,
+      "z_mm": 78.0,
+      "diameter_mm": 18.5,
+      "part": "g G inner pressed cheek",
+      "center_error_mm": 0,
+      "center_ray_clear": true,
+      "inside_8_radial_samples_clear": 8,
+      "assembly_center_obstructions_near_datum": [],
+      "basis": "factory p351"
+    },
+    {
+      "point_id": "I",
+      "x_mm": -221.0,
+      "y_mm": 828.0,
+      "z_mm": 232.0,
+      "diameter_mm": 18.5,
+      "part": "I I inner pressed cheek",
+      "center_error_mm": 0,
+      "center_ray_clear": true,
+      "inside_8_radial_samples_clear": 8,
+      "assembly_center_obstructions_near_datum": [],
+      "basis": "factory p351"
+    },
+    {
+      "point_id": "i",
+      "x_mm": 221.0,
+      "y_mm": 828.0,
+      "z_mm": 232.0,
+      "diameter_mm": 18.5,
+      "part": "i I inner pressed cheek",
+      "center_error_mm": 0,
+      "center_ray_clear": true,
+      "inside_8_radial_samples_clear": 8,
+      "assembly_center_obstructions_near_datum": [],
+      "basis": "factory p351"
+    },
+    {
+      "point_id": "B_LHD",
+      "x_mm": 316.0,
+      "y_mm": -1831.0,
+      "z_mm": 193.0,
+      "diameter_mm": 18.5,
+      "part": "B_LHD front lateral-rod cheek 0",
+      "center_error_mm": 0,
+      "center_ray_clear": true,
+      "inside_8_radial_samples_clear": 8,
+      "assembly_center_obstructions_near_datum": [],
+      "basis": "factory B mirrored for LHD"
+    },
+    {
+      "point_id": "J",
+      "x_mm": -576.0,
+      "y_mm": 1342.0,
+      "z_mm": 188.0,
+      "diameter_mm": 16.5,
+      "part": "J rear lateral-rod cheek 0",
+      "center_error_mm": 0,
+      "center_ray_clear": true,
+      "inside_8_radial_samples_clear": 8,
+      "assembly_center_obstructions_near_datum": [],
+      "basis": "factory p351"
+    },
+    {
+      "point_id": "C",
+      "x_mm": -448.0,
+      "y_mm": -1501.0,
+      "z_mm": 693.0,
+      "diameter_mm": 24.0,
+      "part": "RH square shock top",
+      "center_error_mm": 0,
+      "center_ray_clear": true,
+      "inside_8_radial_samples_clear": 8,
+      "assembly_center_obstructions_near_datum": [],
+      "basis": "factory p351"
+    },
+    {
+      "point_id": "c",
+      "x_mm": 448.0,
+      "y_mm": -1501.0,
+      "z_mm": 693.0,
+      "diameter_mm": 24.0,
+      "part": "LH square shock top",
+      "center_error_mm": 0,
+      "center_ray_clear": true,
+      "inside_8_radial_samples_clear": 8,
+      "assembly_center_obstructions_near_datum": [],
+      "basis": "factory p351"
+    }
+  ],
+  "accessory_bore_checks": [
+    {
+      "part": "LH front stabilizer | single shear cup",
+      "label": "LH front link eye",
+      "x_mm": 274.833,
+      "y_mm": -1320.0,
+      "z_mm": 228.41,
+      "diameter_mm": 14.0,
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "center_ray_clear": true,
+      "basis": "Rev10 projecting wall bore"
+    },
+    {
+      "part": "LH rear stabilizer | frame landing -0.066",
+      "label": "LH rear shelf attach",
+      "x_mm": 565.616,
+      "y_mm": 964.0,
+      "z_mm": 310.435,
+      "diameter_mm": 11.0,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Estimated landing location and diameter"
+    },
+    {
+      "part": "LH rear stabilizer | frame landing +0.059",
+      "label": "LH rear shelf attach",
+      "x_mm": 565.616,
+      "y_mm": 1089.0,
+      "z_mm": 324.311,
+      "diameter_mm": 11.0,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Estimated landing location and diameter"
+    },
+    {
+      "part": "LH rear stabilizer | offset stud shelf",
+      "label": "LH rear link stud",
+      "x_mm": 565.616,
+      "y_mm": 1030.0,
+      "z_mm": 280.183,
+      "diameter_mm": 14.0,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Estimated stud hole diameter and station"
+    },
+    {
+      "part": "RH front stabilizer | single shear cup",
+      "label": "RH front link eye",
+      "x_mm": -274.833,
+      "y_mm": -1320.0,
+      "z_mm": 228.41,
+      "diameter_mm": 14.0,
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "center_ray_clear": true,
+      "basis": "Rev10 projecting wall bore"
+    },
+    {
+      "part": "RH rear stabilizer | frame landing -0.066",
+      "label": "RH rear shelf attach",
+      "x_mm": -565.616,
+      "y_mm": 964.0,
+      "z_mm": 310.435,
+      "diameter_mm": 11.0,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Estimated landing location and diameter"
+    },
+    {
+      "part": "RH rear stabilizer | frame landing +0.059",
+      "label": "RH rear shelf attach",
+      "x_mm": -565.616,
+      "y_mm": 1089.0,
+      "z_mm": 324.311,
+      "diameter_mm": 11.0,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Estimated landing location and diameter"
+    },
+    {
+      "part": "RH rear stabilizer | offset stud shelf",
+      "label": "RH rear link stud",
+      "x_mm": -565.616,
+      "y_mm": 1030.0,
+      "z_mm": 280.183,
+      "diameter_mm": 14.0,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Estimated stud hole diameter and station"
+    },
+    {
+      "part": "51203 | Removable transmission crossmember lower hat pressing",
+      "label": "LH crossmember mating bolt",
+      "x_mm": 265.873,
+      "y_mm": -697.69,
+      "z_mm": 137.916,
+      "diameter_mm": 12.5,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Photo-informed 2x2 vertical slots; not measured"
+    },
+    {
+      "part": "LH 51321B | Frame-side transmission saddle",
+      "label": "LH crossmember mating bolt",
+      "x_mm": 265.873,
+      "y_mm": -697.69,
+      "z_mm": 137.916,
+      "diameter_mm": 12.5,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Photo-informed 2x2 vertical slots; not measured"
+    },
+    {
+      "part": "51203 | Removable transmission crossmember lower hat pressing",
+      "label": "LH crossmember mating bolt",
+      "x_mm": 265.873,
+      "y_mm": -551.69,
+      "z_mm": 137.916,
+      "diameter_mm": 12.5,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Photo-informed 2x2 vertical slots; not measured"
+    },
+    {
+      "part": "LH 51321B | Frame-side transmission saddle",
+      "label": "LH crossmember mating bolt",
+      "x_mm": 265.873,
+      "y_mm": -551.69,
+      "z_mm": 137.916,
+      "diameter_mm": 12.5,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Photo-informed 2x2 vertical slots; not measured"
+    },
+    {
+      "part": "51203 | Removable transmission crossmember lower hat pressing",
+      "label": "LH crossmember mating bolt",
+      "x_mm": 313.873,
+      "y_mm": -697.69,
+      "z_mm": 137.916,
+      "diameter_mm": 12.5,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Photo-informed 2x2 vertical slots; not measured"
+    },
+    {
+      "part": "LH 51321B | Frame-side transmission saddle",
+      "label": "LH crossmember mating bolt",
+      "x_mm": 313.873,
+      "y_mm": -697.69,
+      "z_mm": 137.916,
+      "diameter_mm": 12.5,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Photo-informed 2x2 vertical slots; not measured"
+    },
+    {
+      "part": "51203 | Removable transmission crossmember lower hat pressing",
+      "label": "LH crossmember mating bolt",
+      "x_mm": 313.873,
+      "y_mm": -551.69,
+      "z_mm": 137.916,
+      "diameter_mm": 12.5,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Photo-informed 2x2 vertical slots; not measured"
+    },
+    {
+      "part": "LH 51321B | Frame-side transmission saddle",
+      "label": "LH crossmember mating bolt",
+      "x_mm": 313.873,
+      "y_mm": -551.69,
+      "z_mm": 137.916,
+      "diameter_mm": 12.5,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Photo-informed 2x2 vertical slots; not measured"
+    },
+    {
+      "part": "51203 | Removable transmission crossmember lower hat pressing",
+      "label": "RH crossmember mating bolt",
+      "x_mm": -265.873,
+      "y_mm": -697.69,
+      "z_mm": 137.916,
+      "diameter_mm": 12.5,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Photo-informed 2x2 vertical slots; not measured"
+    },
+    {
+      "part": "RH 51321B | Frame-side transmission saddle",
+      "label": "RH crossmember mating bolt",
+      "x_mm": -265.873,
+      "y_mm": -697.69,
+      "z_mm": 137.916,
+      "diameter_mm": 12.5,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Photo-informed 2x2 vertical slots; not measured"
+    },
+    {
+      "part": "51203 | Removable transmission crossmember lower hat pressing",
+      "label": "RH crossmember mating bolt",
+      "x_mm": -265.873,
+      "y_mm": -551.69,
+      "z_mm": 137.916,
+      "diameter_mm": 12.5,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Photo-informed 2x2 vertical slots; not measured"
+    },
+    {
+      "part": "RH 51321B | Frame-side transmission saddle",
+      "label": "RH crossmember mating bolt",
+      "x_mm": -265.873,
+      "y_mm": -551.69,
+      "z_mm": 137.916,
+      "diameter_mm": 12.5,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Photo-informed 2x2 vertical slots; not measured"
+    },
+    {
+      "part": "51203 | Removable transmission crossmember lower hat pressing",
+      "label": "RH crossmember mating bolt",
+      "x_mm": -313.873,
+      "y_mm": -697.69,
+      "z_mm": 137.916,
+      "diameter_mm": 12.5,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Photo-informed 2x2 vertical slots; not measured"
+    },
+    {
+      "part": "RH 51321B | Frame-side transmission saddle",
+      "label": "RH crossmember mating bolt",
+      "x_mm": -313.873,
+      "y_mm": -697.69,
+      "z_mm": 137.916,
+      "diameter_mm": 12.5,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Photo-informed 2x2 vertical slots; not measured"
+    },
+    {
+      "part": "51203 | Removable transmission crossmember lower hat pressing",
+      "label": "RH crossmember mating bolt",
+      "x_mm": -313.873,
+      "y_mm": -551.69,
+      "z_mm": 137.916,
+      "diameter_mm": 12.5,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Photo-informed 2x2 vertical slots; not measured"
+    },
+    {
+      "part": "RH 51321B | Frame-side transmission saddle",
+      "label": "RH crossmember mating bolt",
+      "x_mm": -313.873,
+      "y_mm": -551.69,
+      "z_mm": 137.916,
+      "diameter_mm": 12.5,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Photo-informed 2x2 vertical slots; not measured"
+    },
+    {
+      "part": "51203 | Removable transmission crossmember lower hat pressing",
+      "label": "51203 floor aperture",
+      "x_mm": -244.0,
+      "y_mm": -624.69,
+      "z_mm": 84.916,
+      "diameter_mm": 43.0,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Photo-informed size and center; non-dimensioned"
+    },
+    {
+      "part": "51203 | Removable transmission crossmember lower hat pressing",
+      "label": "51203 floor aperture",
+      "x_mm": 244.0,
+      "y_mm": -624.69,
+      "z_mm": 84.916,
+      "diameter_mm": 43.0,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Photo-informed size and center; non-dimensioned"
+    },
+    {
+      "part": "51203 | Removable transmission crossmember lower hat pressing",
+      "label": "51203 floor aperture",
+      "x_mm": -172.0,
+      "y_mm": -637.69,
+      "z_mm": 84.916,
+      "diameter_mm": 12.0,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Photo-informed size and center; non-dimensioned"
+    },
+    {
+      "part": "51203 | Removable transmission crossmember lower hat pressing",
+      "label": "51203 floor aperture",
+      "x_mm": 172.0,
+      "y_mm": -637.69,
+      "z_mm": 84.916,
+      "diameter_mm": 12.0,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Photo-informed size and center; non-dimensioned"
+    },
+    {
+      "part": "51203 | Removable transmission crossmember lower hat pressing",
+      "label": "51203 floor aperture",
+      "x_mm": -141.0,
+      "y_mm": -615.69,
+      "z_mm": 84.916,
+      "diameter_mm": 9.0,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Photo-informed size and center; non-dimensioned"
+    },
+    {
+      "part": "51203 | Removable transmission crossmember lower hat pressing",
+      "label": "51203 floor aperture",
+      "x_mm": 141.0,
+      "y_mm": -615.69,
+      "z_mm": 84.916,
+      "diameter_mm": 9.0,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "center_ray_clear": true,
+      "basis": "Photo-informed size and center; non-dimensioned"
+    }
+  ],
+  "photo_derived_link_axes": [
+    {
+      "part": "LH front stabilizer frame link",
+      "x_mm": 299.3332917951189,
+      "y_mm": -1320.0,
+      "z_mm": 228.4101766398586,
+      "axis": "X (inferred)",
+      "nominal_bore_mm": 14.0,
+      "source": "PXL 235515734 and 235519903; owner 5/16 inch single shear cup; Rev10 free wall bore retained. Return shape estimated.",
+      "position_basis": "Between D/d and C/c; 465 mm forward of E/e; no factory dimension"
+    },
+    {
+      "part": "LH rear stabilizer frame link",
+      "x_mm": 565.6161118542391,
+      "y_mm": 1030.0,
+      "z_mm": 280.18338236025073,
+      "axis": "Z (photo visible)",
+      "nominal_bore_mm": 14.0,
+      "source": "Installed photo 235243586; near spring/shock and upper-link crossmember; bolt-on appearance, OEM status not measured, opposite side mirrored",
+      "position_basis": "202 mm rearward of I/i; approx 128 mm ahead of modeled rear spring center; no p351 bracket coordinate"
+    },
+    {
+      "part": "RH front stabilizer frame link",
+      "x_mm": -299.3332917951189,
+      "y_mm": -1320.0,
+      "z_mm": 228.4101766398586,
+      "axis": "X (inferred)",
+      "nominal_bore_mm": 14.0,
+      "source": "PXL 235515734 and 235519903; owner 5/16 inch single shear cup; Rev10 free wall bore retained. Return shape estimated.",
+      "position_basis": "Between D/d and C/c; 465 mm forward of E/e; no factory dimension"
+    },
+    {
+      "part": "RH rear stabilizer frame link",
+      "x_mm": -565.6161118542391,
+      "y_mm": 1030.0,
+      "z_mm": 280.18338236025073,
+      "axis": "Z (photo visible)",
+      "nominal_bore_mm": 14.0,
+      "source": "Installed photo 235243586; near spring/shock and upper-link crossmember; bolt-on appearance, OEM status not measured, opposite side mirrored",
+      "position_basis": "202 mm rearward of I/i; approx 128 mm ahead of modeled rear spring center; no p351 bracket coordinate"
+    }
+  ],
+  "transmission_bolt_pattern": [
+    {
+      "side": "LH",
+      "x_mm": 265.873,
+      "y_mm": -697.69,
+      "axis": "Z",
+      "nominal_slot_width_mm": 12.5,
+      "nominal_slot_length_mm": 21.5,
+      "frame_saddle": "LH 51321B | Frame-side transmission saddle",
+      "member": "51203 | Removable transmission crossmember lower hat pressing",
+      "assumption": "estimated bolt grid, both member and frame saddle share identical center",
+      "local_mating_gaps_mm": [
+        -0.17,
+        -0.1,
+        -0.124,
+        -0.124
+      ],
+      "all_witness_points_mate": true
+    },
+    {
+      "side": "LH",
+      "x_mm": 265.873,
+      "y_mm": -551.69,
+      "axis": "Z",
+      "nominal_slot_width_mm": 12.5,
+      "nominal_slot_length_mm": 21.5,
+      "frame_saddle": "LH 51321B | Frame-side transmission saddle",
+      "member": "51203 | Removable transmission crossmember lower hat pressing",
+      "assumption": "estimated bolt grid, both member and frame saddle share identical center",
+      "local_mating_gaps_mm": [
+        -0.1,
+        -0.212,
+        -0.127,
+        -0.127
+      ],
+      "all_witness_points_mate": true
+    },
+    {
+      "side": "LH",
+      "x_mm": 313.873,
+      "y_mm": -697.69,
+      "axis": "Z",
+      "nominal_slot_width_mm": 12.5,
+      "nominal_slot_length_mm": 21.5,
+      "frame_saddle": "LH 51321B | Frame-side transmission saddle",
+      "member": "51203 | Removable transmission crossmember lower hat pressing",
+      "assumption": "estimated bolt grid, both member and frame saddle share identical center",
+      "local_mating_gaps_mm": [
+        -0.17,
+        -0.1,
+        -0.124,
+        -0.124
+      ],
+      "all_witness_points_mate": true
+    },
+    {
+      "side": "LH",
+      "x_mm": 313.873,
+      "y_mm": -551.69,
+      "axis": "Z",
+      "nominal_slot_width_mm": 12.5,
+      "nominal_slot_length_mm": 21.5,
+      "frame_saddle": "LH 51321B | Frame-side transmission saddle",
+      "member": "51203 | Removable transmission crossmember lower hat pressing",
+      "assumption": "estimated bolt grid, both member and frame saddle share identical center",
+      "local_mating_gaps_mm": [
+        -0.1,
+        -0.212,
+        -0.127,
+        -0.127
+      ],
+      "all_witness_points_mate": true
+    },
+    {
+      "side": "RH",
+      "x_mm": -265.873,
+      "y_mm": -697.69,
+      "axis": "Z",
+      "nominal_slot_width_mm": 12.5,
+      "nominal_slot_length_mm": 21.5,
+      "frame_saddle": "RH 51321B | Frame-side transmission saddle",
+      "member": "51203 | Removable transmission crossmember lower hat pressing",
+      "assumption": "estimated bolt grid, both member and frame saddle share identical center",
+      "local_mating_gaps_mm": [
+        -0.169,
+        -0.1,
+        -0.124,
+        -0.124
+      ],
+      "all_witness_points_mate": true
+    },
+    {
+      "side": "RH",
+      "x_mm": -265.873,
+      "y_mm": -551.69,
+      "axis": "Z",
+      "nominal_slot_width_mm": 12.5,
+      "nominal_slot_length_mm": 21.5,
+      "frame_saddle": "RH 51321B | Frame-side transmission saddle",
+      "member": "51203 | Removable transmission crossmember lower hat pressing",
+      "assumption": "estimated bolt grid, both member and frame saddle share identical center",
+      "local_mating_gaps_mm": [
+        -0.1,
+        -0.212,
+        -0.127,
+        -0.127
+      ],
+      "all_witness_points_mate": true
+    },
+    {
+      "side": "RH",
+      "x_mm": -313.873,
+      "y_mm": -697.69,
+      "axis": "Z",
+      "nominal_slot_width_mm": 12.5,
+      "nominal_slot_length_mm": 21.5,
+      "frame_saddle": "RH 51321B | Frame-side transmission saddle",
+      "member": "51203 | Removable transmission crossmember lower hat pressing",
+      "assumption": "estimated bolt grid, both member and frame saddle share identical center",
+      "local_mating_gaps_mm": [
+        -0.169,
+        -0.1,
+        -0.124,
+        -0.124
+      ],
+      "all_witness_points_mate": true
+    },
+    {
+      "side": "RH",
+      "x_mm": -313.873,
+      "y_mm": -551.69,
+      "axis": "Z",
+      "nominal_slot_width_mm": 12.5,
+      "nominal_slot_length_mm": 21.5,
+      "frame_saddle": "RH 51321B | Frame-side transmission saddle",
+      "member": "51203 | Removable transmission crossmember lower hat pressing",
+      "assumption": "estimated bolt grid, both member and frame saddle share identical center",
+      "local_mating_gaps_mm": [
+        -0.1,
+        -0.212,
+        -0.127,
+        -0.127
+      ],
+      "all_witness_points_mate": true
+    }
+  ],
+  "nonmanifold_parts": [],
+  "original_RHD_B": "datum marker only; physical B mirrored to LHD",
+  "important": "Center error is construction check, not independent physical metrology. No independent scan."
+}

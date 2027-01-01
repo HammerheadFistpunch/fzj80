@@ -1,0 +1,15 @@
+Group,Feature,X,Y,Z,Bolt mm,Axis,Basis
+Rear LH lower link,Frame,498.5,407.0,78.0,18,X,Sleeve span 69.0 mm
+Rear LH lower link,Axle,498.5,1171.8,-12.0,18,X,Sleeve span 70.5 mm
+Rear LH upper link,Frame,249.5,828.0,232.0,18,X,Sleeve span 47.0 mm
+Rear LH upper link,Axle,249.5,1168.8,238.0,18,X,Sleeve span 52.5 mm
+Rear RH lower link,Frame,-498.5,407.0,78.0,18,X,Sleeve span 69.0 mm
+Rear RH lower link,Axle,-498.5,1171.8,-12.0,18,X,Sleeve span 70.5 mm
+Rear RH upper link,Frame,-249.5,828.0,232.0,18,X,Sleeve span 47.0 mm
+Rear RH upper link,Axle,-249.5,1168.8,238.0,18,X,Sleeve span 52.5 mm
+Rear panhard,Frame,-576.0,1371.0,188.0,16,Y,Sleeve span 49.0 mm
+Rear panhard,Axle,434.0,1303.8,162.0,16,Y,Sleeve span 53.5 mm
+Rear LH coil,lower seat,428.0,1156.8,159.0,,Z,Axle coil land
+Rear LH coil,upper seat,427.842,1158.0911,463.6212,,Z,Underside of annular isolator
+Rear RH coil,lower seat,-428.0,1156.8,159.0,,Z,Axle coil land
+Rear RH coil,upper seat,-427.842,1158.0911,463.6212,,Z,Underside of annular isolator

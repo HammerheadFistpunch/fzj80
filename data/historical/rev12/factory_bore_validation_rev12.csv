@@ -1,0 +1,23 @@
+﻿point_id,x_mm,y_mm,z_mm,diameter_mm,part,center_error_mm,center_ray_clear,inside_8_radial_samples_clear,assembly_center_obstructions_near_datum,basis
+A,-426.0,-2237.0,357.0,60.0,A RH body mount pressed flange,0,True,8,[],factory p351
+a,426.0,-2237.0,357.0,60.0,a LH body mount pressed flange,0,True,8,[],factory p351
+D,-554.0,-1014.9999999999999,285.0,28.0,D RH body mount pressed flange,0,True,8,[],factory p351
+d,554.0,-1014.9999999999999,285.0,28.0,d LH body mount pressed flange,0,True,8,[],factory p351
+F,-575.0,0.0,294.0,24.0,F RH body mount pressed flange,0,True,8,[],factory p351
+f,575.0,0.0,294.0,24.0,f LH body mount pressed flange,0,True,8,[],factory p351
+H,-628.0,585.0,291.0,24.0,H RH body mount pressed flange,0,True,8,[],factory p351
+h,628.0,585.0,291.0,24.0,h LH body mount pressed flange,0,True,8,[],factory p351
+K,-460.0,1380.0,435.0,22.0,K RH body mount pressed flange,0,True,8,[],factory p351
+k,460.0,1380.0,435.0,22.0,k LH body mount pressed flange,0,True,8,[],factory p351
+L,-635.0,2015.0000000000002,359.0,60.0,L RH body mount pressed flange,0,True,8,[],factory p351
+l,635.0,2015.0000000000002,359.0,60.0,l LH body mount pressed flange,0,True,8,[],factory p351
+E,-362.0,-855.0,105.0,18.5,E E inner pressed cheek,0,True,8,[],factory p351
+e,362.0,-855.0,105.0,18.5,e E inner pressed cheek,0,True,8,[],factory p351
+G,-461.0,407.0,78.0,18.5,G G inner pressed cheek,0,True,8,[],factory p351
+g,461.0,407.0,78.0,18.5,g G inner pressed cheek,0,True,8,[],factory p351
+I,-221.0,828.0,232.0,18.5,I I inner pressed cheek,0,True,8,[],factory p351
+i,221.0,828.0,232.0,18.5,i I inner pressed cheek,0,True,8,[],factory p351
+B_LHD,316.0,-1831.0,193.0,18.5,B_LHD front lateral-rod cheek 0,0,True,8,[],factory B mirrored for LHD
+J,-576.0,1342.0,188.0,16.5,J rear lateral-rod cheek 0,0,True,8,[],factory p351
+C,-448.0,-1501.0,693.0,24.0,RH square shock top,0,True,8,[],factory p351
+c,448.0,-1501.0,693.0,24.0,LH square shock top,0,True,8,[],factory p351

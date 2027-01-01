@@ -1,0 +1,130 @@
+{
+  "02 Tie rod cross tube": [
+    "02 Tie rod split sleeve",
+    "02 Tie rod pinch lug",
+    "02 Tie rod clamp head washer",
+    "02 Tie rod split sleeve.001",
+    "02 Tie rod pinch lug.001",
+    "02 Tie rod clamp head washer.001",
+    "02 Tie rod straight forged end",
+    "02 Tie rod straight forged end.001"
+  ],
+  "02 Tie rod straight forged end": [
+    "02 Tie rod RH socket",
+    "02 Tie rod RH boot",
+    "02 Tie rod RH stud",
+    "02 Tie rod cross tube",
+    "02 Tie rod end thread",
+    "02 Tie rod end thread.001",
+    "02 Tie rod end thread.002",
+    "02 Tie rod end thread.003",
+    "02 Tie rod end thread.004",
+    "02 Tie rod end thread.005",
+    "02 Tie rod end thread.006",
+    "02 Tie rod end thread.007"
+  ],
+  "02 Tie rod straight forged end.001": [
+    "02 Tie rod LH socket",
+    "02 Tie rod LH boot",
+    "02 Tie rod LH stud",
+    "02 Tie rod cross tube",
+    "02 Tie rod end thread.008",
+    "02 Tie rod end thread.009",
+    "02 Tie rod end thread.010",
+    "02 Tie rod end thread.011",
+    "02 Tie rod end thread.012",
+    "02 Tie rod end thread.013",
+    "02 Tie rod end thread.014",
+    "02 Tie rod end thread.015"
+  ],
+  "Front stabilizer axle carrier sleeve": [
+    "F RH welded sway clevis"
+  ],
+  "Front stabilizer axle carrier bolt": [
+    "F RH welded sway clevis"
+  ],
+  "Front stabilizer carrier": [
+    "F RH welded sway clevis"
+  ],
+  "Front stabilizer clamp tab.001": [
+    "F RH welded sway clevis"
+  ],
+  "Front stabilizer upper rubber": [
+    "RH front stabilizer | single shear cup"
+  ],
+  "Front stabilizer frame link bolt": [
+    "RH front stabilizer | single shear cup"
+  ],
+  "Front stabilizer frame link nut washer": [
+    "RH front stabilizer | single shear cup"
+  ],
+  "Front stabilizer frame link nut": [
+    "RH front stabilizer | single shear cup"
+  ],
+  "Front stabilizer axle carrier sleeve.001": [
+    "F LH welded sway clevis"
+  ],
+  "Front stabilizer axle carrier bolt.001": [
+    "F LH welded sway clevis"
+  ],
+  "Front stabilizer carrier.001": [
+    "F LH welded sway clevis"
+  ],
+  "Front stabilizer clamp tab.003": [
+    "F LH welded sway clevis"
+  ],
+  "Front stabilizer upper rubber.001": [
+    "LH front stabilizer | single shear cup"
+  ],
+  "Front stabilizer frame link bolt.001": [
+    "LH front stabilizer | single shear cup"
+  ],
+  "Front stabilizer frame link head washer.001": [
+    "LH front stabilizer | single shear cup"
+  ],
+  "Front stabilizer frame link head.001": [
+    "LH front stabilizer | single shear cup"
+  ],
+  "Rear stabilizer clamp tab": [
+    "R RH sway saddle land"
+  ],
+  "Rear stabilizer clamp bolt shank": [
+    "R RH captive clamp nut"
+  ],
+  "Rear stabilizer clamp tab.001": [
+    "R RH sway saddle land"
+  ],
+  "Rear stabilizer clamp bolt shank.001": [
+    "R RH captive clamp nut.001"
+  ],
+  "Rear stabilizer link shank": [
+    "RH rear stabilizer | offset stud shelf"
+  ],
+  "Rear stabilizer upper rubber cushion": [
+    "RH rear stabilizer | offset stud shelf"
+  ],
+  "Rear stabilizer upper rubber cushion.001": [
+    "RH rear stabilizer | offset stud shelf"
+  ],
+  "Rear stabilizer clamp tab.002": [
+    "R LH sway saddle land"
+  ],
+  "Rear stabilizer clamp bolt shank.002": [
+    "R LH captive clamp nut"
+  ],
+  "Rear stabilizer clamp tab.003": [
+    "R LH sway saddle land"
+  ],
+  "Rear stabilizer clamp bolt shank.003": [
+    "R LH captive clamp nut.001"
+  ],
+  "Rear stabilizer link shank.001": [
+    "LH rear stabilizer | offset stud shelf"
+  ],
+  "Rear stabilizer upper rubber cushion.002": [
+    "LH rear stabilizer | offset stud shelf"
+  ],
+  "Rear stabilizer upper rubber cushion.003": [
+    "LH rear stabilizer | offset stud shelf"
+  ]
+}

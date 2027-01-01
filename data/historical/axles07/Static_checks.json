@@ -1,0 +1,24 @@
+{
+  "F": {
+    "parts": 337,
+    "width_mm": 1612.9,
+    "contact_groups": [
+      337
+    ],
+    "separate": [],
+    "frame_intersections": [],
+    "blocked_center_rays": [],
+    "nonmanifold": []
+  },
+  "R": {
+    "parts": 294,
+    "width_mm": 1612.9,
+    "contact_groups": [
+      294
+    ],
+    "separate": [],
+    "frame_intersections": [],
+    "blocked_center_rays": [],
+    "nonmanifold": []
+  }
+}

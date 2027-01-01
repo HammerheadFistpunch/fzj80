@@ -1,0 +1,37 @@
+{
+  "locker": [
+    20.2122,
+    "R electric motor",
+    "Rear RH upper link tube"
+  ],
+  "crossmember": [
+    20.2889,
+    "Rear LH upper link Frame housing",
+    "51205 | No.4 upper-link crossmember"
+  ],
+  "panhard": [
+    48.3062,
+    "R Banjo bowl",
+    "Rear panhard tube"
+  ],
+  "LH bottom": [
+    0.0044,
+    "Rear LH coil stock spring",
+    "R LH lower coil pan"
+  ],
+  "LH top": [
+    0.0044,
+    "Rear LH coil stock spring",
+    "LH rear annular spring isolator"
+  ],
+  "RH bottom": [
+    0.0042,
+    "Rear RH coil stock spring",
+    "R RH lower coil pan"
+  ],
+  "RH top": [
+    0.0042,
+    "Rear RH coil stock spring",
+    "RH rear annular spring isolator"
+  ]
+}

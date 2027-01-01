@@ -1,0 +1,209 @@
+﻿part,meets,interface,intersecting_triangle_pairs,contact_verified
+51205 | No.4 upper-link crossmember,RH pressed box rail,coped crossmember end,88,True
+51205 | No.4 upper-link crossmember,LH pressed box rail,coped crossmember end,88,True
+51252A | No.5 lower formed channel,LH pressed box rail,coped No.5 lower channel,32,True
+51252A | No.5 lower formed channel,RH pressed box rail,coped No.5 lower channel,32,True
+51205C | No.5 perforated cover,LH pressed box rail,coped closure panel,20,True
+51205C | No.5 perforated cover,RH pressed box rail,coped closure panel,20,True
+51949A | Spare winch corrugated pressing,LH pressed box rail,coped spare winch pressing,50,True
+51949A | Spare winch corrugated pressing,RH pressed box rail,coped spare winch pressing,50,True
+51291 | Rear tie crossmember,LH rear end return,end return,52,True
+51291 | Rear tie crossmember,LH pressed box rail,rail end,68,True
+51291 | Rear tie crossmember,LH rear diagonal brace,brace inner,62,True
+LH rear diagonal brace,LH pressed box rail,brace outer,128,True
+51291 | Rear tie crossmember,RH rear end return,end return,52,True
+51291 | Rear tie crossmember,RH pressed box rail,rail end,68,True
+51291 | Rear tie crossmember,RH rear diagonal brace,brace inner,62,True
+RH rear diagonal brace,RH pressed box rail,brace outer,128,True
+A curved body web -1,A RH body mount pressed flange,pad underside,4,True
+A curved body web -1,RH pressed box rail,curved web root,8,True
+A curved body web 1,A RH body mount pressed flange,pad underside,6,True
+A curved body web 1,RH pressed box rail,curved web root,8,True
+a curved body web -1,a LH body mount pressed flange,pad underside,6,True
+a curved body web -1,LH pressed box rail,curved web root,8,True
+a curved body web 1,a LH body mount pressed flange,pad underside,4,True
+a curved body web 1,LH pressed box rail,curved web root,8,True
+D curved body web -1,D RH body mount pressed flange,pad underside,6,True
+D curved body web -1,RH pressed box rail,curved web root,4,True
+D curved body web 1,D RH body mount pressed flange,pad underside,6,True
+D curved body web 1,RH pressed box rail,curved web root,4,True
+d curved body web -1,d LH body mount pressed flange,pad underside,6,True
+d curved body web -1,LH pressed box rail,curved web root,4,True
+d curved body web 1,d LH body mount pressed flange,pad underside,6,True
+d curved body web 1,LH pressed box rail,curved web root,4,True
+F curved body web -1,F RH body mount pressed flange,pad underside,4,True
+F curved body web -1,RH pressed box rail,curved web root,11,True
+F curved body web 1,F RH body mount pressed flange,pad underside,4,True
+F curved body web 1,RH pressed box rail,curved web root,10,True
+f curved body web -1,f LH body mount pressed flange,pad underside,4,True
+f curved body web -1,LH pressed box rail,curved web root,11,True
+f curved body web 1,f LH body mount pressed flange,pad underside,4,True
+f curved body web 1,LH pressed box rail,curved web root,10,True
+H curved body web -1,H RH body mount pressed flange,pad underside,4,True
+H curved body web -1,RH pressed box rail,curved web root,6,True
+H curved body web 1,H RH body mount pressed flange,pad underside,4,True
+H curved body web 1,RH pressed box rail,curved web root,4,True
+h curved body web -1,h LH body mount pressed flange,pad underside,4,True
+h curved body web -1,LH pressed box rail,curved web root,6,True
+h curved body web 1,h LH body mount pressed flange,pad underside,4,True
+h curved body web 1,LH pressed box rail,curved web root,4,True
+K curved body web -1,K RH body mount pressed flange,pad underside,6,True
+K curved body web -1,RH pressed box rail,curved web root,4,True
+K curved body web 1,K RH body mount pressed flange,pad underside,6,True
+K curved body web 1,RH pressed box rail,curved web root,10,True
+k curved body web -1,k LH body mount pressed flange,pad underside,6,True
+k curved body web -1,LH pressed box rail,curved web root,4,True
+k curved body web 1,k LH body mount pressed flange,pad underside,6,True
+k curved body web 1,LH pressed box rail,curved web root,10,True
+L curved body web -1,L RH body mount pressed flange,pad underside,4,True
+L curved body web -1,RH pressed box rail,curved web root,8,True
+L curved body web 1,L RH body mount pressed flange,pad underside,7,True
+L curved body web 1,RH pressed box rail,curved web root,8,True
+l curved body web -1,l LH body mount pressed flange,pad underside,7,True
+l curved body web -1,LH pressed box rail,curved web root,8,True
+l curved body web 1,l LH body mount pressed flange,pad underside,4,True
+l curved body web 1,LH pressed box rail,curved web root,8,True
+E E inner pressed cheek,RH pressed box rail,formed cheek weld root,892,True
+E E outer pressed cheek,RH pressed box rail,formed cheek weld root,128,True
+e E inner pressed cheek,LH pressed box rail,formed cheek weld root,881,True
+e E outer pressed cheek,LH pressed box rail,formed cheek weld root,128,True
+G G inner pressed cheek | integral forward return,G G inner pressed cheek,formed front return connects to cheek,145,True
+G G inner pressed cheek,RH pressed box rail,formed cheek weld root,223,True
+G G outer pressed cheek | integral forward return,G G outer pressed cheek,formed front return connects to cheek,86,True
+G G outer pressed cheek,RH pressed box rail,formed cheek weld root,162,True
+g G inner pressed cheek | integral forward return,g G inner pressed cheek,formed front return connects to cheek,145,True
+g G inner pressed cheek,LH pressed box rail,formed cheek weld root,223,True
+g G outer pressed cheek | integral forward return,g G outer pressed cheek,formed front return connects to cheek,86,True
+g G outer pressed cheek,LH pressed box rail,formed cheek weld root,162,True
+I I inner pressed cheek,51205 | No.4 upper-link crossmember,hanger overlaps front web,32,True
+I I outer pressed cheek,51205 | No.4 upper-link crossmember,hanger overlaps front web,32,True
+I upper-link formed beam saddle,51205 | No.4 upper-link crossmember,formed hanger saddle,62,True
+i I inner pressed cheek,51205 | No.4 upper-link crossmember,hanger overlaps front web,32,True
+i I outer pressed cheek,51205 | No.4 upper-link crossmember,hanger overlaps front web,32,True
+i upper-link formed beam saddle,51205 | No.4 upper-link crossmember,formed hanger saddle,62,True
+B_LHD | Front lateral bracket formed inboard return,B_LHD front lateral-rod cheek 0,bracket return to rear cheek,18,True
+B_LHD | Front lateral bracket formed inboard return,B_LHD front lateral-rod cheek 1,bracket return to forward cheek,18,True
+51547 | Diagonal front lateral-control-arm support tube,RH pressed box rail,tube upper end at underside,86,True
+51547 | Diagonal front lateral-control-arm support tube,B_LHD | Front lateral bracket formed inboard return,tube lower end on bracket return,194,True
+B_LHD front lateral-rod cheek 0,LH pressed box rail,lateral-control-arm bracket cheek root,36,True
+B_LHD front lateral-rod cheek 1,LH pressed box rail,lateral-control-arm bracket cheek root,57,True
+J rear lateral-rod cheek 0,RH pressed box rail,lateral-control-arm bracket cheek root,60,True
+J rear lateral-rod cheek 1,RH pressed box rail,lateral-control-arm bracket cheek root,71,True
+LH coil box full depth saddle,LH pressed box rail,under rail saddle,242,True
+LH front spring pressed cap,LH perch front half lip,outer lip,216,True
+LH front spring pressed cap,LH front perch tapered steel downstand,sleeve,264,True
+LH coil box crown,LH front spring pressed cap,crown to dish,222,True
+LH coil box crown,LH coil box full depth saddle,crown to upright,200,True
+LH coil box folded bottom channel,LH coil box full depth saddle,bottom return,22,True
+LH coil box side wall -1,LH perch front half lip,spring arch,9,True
+LH coil box side wall -1,LH coil box full depth saddle,box side to saddle,20,True
+LH coil box side wall -1,LH coil box crown,upper edge,111,True
+LH coil box side wall 1,LH perch front half lip,spring arch,8,True
+LH coil box side wall 1,LH coil box full depth saddle,box side to saddle,14,True
+LH coil box side wall 1,LH coil box crown,upper edge,54,True
+LH perch hollow boss -0.046,LH rear perch pierced doubler,service plate boss,251,True
+LH perch hollow boss 0.046,LH rear perch pierced doubler,service plate boss,254,True
+LH shock shelf rib -1,LH rear perch forward extension,inclined pad rib,6,True
+LH shock shelf rib -1,51205 | No.4 upper-link crossmember,shock rib to crossmember,4,True
+LH shock shelf rib 1,LH rear perch forward extension,inclined pad rib,4,True
+LH shock shelf rib 1,51205 | No.4 upper-link crossmember,shock rib to crossmember,24,True
+LH rear perch forward extension,LH rear deep-drawn spring seat,forward flange to drawn seat,49,True
+LH rear perch pierced doubler,LH rear perch forward extension,service plate overlap,141,True
+LH rear perch aft tie flange,LH rear deep-drawn spring seat,seat aft tie,128,True
+LH rear perch aft tie flange,51252A | No.5 lower formed channel,aft return meets front wall of No.5,54,True
+LH rear annular spring isolator,LH rear deep-drawn spring seat,flat rubber seat,226,True
+LH rear central support cup,LH rear deep-drawn spring seat,cup rim to perch,688,True
+LH rear central support cup,LH rear rubber isolator,isolator seat contact,192,True
+RH coil box full depth saddle,RH pressed box rail,under rail saddle,217,True
+RH front spring pressed cap,RH perch front half lip,outer lip,217,True
+RH front spring pressed cap,RH front perch tapered steel downstand,sleeve,260,True
+RH coil box crown,RH front spring pressed cap,crown to dish,223,True
+RH coil box crown,RH coil box full depth saddle,crown to upright,200,True
+RH coil box folded bottom channel,RH coil box full depth saddle,bottom return,22,True
+RH coil box side wall -1,RH perch front half lip,spring arch,8,True
+RH coil box side wall -1,RH coil box full depth saddle,box side to saddle,20,True
+RH coil box side wall -1,RH coil box crown,upper edge,111,True
+RH coil box side wall 1,RH perch front half lip,spring arch,7,True
+RH coil box side wall 1,RH coil box full depth saddle,box side to saddle,14,True
+RH coil box side wall 1,RH coil box crown,upper edge,53,True
+RH perch hollow boss -0.046,RH rear perch pierced doubler,service plate boss,254,True
+RH perch hollow boss 0.046,RH rear perch pierced doubler,service plate boss,247,True
+RH shock shelf rib -1,RH rear perch forward extension,inclined pad rib,8,True
+RH shock shelf rib -1,51205 | No.4 upper-link crossmember,shock rib to crossmember,4,True
+RH shock shelf rib 1,RH rear perch forward extension,inclined pad rib,4,True
+RH shock shelf rib 1,51205 | No.4 upper-link crossmember,shock rib to crossmember,24,True
+RH rear perch forward extension,RH rear deep-drawn spring seat,forward flange to drawn seat,51,True
+RH rear perch pierced doubler,RH rear perch forward extension,service plate overlap,140,True
+RH rear perch aft tie flange,RH rear deep-drawn spring seat,seat aft tie,128,True
+RH rear perch aft tie flange,51252A | No.5 lower formed channel,aft return meets front wall of No.5,54,True
+RH rear annular spring isolator,RH rear deep-drawn spring seat,flat rubber seat,219,True
+RH rear central support cup,RH rear deep-drawn spring seat,cup rim to perch,688,True
+RH rear central support cup,RH rear rubber isolator,isolator seat contact,192,True
+RH square shock top,RH tall formed U-channel shock tower,flat top to channel,42,True
+RH tall formed U-channel shock tower,RH pressed box rail,shock tower foot,214,True
+LH square shock top,LH tall formed U-channel shock tower,flat top to channel,44,True
+LH tall formed U-channel shock tower,LH pressed box rail,shock tower foot,214,True
+LH engine pedestal formed web -1,LH sloped engine mounting face,engine pad to skirt,18,True
+LH engine pedestal formed web -1,LH pressed box rail,pedestal web to inner rail,8,True
+LH pedestal wrap foot -1,LH engine pedestal formed web -1,rolled root return,12,True
+LH pedestal wrap foot -1,LH pressed box rail,foot to rail web,12,True
+LH engine pedestal formed web 1,LH sloped engine mounting face,engine pad to skirt,17,True
+LH engine pedestal formed web 1,LH pressed box rail,pedestal web to inner rail,8,True
+LH pedestal wrap foot 1,LH engine pedestal formed web 1,rolled root return,12,True
+LH pedestal wrap foot 1,LH pressed box rail,foot to rail web,14,True
+LH engine pedestal lower cradle,LH engine pedestal formed web -1,cradle side,40,True
+LH engine pedestal lower cradle,LH engine pedestal formed web 1,cradle side,39,True
+LH engine pedestal lower cradle,LH coil box full depth saddle,shared under rail flange,10,True
+RH engine pedestal formed web -1,RH sloped engine mounting face,engine pad to skirt,17,True
+RH engine pedestal formed web -1,RH pressed box rail,pedestal web to inner rail,8,True
+RH pedestal wrap foot -1,RH engine pedestal formed web -1,rolled root return,12,True
+RH pedestal wrap foot -1,RH pressed box rail,foot to rail web,12,True
+RH engine pedestal formed web 1,RH sloped engine mounting face,engine pad to skirt,18,True
+RH engine pedestal formed web 1,RH pressed box rail,pedestal web to inner rail,8,True
+RH pedestal wrap foot 1,RH engine pedestal formed web 1,rolled root return,12,True
+RH pedestal wrap foot 1,RH pressed box rail,foot to rail web,14,True
+RH engine pedestal lower cradle,RH engine pedestal formed web -1,cradle side,41,True
+RH engine pedestal lower cradle,RH engine pedestal formed web 1,cradle side,40,True
+RH engine pedestal lower cradle,RH coil box full depth saddle,shared under rail flange,10,True
+LH front stabilizer | single shear cup,LH pressed box rail,symmetric sides and closed top to inner web,20,True
+LH rear stabilizer | frame landing -0.066,LH pressed box rail,underside frame landing,82,True
+LH rear stabilizer | offset stud shelf,LH rear stabilizer | frame landing -0.066,removable shelf contacts landing,87,True
+LH rear stabilizer | frame landing +0.059,LH pressed box rail,underside frame landing,79,True
+LH rear stabilizer | offset stud shelf,LH rear stabilizer | frame landing +0.059,removable shelf contacts landing,58,True
+RH front stabilizer | single shear cup,RH pressed box rail,symmetric sides and closed top to inner web,20,True
+RH rear stabilizer | frame landing -0.066,RH pressed box rail,underside frame landing,84,True
+RH rear stabilizer | offset stud shelf,RH rear stabilizer | frame landing -0.066,removable shelf contacts landing,89,True
+RH rear stabilizer | frame landing +0.059,RH pressed box rail,underside frame landing,79,True
+RH rear stabilizer | offset stud shelf,RH rear stabilizer | frame landing +0.059,removable shelf contacts landing,59,True
+LH 51321B | Frame-side transmission saddle,LH pressed box rail,formed saddle meets lower rail,54,True
+51203 | Removable transmission crossmember lower hat pressing,LH 51321B | Frame-side transmission saddle,bolted lower member contacts upper saddle,494,True
+LH 51321B | Saddle return gusset -0.098,LH pressed box rail,gusset rail root,30,True
+LH 51321B | Saddle return gusset -0.098,LH 51321B | Frame-side transmission saddle,gusset saddle flange,19,True
+LH 51321B | Saddle return gusset +0.098,LH pressed box rail,gusset rail root,38,True
+LH 51321B | Saddle return gusset +0.098,LH 51321B | Frame-side transmission saddle,gusset saddle flange,19,True
+RH 51321B | Frame-side transmission saddle,RH pressed box rail,formed saddle meets lower rail,54,True
+51203 | Removable transmission crossmember lower hat pressing,RH 51321B | Frame-side transmission saddle,bolted lower member contacts upper saddle,504,True
+RH 51321B | Saddle return gusset -0.098,RH pressed box rail,gusset rail root,30,True
+RH 51321B | Saddle return gusset -0.098,RH 51321B | Frame-side transmission saddle,gusset saddle flange,19,True
+RH 51321B | Saddle return gusset +0.098,RH pressed box rail,gusset rail root,38,True
+RH 51321B | Saddle return gusset +0.098,RH 51321B | Frame-side transmission saddle,gusset saddle flange,19,True
+51203 | Central landing folded support -0.049,51203 | Removable transmission mount landing,landing folded return,10,True
+51203 | Central landing folded support -0.049,51203 | Removable transmission crossmember lower hat pressing,landing return to lower pressing,74,True
+51203 | Central landing folded support +0.049,51203 | Removable transmission mount landing,landing folded return,12,True
+51203 | Central landing folded support +0.049,51203 | Removable transmission crossmember lower hat pressing,landing return to lower pressing,72,True
+G G inner pressed cheek | integral forward return,G G outer pressed cheek | integral forward return,paired pressed nose returns meet at seam,21,True
+g G inner pressed cheek | integral forward return,g G outer pressed cheek | integral forward return,paired pressed nose returns meet at seam,21,True
+E closed end gusset,E E inner pressed cheek,gusset side,272,True
+E closed end gusset,E E outer pressed cheek,gusset side,50,True
+e closed end gusset,e E inner pressed cheek,gusset side,272,True
+e closed end gusset,e E outer pressed cheek,gusset side,50,True
+G closed end gusset,G G inner pressed cheek,gusset side,28,True
+G closed end gusset,G G outer pressed cheek,gusset side,20,True
+g closed end gusset,g G inner pressed cheek,gusset side,28,True
+g closed end gusset,g G outer pressed cheek,gusset side,20,True
+I closed end gusset,I I inner pressed cheek,gusset side,10,True
+I closed end gusset,I I outer pressed cheek,gusset side,10,True
+i closed end gusset,i I inner pressed cheek,gusset side,10,True
+i closed end gusset,i I outer pressed cheek,gusset side,10,True
+J closed end gusset,J rear lateral-rod cheek 0,gusset side,14,True
+J closed end gusset,J rear lateral-rod cheek 1,gusset side,14,True

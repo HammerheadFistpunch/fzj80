@@ -1,0 +1,44 @@
+{
+  "J80_Axles_07.blend": {
+    "F": [
+      337,
+      1612.9
+    ],
+    "R": [
+      294,
+      1612.9
+    ]
+  },
+  "pickup_corridors": {
+    "tested": 17,
+    "blocked": []
+  },
+  "sampled_clearance_hits": {
+    "RH shock stud(-28, -7)": 0,
+    "RH shock stud(4, 25)": 0,
+    "RH leading arm aft(-25, 25)": 0,
+    "RH leading arm forward(-25, 25)": 0,
+    "LH shock stud(-28, -7)": 0,
+    "LH shock stud(4, 25)": 0,
+    "LH leading arm aft(-25, 25)": 0,
+    "LH leading arm forward(-25, 25)": 0
+  },
+  "J80_Frame12_Axles07.blend": {
+    "F": [
+      337,
+      1612.9
+    ],
+    "R": [
+      294,
+      1612.9
+    ]
+  },
+  "Front_Axle_07.obj": [
+    337,
+    1612.9
+  ],
+  "Rear_Axle_07.obj": [
+    294,
+    1612.9
+  ]
+}

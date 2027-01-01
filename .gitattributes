@@ -1,0 +1,7 @@
+* text=auto
+*.blend binary
+*.png binary
+*.jpg binary
+*.csv text eol=lf
+*.py text eol=lf
+*.ps1 text eol=crlf

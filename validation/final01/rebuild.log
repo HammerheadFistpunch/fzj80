@@ -1,0 +1,28 @@
+Front LH shock {'lower_mm': [492.0, -1579.7568359375, 105.9425048828125], 'upper_mm': [448.0, -1501.0, 693.0], 'compressed_mm': 353.06, 'extended_mm': 601.98, 'installed_mm': 536.1487292150073, 'mount_span_mm': 593.9487681274844, 'compression_left_mm': 183.08872921500728, 'extension_left_mm': 65.83127078499274}
+Front RH shock {'lower_mm': [-492.0, -1579.7568359375, 105.9425048828125], 'upper_mm': [-448.0, -1501.0, 693.0], 'compressed_mm': 353.06, 'extended_mm': 601.98, 'installed_mm': 536.1487292150073, 'mount_span_mm': 593.9487681274844, 'compression_left_mm': 183.08872921500728, 'extension_left_mm': 65.83127078499274}
+HITS {"02 Tie rod cross tube": ["02 Tie rod split sleeve", "02 Tie rod pinch lug", "02 Tie rod clamp head washer", "02 Tie rod split sleeve.001", "02 Tie rod pinch lug.001", "02 Tie rod clamp head washer.001", "02 Tie rod straight forged end", "02 Tie rod straight forged end.001"], "02 Tie rod straight forged end": ["02 Tie rod RH socket", "02 Tie rod RH boot", "02 Tie rod RH stud", "02 Tie rod cross tube", "02 Tie rod end thread", "02 Tie rod end thread.001", "02 Tie rod end thread.002", "02 Tie rod end thread.003", "02 Tie rod end thread.004", "02 Tie rod end thread.005", "02 Tie rod end thread.006", "02 Tie rod end thread.007"], "02 Tie rod straight forged end.001": ["02 Tie rod LH socket", "02 Tie rod LH boot", "02 Tie rod LH stud", "02 Tie rod cross tube", "02 Tie rod end thread.008", "02 Tie rod end thread.009", "02 Tie rod end thread.010", "02 Tie rod end thread.011", "02 Tie rod end thread.012", "02 Tie rod end thread.013", "02 Tie rod end thread.014", "02 Tie rod end thread.015"], "Front stabilizer axle carrier sleeve": ["F RH welded sway clevis"], "Front stabilizer axle carrier bolt": ["F RH welded sway clevis"], "Front stabilizer carrier": ["F RH welded sway clevis"], "Front stabilizer clamp tab.001": ["F RH welded sway clevis"], "Front stabilizer upper rubber": ["RH front stabilizer | single shear cup"], "Front stabilizer frame link bolt": ["RH front stabilizer | single shear cup"], "Front stabilizer frame link nut washer": ["RH front stabilizer | single shear cup"], "Front stabilizer frame link nut": ["RH front stabilizer | single shear cup"], "Front stabilizer axle carrier sleeve.001": ["F LH welded sway clevis"], "Front stabilizer axle carrier bolt.001": ["F LH welded sway clevis"], "Front stabilizer carrier.001": ["F LH welded sway clevis"], "Front stabilizer clamp tab.003": ["F LH welded sway clevis"], "Front stabilizer upper rubber.001": ["LH front stabilizer | single shear cup"], "Front stabilizer frame link bolt.001": ["LH front stabilizer | single shear cup"], "Front stabilizer frame link head washer.001": ["LH front stabilizer | single shear cup"], "Front stabilizer frame link head.001": ["LH front stabilizer | single shear cup"], "Rear stabilizer clamp tab": ["R RH sway saddle land"], "Rear stabilizer clamp bolt shank": ["R RH captive clamp nut"], "Rear stabilizer clamp tab.001": ["R RH sway saddle land"], "Rear stabilizer clamp bolt shank.001": ["R RH captive clamp nut.001"], "Rear stabilizer link shank": ["RH rear stabilizer | offset stud shelf"], "Rear stabilizer upper rubber cushion": ["RH rear stabilizer | offset stud shelf"], "Rear stabilizer upper rubber cushion.001": ["RH rear stabilizer | offset stud shelf"], "Rear stabilizer clamp tab.002": ["R LH sway saddle land"], "Rear stabilizer clamp bolt shank.002": ["R LH captive clamp nut"], "Rear stabilizer clamp tab.003": ["R LH sway saddle land"], "Rear stabilizer clamp bolt shank.003": ["R LH captive clamp nut.001"], "Rear stabilizer link shank.001": ["LH rear stabilizer | offset stud shelf"], "Rear stabilizer upper rubber cushion.002": ["LH rear stabilizer | offset stud shelf"], "Rear stabilizer upper rubber cushion.003": ["LH rear stabilizer | offset stud shelf"]}
+Blender 4.5.9 LTS (hash 8bf95cbd38d1 built 2026-04-21 01:33:45)
+Read blend: "S:\GPT\J80_Chassis_Repo\checkpoints\J80_Shocks_02.blend"
+Saved: 'S:\GPT\J80_Chassis_Repo\source\final01\output\FrontUnder.png'
+Time: 00:01.46 (Saving: 00:00.22)
+
+Saved: 'S:\GPT\J80_Chassis_Repo\source\final01\output\RearUnder.png'
+Time: 00:00.31 (Saving: 00:00.12)
+
+Saved: 'S:\GPT\J80_Chassis_Repo\source\final01\output\Front.png'
+Time: 00:00.36 (Saving: 00:00.13)
+
+RH caster 3.999933107729525 sai 13.000173897626349
+LH caster 3.999716561675263 sai 13.00016945520829
+front pinion nose up 4.0000032491466495
+Info: Saved as "J80_Chassis_Complete_01.blend"
+
+Blender quit
+MESH COUNT 1580
+07 Coil LH stock coil None ['Installed', 'Free length']
+07 Coil RH stock coil None ['Installed', 'Free length']
+Blender 4.5.9 LTS (hash 8bf95cbd38d1 built 2026-04-21 01:33:45)
+Read blend: "S:\GPT\J80_Chassis_Repo\source\final01\output\J80_Chassis_Complete_01.blend"
+
+Blender quit
+Rebuilt model at S:\GPT\J80_Chassis_Repo\source\final01\output\J80_Chassis_Complete_01.blend. Compare before replacing the tracked model.

@@ -1,0 +1,31 @@
+﻿part,label,x_mm,y_mm,z_mm,diameter_mm,axis,center_ray_clear,basis
+LH front stabilizer | single shear cup,LH front link eye,274.833,-1320.0,228.41,14.0,"[1, 0, 0]",True,Rev10 projecting wall bore
+LH rear stabilizer | frame landing -0.066,LH rear shelf attach,565.616,964.0,310.435,11.0,"[0, 0, 1]",True,Estimated landing location and diameter
+LH rear stabilizer | frame landing +0.059,LH rear shelf attach,565.616,1089.0,324.311,11.0,"[0, 0, 1]",True,Estimated landing location and diameter
+LH rear stabilizer | offset stud shelf,LH rear link stud,565.616,1030.0,280.183,14.0,"[0, 0, 1]",True,Estimated stud hole diameter and station
+RH front stabilizer | single shear cup,RH front link eye,-274.833,-1320.0,228.41,14.0,"[1, 0, 0]",True,Rev10 projecting wall bore
+RH rear stabilizer | frame landing -0.066,RH rear shelf attach,-565.616,964.0,310.435,11.0,"[0, 0, 1]",True,Estimated landing location and diameter
+RH rear stabilizer | frame landing +0.059,RH rear shelf attach,-565.616,1089.0,324.311,11.0,"[0, 0, 1]",True,Estimated landing location and diameter
+RH rear stabilizer | offset stud shelf,RH rear link stud,-565.616,1030.0,280.183,14.0,"[0, 0, 1]",True,Estimated stud hole diameter and station
+51203 | Removable transmission crossmember lower hat pressing,LH crossmember mating bolt,265.873,-697.69,137.916,12.5,"[0, 0, 1]",True,Photo-informed 2x2 vertical slots; not measured
+LH 51321B | Frame-side transmission saddle,LH crossmember mating bolt,265.873,-697.69,137.916,12.5,"[0, 0, 1]",True,Photo-informed 2x2 vertical slots; not measured
+51203 | Removable transmission crossmember lower hat pressing,LH crossmember mating bolt,265.873,-551.69,137.916,12.5,"[0, 0, 1]",True,Photo-informed 2x2 vertical slots; not measured
+LH 51321B | Frame-side transmission saddle,LH crossmember mating bolt,265.873,-551.69,137.916,12.5,"[0, 0, 1]",True,Photo-informed 2x2 vertical slots; not measured
+51203 | Removable transmission crossmember lower hat pressing,LH crossmember mating bolt,313.873,-697.69,137.916,12.5,"[0, 0, 1]",True,Photo-informed 2x2 vertical slots; not measured
+LH 51321B | Frame-side transmission saddle,LH crossmember mating bolt,313.873,-697.69,137.916,12.5,"[0, 0, 1]",True,Photo-informed 2x2 vertical slots; not measured
+51203 | Removable transmission crossmember lower hat pressing,LH crossmember mating bolt,313.873,-551.69,137.916,12.5,"[0, 0, 1]",True,Photo-informed 2x2 vertical slots; not measured
+LH 51321B | Frame-side transmission saddle,LH crossmember mating bolt,313.873,-551.69,137.916,12.5,"[0, 0, 1]",True,Photo-informed 2x2 vertical slots; not measured
+51203 | Removable transmission crossmember lower hat pressing,RH crossmember mating bolt,-265.873,-697.69,137.916,12.5,"[0, 0, 1]",True,Photo-informed 2x2 vertical slots; not measured
+RH 51321B | Frame-side transmission saddle,RH crossmember mating bolt,-265.873,-697.69,137.916,12.5,"[0, 0, 1]",True,Photo-informed 2x2 vertical slots; not measured
+51203 | Removable transmission crossmember lower hat pressing,RH crossmember mating bolt,-265.873,-551.69,137.916,12.5,"[0, 0, 1]",True,Photo-informed 2x2 vertical slots; not measured
+RH 51321B | Frame-side transmission saddle,RH crossmember mating bolt,-265.873,-551.69,137.916,12.5,"[0, 0, 1]",True,Photo-informed 2x2 vertical slots; not measured
+51203 | Removable transmission crossmember lower hat pressing,RH crossmember mating bolt,-313.873,-697.69,137.916,12.5,"[0, 0, 1]",True,Photo-informed 2x2 vertical slots; not measured
+RH 51321B | Frame-side transmission saddle,RH crossmember mating bolt,-313.873,-697.69,137.916,12.5,"[0, 0, 1]",True,Photo-informed 2x2 vertical slots; not measured
+51203 | Removable transmission crossmember lower hat pressing,RH crossmember mating bolt,-313.873,-551.69,137.916,12.5,"[0, 0, 1]",True,Photo-informed 2x2 vertical slots; not measured
+RH 51321B | Frame-side transmission saddle,RH crossmember mating bolt,-313.873,-551.69,137.916,12.5,"[0, 0, 1]",True,Photo-informed 2x2 vertical slots; not measured
+51203 | Removable transmission crossmember lower hat pressing,51203 floor aperture,-244.0,-624.69,84.916,43.0,"[0, 0, 1]",True,Photo-informed size and center; non-dimensioned
+51203 | Removable transmission crossmember lower hat pressing,51203 floor aperture,244.0,-624.69,84.916,43.0,"[0, 0, 1]",True,Photo-informed size and center; non-dimensioned
+51203 | Removable transmission crossmember lower hat pressing,51203 floor aperture,-172.0,-637.69,84.916,12.0,"[0, 0, 1]",True,Photo-informed size and center; non-dimensioned
+51203 | Removable transmission crossmember lower hat pressing,51203 floor aperture,172.0,-637.69,84.916,12.0,"[0, 0, 1]",True,Photo-informed size and center; non-dimensioned
+51203 | Removable transmission crossmember lower hat pressing,51203 floor aperture,-141.0,-615.69,84.916,9.0,"[0, 0, 1]",True,Photo-informed size and center; non-dimensioned
+51203 | Removable transmission crossmember lower hat pressing,51203 floor aperture,141.0,-615.69,84.916,9.0,"[0, 0, 1]",True,Photo-informed size and center; non-dimensioned

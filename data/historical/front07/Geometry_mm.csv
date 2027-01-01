@@ -1,0 +1,29 @@
+Group,Feature,X,Y,Z,Bore,Axis,Basis
+01 Panhard,RH axle,-503.0,-1823.2,162.0,18.5,Y,"Photo estimate, raised 25 mm and moved 10 mm toward axle"
+01 Panhard,LH chassis,316.0,-1859.0,193.0,18.5,Y,Sleeve midpoint between existing cheeks
+08 RH knuckle,lower bearing center,-655.6028,-1696.5148,30.7484,20,kingpin,"13 deg projected SAI, 3 deg projected caster"
+08 RH knuckle,upper bearing center,-626.3972,-1689.8851,157.2516,20,kingpin,"13 deg projected SAI, 3 deg projected caster"
+08 RH knuckle,RH tie rod seat,-602.0,-1514.2,71.0,17,Z,Estimated from reference views
+08 RH knuckle,RH drag seat,-616.0,-1876.2,93.0,18,Z,Estimated from reference views
+08 LH knuckle,lower bearing center,655.6028,-1696.5148,30.7484,20,kingpin,"13 deg projected SAI, 3 deg projected caster"
+08 LH knuckle,upper bearing center,626.3972,-1689.8851,157.2516,20,kingpin,"13 deg projected SAI, 3 deg projected caster"
+08 LH knuckle,LH tie rod seat,602.0,-1514.2,71.0,17,Z,Estimated from reference views
+02 Tie rod,RH ball center,-602.0,-1514.2,111.0,,XYZ,"Spherical steering pivot, estimated offset"
+02 Tie rod,LH ball center,602.0,-1514.2,111.0,,XYZ,"Spherical steering pivot, estimated offset"
+03 Steering gear,rail bolt,390.15,-1899.37,402.94,,X,Frame Rev12 rail aperture
+03 Steering gear,rail bolt,390.15,-1891.27,354.29,,X,Frame Rev12 rail aperture
+03 Steering gear,rail bolt,390.15,-1795.39,381.72,,X,Frame Rev12 rail aperture
+03 Steering gear,rail bolt,390.15,-1778.35,418.27,,X,Frame Rev12 rail aperture
+04 Pitman,sector,440.0,-1890.0,315.0,,Z,Provisional sector position
+05 Drag link,RH relay ball center,-616.0,-1876.2,133.0,,XYZ,"Spherical steering pivot, estimated offset"
+05 Drag link,pitman ball center,410.43,-2024.26,222.8,,XYZ,"Spherical steering pivot, estimated offset"
+06 Steering damper,fixed damper,-196.0,-2043.0,239.0,,Y,Bracket and stem inferred from installed front view
+06 Steering damper,moving damper,352.2521,-2055.8682,217.7101,,Y,Bracket and stem inferred from installed front view
+07 Coil LH,bottom LH,488.0,-1699.2,160.0,,Z,Rev05 coil seat
+07 Coil LH,upper LH,488.0,-1665.0,532.51,,Z,Rev12 tilted upper seat
+07 Coil RH,bottom RH,-488.0,-1699.2,160.0,,Z,Rev05 coil seat
+07 Coil RH,upper RH,-488.0,-1665.0,532.51,,Z,Rev12 tilted upper seat
+F,Carrier center,-198.0,-1693.2,94.0,,X,Unchanged axle centerline
+F,Companion flange face,-164.0,-1461.2,144.0,,Y,Photo-based estimate relative to carrier
+R,Carrier center,-108.0,1156.8,94.0,,X,Unchanged axle centerline
+R,Companion flange face,-142.0,899.8,44.0,,Y,Photo-based estimate relative to carrier

@@ -1,0 +1,35 @@
+{
+  "RH": {
+    "sai_deg": 13.0001,
+    "caster_deg": 2.9997,
+    "land_z_mm": {
+      "front": 103.0,
+      "rear": 81.0
+    }
+  },
+  "LH": {
+    "sai_deg": 13.0001,
+    "caster_deg": 3.0001,
+    "land_z_mm": {
+      "rear": 81.0
+    }
+  },
+  "lowest_tube_station_z_mm": 75.0,
+  "new_meshes": 402,
+  "F flange xyz mm": [
+    -164.0,
+    -1461.2,
+    144.0
+  ],
+  "F flange rim below register top mm": 18.0,
+  "R flange xyz mm": [
+    -142.0,
+    899.8,
+    44.0
+  ],
+  "R flange rim below register top mm": 137.0,
+  "drag_collinear": true,
+  "panhard_pivots_checked": true,
+  "drag_tube_to_01 Panhard": 16.19,
+  "drag_tube_to_09 Panhard": 22.61
+}

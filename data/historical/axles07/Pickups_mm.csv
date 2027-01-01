@@ -1,0 +1,36 @@
+Axle,Feature,X left,Y rear,Z up,Nominal bore mm,Axis,Basis
+F,Companion flange face,-198.0,-1461.2,124.0,,Y,Estimated pinion length and height
+F,Banjo center,-198.0,-1693.2,94.0,,X,Offset estimated from views
+F,RH lower coil land,-488.0,-1699.2,160.0,,Z,Estimated from reference views
+F,RH shock stud,-492.0,-1579.2,98.0,20,Z,"Estimated stem seat behind coil saddle, Rev 03"
+F,RH leading arm aft,-396.875,-1589.8306,54.0,18.5,X,"Measured 50.8 clear, 793.75 across, 185.7375 pitch. Height estimated"
+F,RH leading arm forward,-396.875,-1774.8776,70.0,18.5,X,"Measured 50.8 clear, 793.75 across, 185.7375 pitch. Height estimated"
+F,RH sway clevis,-396.875,-1585.239,164.0,14,X,"sway.jpg. Estimated 4 mm folded steel, 34 mm inside, 38 mm rise from crown. Welded base"
+F,RH swivel axis,-641.0,-1693.2,94.0,,"(0.224658, 0.050998, 0.973102)","3 deg caster and 13 deg inclination nominal, origin inferred"
+F,RH tie rod,-602.0,-1534.2,11.0,17,Z,Estimated from reference views
+F,RH relay,-616.0,-1845.2,18.0,18,Z,Estimated from reference views
+F,RH WMS,-806.45,-1693.2,94.0,,X,"Owner 63.5 in across, straight ahead reference"
+F,LH lower coil land,488.0,-1699.2,160.0,,Z,Estimated from reference views
+F,LH shock stud,492.0,-1579.2,98.0,20,Z,"Estimated stem seat behind coil saddle, Rev 03"
+F,LH leading arm aft,396.875,-1589.8306,54.0,18.5,X,"Measured 50.8 clear, 793.75 across, 185.7375 pitch. Height estimated"
+F,LH leading arm forward,396.875,-1774.8776,70.0,18.5,X,"Measured 50.8 clear, 793.75 across, 185.7375 pitch. Height estimated"
+F,LH sway clevis,396.875,-1585.239,164.0,14,X,"sway.jpg. Estimated 4 mm folded steel, 34 mm inside, 38 mm rise from crown. Welded base"
+F,LH swivel axis,641.0,-1693.2,94.0,,"(-0.224658, 0.050998, 0.973102)","3 deg caster and 13 deg inclination nominal, origin inferred"
+F,LH tie rod,602.0,-1534.2,11.0,17,Z,Estimated from reference views
+F,LH WMS,806.45,-1693.2,94.0,,X,"Owner 63.5 in across, straight ahead reference"
+F,Panhard eye,-503.0,-1833.2,137.0,18.5,Y,Estimated. Clear span 51.5 mm
+R,Companion flange face,-108.0,899.8,96.0,,Y,Estimated pinion length and height
+R,Banjo center,-108.0,1156.8,94.0,,X,Offset estimated from views
+R,RH lower coil land,-428.0,1156.8,159.0,,Z,Estimated from reference views
+R,RH shock eye center on pin,-637.24,1036.5601,-42.0,,Y,"Photo based single shear on front wall. Estimated 18 mm shoulder, 32 mm eye offset"
+R,RH lower arm,-498.5,1171.8,-12.0,18.5,X,"Gap 70.5 mm based on Rev12 cheek pitch less gauge, position estimated"
+R,RH upper arm,-249.5,1168.8,238.0,18.5,X,"Gap 52.5 mm based on Rev12 cheek pitch less gauge, position estimated"
+R,RH stabilizer saddle,-560.0,1217.8,96.0,,Y,Estimated from reference views
+R,RH WMS,-806.45,1156.8,94.0,,X,"Owner 63.5 in across, straight ahead reference"
+R,LH lower coil land,428.0,1156.8,159.0,,Z,Estimated from reference views
+R,LH shock eye center on pin,637.24,1036.5601,-42.0,,Y,"Photo based single shear on front wall. Estimated 18 mm shoulder, 32 mm eye offset"
+R,LH lower arm,498.5,1171.8,-12.0,18.5,X,"Gap 70.5 mm based on Rev12 cheek pitch less gauge, position estimated"
+R,LH upper arm,249.5,1168.8,238.0,18.5,X,"Gap 52.5 mm based on Rev12 cheek pitch less gauge, position estimated"
+R,LH stabilizer saddle,560.0,1217.8,96.0,,Y,Estimated from reference views
+R,LH WMS,806.45,1156.8,94.0,,X,"Owner 63.5 in across, straight ahead reference"
+R,Panhard eye,434.0,1303.8,162.0,16.5,Y,Estimated. Clear span 53.5 mm

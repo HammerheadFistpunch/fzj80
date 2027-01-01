@@ -1,0 +1,64 @@
+{
+  "blender": "4.5.9 LTS",
+  "file": "J80_Chassis_Complete_01.blend",
+  "mesh_objects": 1582,
+  "visible_render_mesh_objects": 1580,
+  "axes": {
+    "x": "left",
+    "y": "rear",
+    "z": "up",
+    "units": "metres"
+  },
+  "knuckles": {
+    "LH": {
+      "lower_center_mm": [
+        655.58821,
+        -1697.61896,
+        30.81244
+      ],
+      "upper_center_mm": [
+        626.4118,
+        -1688.78257,
+        157.18767
+      ],
+      "caster_deg": 3.999716561675263,
+      "sai_deg": 13.00016945520829
+    },
+    "RH": {
+      "lower_center_mm": [
+        -655.58821,
+        -1697.61908,
+        30.81244
+      ],
+      "upper_center_mm": [
+        -626.4118,
+        -1688.78222,
+        157.18763
+      ],
+      "caster_deg": 3.999933107729525,
+      "sai_deg": 13.000173897626349
+    }
+  },
+  "pinion_nose_up_deg": {
+    "F": 4.0000032491466495,
+    "R": 3.999994271165951
+  },
+  "wms": {
+    "F": {
+      "objects": [
+        "F RH WMS",
+        "F LH WMS"
+      ],
+      "span_mm": 1612.9001379013062
+    },
+    "R": {
+      "objects": [
+        "R RH WMS",
+        "R LH WMS"
+      ],
+      "span_mm": 1612.9001379013062
+    }
+  },
+  "external_images": [],
+  "note": "Mesh-derived inspection, not an independent physical measurement. WMS measured as max/min X of named WMS solids."
+}

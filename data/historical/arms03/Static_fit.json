@@ -1,0 +1,63 @@
+{
+  "nonmanifold": [],
+  "contacts": [
+    [
+      "LH forward crush tube",
+      "F LH radius clevis cheek"
+    ],
+    [
+      "LH forward crush tube",
+      "F LH radius clevis cheek.001"
+    ],
+    [
+      "LH aft crush tube",
+      "F LH radius clevis cheek"
+    ],
+    [
+      "LH aft crush tube",
+      "F LH radius clevis cheek.001"
+    ],
+    [
+      "LH frame packing washer",
+      "e E inner pressed cheek"
+    ],
+    [
+      "LH frame packing washer.001",
+      "e E outer pressed cheek"
+    ],
+    [
+      "LH frame packing washer.001",
+      "e outer pivot reinforcement"
+    ],
+    [
+      "RH forward crush tube",
+      "F RH radius clevis cheek"
+    ],
+    [
+      "RH forward crush tube",
+      "F RH radius clevis cheek.001"
+    ],
+    [
+      "RH aft crush tube",
+      "F RH radius clevis cheek"
+    ],
+    [
+      "RH aft crush tube",
+      "F RH radius clevis cheek.001"
+    ],
+    [
+      "RH frame packing washer",
+      "E E outer pressed cheek"
+    ],
+    [
+      "RH frame packing washer",
+      "E outer pivot reinforcement"
+    ],
+    [
+      "RH frame packing washer.001",
+      "E E inner pressed cheek"
+    ]
+  ],
+  "bore_conflicts": [],
+  "hardware_intersections_excluding_seats": []
+}
