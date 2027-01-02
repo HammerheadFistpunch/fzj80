@@ -22,7 +22,7 @@ for k,name,y in [('F','Front',-1693.2),('R','Rear',1156.8)]:
   R=Matrix([[float(r[f'r{i}{j}']) for j in range(3)] for i in range(3)]).to_4x4()
   tests.append((r['heave']+'/'+r['roll'],Matrix.Translation(C+d)@R@Matrix.Translation(-C)))
  parts=[o for o in bpy.context.scene.objects if o.type=='MESH' and o.name.startswith(name+' prop ')]
- fixed={o:tree(o) for o in bpy.context.scene.objects if o.type=='MESH' and o.name.startswith(('HF2AV','51203','51205'))}
+ fixed={o:tree(o) for o in bpy.context.scene.objects if o.type=='MESH' and o.name.startswith(('HF2AV','51203','51205','LH 51321B','RH 51321B'))}
  log=[]
  for i,(label,m) in enumerate(tests):
   axle.matrix_world=m@orig;update()
@@ -48,4 +48,5 @@ for k,name,y in [('F','Front',-1693.2),('R','Rear',1156.8)]:
 (root/'validation/slip11.json').write_text(json.dumps(out,indent=2))
 
 assert not any(row[2] for rows in out.values() for row in rows),out
+
 

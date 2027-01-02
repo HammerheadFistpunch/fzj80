@@ -1,0 +1,48 @@
+{
+  "bolt_xy_mm": [
+    [
+      -296.0,
+      -697.69,
+      "RH 51321B | Bent L bracket"
+    ],
+    [
+      -374.0,
+      -697.69,
+      "RH pressed box rail"
+    ],
+    [
+      -296.0,
+      -551.69,
+      "RH 51321B | Bent L bracket"
+    ],
+    [
+      -363.0,
+      -551.69,
+      "RH pressed box rail"
+    ],
+    [
+      296.0,
+      -697.69,
+      "LH 51321B | Bent L bracket"
+    ],
+    [
+      374.0,
+      -697.69,
+      "LH pressed box rail"
+    ],
+    [
+      296.0,
+      -551.69,
+      "LH 51321B | Bent L bracket"
+    ],
+    [
+      363.0,
+      -551.69,
+      "LH pressed box rail"
+    ]
+  ],
+  "spot_welds": 30,
+  "mount_studs_mm": 98,
+  "external_interference": [],
+  "nonmanifold": []
+}

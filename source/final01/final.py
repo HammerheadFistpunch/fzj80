@@ -1,4 +1,4 @@
-"""J80 digital chassis Complete 13. Blender 4.5. Dimensions in mm, exported in metres."""
+"""J80 digital chassis Complete 16. Blender 4.5. Dimensions in mm, exported in metres."""
 import bpy,bmesh,math,csv,json,sys
 from pathlib import Path
 from mathutils import Vector as V
@@ -267,7 +267,7 @@ def fast(n,p,a,r,h):
  rod(n+' bolt',p-a*h,p+a*(h+12),r,bolt)
  hexhead(n+' head',p-a*h,-a,r*1.6)
  hexhead(n+' nut',p+a*h,a,r*1.6)
-# Complete 13. All pickup locations below are in design-pose world mm.
+# Complete 16. All pickup locations below are in design-pose world mm.
 with (P.parents[1]/'data/current_design_points_mm.csv').open(encoding='utf-8-sig') as fp:
  design={(a,k):V(tuple(map(float,r[:3]))) for a,k,*r in list(csv.reader(fp))[1:]}
 
@@ -500,7 +500,10 @@ if '--quick' not in sys.argv:
 scene.render.filepath='//Steering.png'
 exec(compile((P/'driveline.py').read_text(encoding='utf-8-sig'),str(P/'driveline.py'),'exec'))
 exec(compile((P/'case13.py').read_text(encoding='utf-8-sig'),str(P/'case13.py'),'exec'))
-bpy.ops.wm.save_as_mainfile(filepath=str(O/'J80_Chassis_Complete_13.blend'),compress=True)
+exec(compile((P/'crossmember15.py').read_text(encoding='utf-8-sig'),str(P/'crossmember15.py'),'exec'))
+exec(compile((P/'radius16.py').read_text(encoding='utf-8-sig'),str(P/'radius16.py'),'exec'))
+bpy.ops.wm.save_as_mainfile(filepath=str(O/'J80_Chassis_Complete_16.blend'),compress=True)
+
 
 
 

@@ -24,31 +24,6 @@ def build11():
   if f-31*25.4<r-38*25.4:lo=y
   else:hi=y
  centre=orig+Y*y
- def scan(x,b,z):return centre+x*long11-(b-182)*X+(z+158)*high11
- # Case exterior is now installed from the filled STL in case13.py.
- # Offset isolator and gusseted cradle to existing 98 mm landing pattern.
- land=V((0,-624.69017,118.43))
- plate('mount foot',land+4*Z,X,Y,rect(166,80,10),8,plateM,[(land+s*49*X,Z,12.5,40) for s in (-1,1)])
- for s in [-1,1]:
-  pt=land+s*49*X
-  rod('anchor stud',pt-5*Z,pt+14*Z,5.8,bolt)
-  hexhead('anchor',pt+8*Z,Z,10)
-  for h,w in [(9,54),(22,51),(35,54)]:
-   plate('rubber isolator',land+X*19*s+Z*(h+6),X,Y,rect(36,w,5),14,seal,b=2)
-  plate('bonded shim',land+X*19*s+Z*28,X,Y,rect(36,56,5),2,light)
- top=land+Z*51
- span=y-top.y-12
- plate('cradle pan',top+Y*(span/2-17),X,Y,rect(138,span+34,7),8,steel)
- for s in (-1,1):
-  plate('cradle web',top+X*60*s,Y,Z,[(-27,3),(span+3,3),(span+7,101),(span-28,98),(20,29),(-27,22)],7,plateM,b=2)
-  hexhead('isolator nut',top+X*s*22+4*Z,Z,9)
- # Adapter at lower input-case perimeter, clear of transmission bore
- pad=scan(-6,0,-151)
- plate('adapter',pad,X,high11,rect(196,116,14),13,steel,b=3)
- for s in [-1,1]:
-  for z in [-33,36]:
-   p=pad+s*77*X+z*high11
-   hexhead('adapter fastener',p-6.5*long11,-long11,10)
  report={}
  for idx,k in enumerate('FR'):
   direct=1 if idx==0 else -1
@@ -174,5 +149,6 @@ def build11():
  print('DRIVE',report,flush=True)
  (P.parents[1]/'validation/driveline.json').write_text(json.dumps(report,indent=2))
 build11()
+
 
 

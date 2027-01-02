@@ -24,5 +24,6 @@ out=dict(case_meshes=len(case),connected=len(seen),fastener_meshes=len(fast),non
 print(out,flush=True)
 assert not (bad or clashes or external) and len(case)==len(seen)
 root=Path(__file__).resolve().parents[1]
-(root/'validation/case13.json').write_text(json.dumps(out,indent=2))
+(root/'validation/case15.json').write_text(json.dumps(out,indent=2))
+
 

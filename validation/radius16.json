@@ -1,0 +1,48 @@
+{
+  "e E inner pressed cheek": [
+    "LH radius support top weld",
+    "e closed end gusset",
+    "e inner pivot reinforcement"
+  ],
+  "e E outer pressed cheek": [
+    "LH radius support top weld.001",
+    "e closed end gusset",
+    "e outer pivot reinforcement"
+  ],
+  "e closed end gusset": [
+    "e E inner pressed cheek",
+    "e E outer pressed cheek"
+  ],
+  "LH radius support top weld": [
+    "LH pressed box rail",
+    "e E inner pressed cheek"
+  ],
+  "LH radius support top weld.001": [
+    "LH pressed box rail",
+    "e E outer pressed cheek"
+  ],
+  "E E inner pressed cheek": [
+    "E closed end gusset",
+    "E inner pivot reinforcement",
+    "RH radius support top weld"
+  ],
+  "E E outer pressed cheek": [
+    "E closed end gusset",
+    "E outer pivot reinforcement",
+    "RH radius support top weld.001"
+  ],
+  "E closed end gusset": [
+    "E E inner pressed cheek",
+    "E E outer pressed cheek"
+  ],
+  "RH radius support top weld": [
+    "E E inner pressed cheek",
+    "RH pressed box rail"
+  ],
+  "RH radius support top weld.001": [
+    "E E outer pressed cheek",
+    "RH pressed box rail"
+  ],
+  "LH clear front rows": 152,
+  "RH clear front rows": 152
+}
