@@ -34,9 +34,9 @@ front radius arm,RH frame,-398.5,-855.0,105.0,X,Complete02; 29 inch arm span res
 07 Coil RH,bottom RH,-488.0,-1703.7893,159.4207,Z,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
 07 Coil RH,upper RH,-488.0,-1665.0,532.51,Z,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
 F,Carrier center,-198.0,-1693.2,94.0,X,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
-F,Companion flange face,-164.0,-1465.253,160.0617,Y,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
+F,Companion flange face,-164.0,-1425.350402,162.851963,Y,Complete08 photo fit 272 mm along 4 deg pinion axis / +50 offset / projection provisional
 R,Carrier center,-108.0,1156.8,94.0,X,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
-R,Companion flange face,-142.0,896.9382,62.0492,Y,Prior construction coordinates with final01 pitch/seat update; confirm actual mesh pivots
+R,Companion flange face,-142.0,896.9382,62.0492,Y,Retained 257 mm along 4 deg pinion axis / -50 offset / projection provisional
 Rear LH lower link,Frame,498.5,407.0,78.0,X,Rear05 design coordinates unchanged
 Rear LH lower link,Axle,498.5,1093.9565,7.3300,X,Complete03 inferred forward clocking of rear axle bracket
 Rear LH upper link,Frame,249.5,828.0,232.0,X,Rear05 design coordinates unchanged

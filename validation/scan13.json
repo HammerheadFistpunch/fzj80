@@ -1,0 +1,11 @@
+{
+  "scan_facets": 513186,
+  "retained_exact": 513186,
+  "added_facets": 58614,
+  "open_edges_after": 0,
+  "components": 19,
+  "installed_facets": 547822,
+  "installed_source": 493456,
+  "intersecting_pairs": 5106,
+  "installed_intersecting_pairs": 4301
+}

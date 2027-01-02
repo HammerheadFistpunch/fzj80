@@ -1,0 +1,43 @@
+{
+  "contacts": [],
+  "tip_mm": [
+    318.1395568847656,
+    -1731.06103515625,
+    565.2710571289062
+  ],
+  "axis": [
+    -0.2923014163970947,
+    0.9134419560432434,
+    0.2831670045852661
+  ],
+  "coupler_all": {
+    "radius_mm": 25,
+    "min_gap_bound_mm": 21.34,
+    "nearest": "LH coil box crown"
+  },
+  "coupler_spring": {
+    "radius_mm": 25,
+    "min_gap_bound_mm": 97.14,
+    "nearest": "07 Coil LH stock coil"
+  },
+  "coupler_tower": {
+    "radius_mm": 25,
+    "min_gap_bound_mm": 21.34,
+    "nearest": "LH coil box crown"
+  },
+  "intermediate_all": {
+    "radius_mm": 15,
+    "min_gap_bound_mm": 50.99,
+    "nearest": "LH sloped engine mounting face"
+  },
+  "intermediate_spring": {
+    "radius_mm": 15,
+    "min_gap_bound_mm": 112.89,
+    "nearest": "07 Coil LH stock coil"
+  },
+  "intermediate_tower": {
+    "radius_mm": 15,
+    "min_gap_bound_mm": 69.66,
+    "nearest": "LH coil box crown"
+  }
+}

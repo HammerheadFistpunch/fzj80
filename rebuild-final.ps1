@@ -8,10 +8,23 @@ $script = Join-Path $root "source/final01/final.py"
 if ($LASTEXITCODE -ne 0) { throw "Pose solve failed. Install numpy and scipy." }
 & $Blender -b $inputFile -t 8 --python-exit-code 1 -P $script
 if ($LASTEXITCODE -ne 0) { throw "Blender build failed." }
-$built = Join-Path $root "source/final01/output/J80_Chassis_Complete_07.blend"
+$built = Join-Path $root "source/final01/output/J80_Chassis_Complete_13.blend"
 & $Blender -b $built -t 8 --python-exit-code 1 -P (Join-Path $root "source/final01/audit.py")
 if ($LASTEXITCODE -ne 0) { throw "Blender audit failed." }
 & $Blender -b $built -t 8 --python-exit-code 1 -P (Join-Path $root "source/screen.py")
 if ($LASTEXITCODE -ne 0) { throw "Travel screen failed." }
-Write-Warning "Pinion, locker cover and front stabilizer packaging remain deferred. See validation/screen.json."
+Write-Warning "Third member dimensions are provisional. See validation/screen.json."
+
+
+& $Blender -b $built -t 8 --python-exit-code 1 -P (Join-Path $root "source/check_gearbox.py")
+if ($LASTEXITCODE -ne 0) { throw "Input path check failed." }
+
+& $Blender -b $built -t 8 --python-exit-code 1 -P (Join-Path $root "source/check_driveline.py")
+if ($LASTEXITCODE -ne 0) { throw "Driveline checks failed." }
+
+
+
+& $Blender -b $built -t 8 --python-exit-code 1 -P (Join-Path $root "source/check_case.py")
+if ($LASTEXITCODE -ne 0) { throw "Transfer case checks failed." }
 Write-Host "Rebuilt and checked $built."
+

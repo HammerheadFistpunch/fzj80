@@ -1,9 +1,9 @@
 {
   "pinions_deg": [
-    4.000055439708452,
-    3.999916041801451
+    3.999859083648755,
+    3.9999720653491284
   ],
-  "meshes": 1702,
+  "meshes": 2148,
   "body_lips_error_mm": {
     "A": 0.0007330573821694527,
     "a": 0.000732421875,
@@ -49,48 +49,45 @@
       "frames": 141
     }
   },
-  "steer_contacts": {
-    "02 Tie rod cross tube / F cover bolt washer.002": {
-      "count": 3,
-      "first": 1,
-      "last": 3
+  "front_bar_to_tie": {
+    "poses": 1692,
+    "minimum": {
+      "gap_mm": 12.38,
+      "frame": 93,
+      "heave_mm": 80.0,
+      "roll_deg": 0.0
     },
-    "02 Tie rod cross tube / F cover bolt.002": {
-      "count": 4,
-      "first": 1,
-      "last": 4
+    "ride": {
+      "gap_mm": 33.883,
+      "frame": 49,
+      "heave_mm": 0.0,
+      "roll_deg": 0.0
     },
-    "02 Tie rod cross tube / F drive cap": {
-      "count": 4,
-      "first": 1,
-      "last": 4
-    },
-    "02 Tie rod cross tube / Front stabilizer 28mm bar": {
-      "count": 137,
-      "first": 3,
-      "last": 139
-    },
-    "02 Tie rod cross tube / F Propeller flange": {
-      "count": 64,
-      "first": 48,
-      "last": 111
-    },
-    "02 Tie rod cross tube / F seal lip": {
-      "count": 37,
-      "first": 96,
-      "last": 132
-    },
-    "02 Tie rod cross tube / F Pinion seal": {
-      "count": 33,
-      "first": 100,
-      "last": 132
-    },
-    "02 Tie rod cross tube / F Cast pinion snout": {
-      "count": 29,
-      "first": 113,
-      "last": 141
+    "straight": {
+      "gap_mm": 37.383,
+      "frame": 71,
+      "heave_mm": 0.0,
+      "roll_deg": 0.0
     }
   },
+  "tie_to_third_member_mm": {
+    "casting": {
+      "minimum": 2.426,
+      "frame": 141,
+      "center": 4.928
+    },
+    "flange": {
+      "minimum": 29.823,
+      "frame": 77,
+      "center": 30.067
+    },
+    "locker": {
+      "minimum": 9.889,
+      "frame": 1,
+      "center": 64.034
+    }
+  },
+  "steer_contacts": {},
   "tie_arm_combined_tests": {
     "poses": 1692,
     "contacts": []
@@ -133,15 +130,15 @@
   "front_pinion_gap_mm": {
     "-75.0 0.0": 6.446,
     "-60.0 0.0": 14.862,
-    "-30.0 0.0": 31.335,
-    "0.0 0.0": 47.525,
-    "20.0 0.0": 55.87,
+    "-30.0 0.0": 31.334,
+    "0.0 0.0": 47.524,
+    "20.0 0.0": 55.869,
     "36.0 0.0": 62.526,
-    "60.0 0.0": 72.686,
+    "60.0 0.0": 72.685,
     "80.0 0.0": 81.276,
-    "0.0 -6.0": 30.462,
+    "0.0 -6.0": 30.461,
     "0.0 -3.0": 39.136,
-    "0.0 3.0": 53.174,
+    "0.0 3.0": 53.173,
     "0.0 6.0": 58.133
   },
   "front_arm_gap_mm": {
@@ -151,28 +148,28 @@
     "RH -60.0 0.0": 22.862,
     "LH -30.0 0.0": 14.031,
     "RH -30.0 0.0": 15.497,
-    "LH 0.0 0.0": 12.985,
-    "RH 0.0 0.0": 12.986,
-    "LH 20.0 0.0": 12.996,
-    "RH 20.0 0.0": 12.606,
-    "LH 36.0 0.0": 12.889,
-    "RH 36.0 0.0": 12.478,
-    "LH 60.0 0.0": 11.483,
-    "RH 60.0 0.0": 11.399,
-    "LH 80.0 0.0": 9.679,
-    "RH 80.0 0.0": 10.064,
-    "LH 0.0 -6.0": 21.913,
+    "LH 0.0 0.0": 13.006,
+    "RH 0.0 0.0": 13.006,
+    "LH 20.0 0.0": 13.109,
+    "RH 20.0 0.0": 12.692,
+    "LH 36.0 0.0": 13.063,
+    "RH 36.0 0.0": 12.604,
+    "LH 60.0 0.0": 12.802,
+    "RH 60.0 0.0": 12.693,
+    "LH 80.0 0.0": 12.431,
+    "RH 80.0 0.0": 12.942,
+    "LH 0.0 -6.0": 21.789,
     "RH 0.0 -6.0": 11.357,
-    "LH 0.0 -3.0": 17.073,
+    "LH 0.0 -3.0": 17.068,
     "RH 0.0 -3.0": 10.338,
     "LH 0.0 3.0": 10.493,
-    "RH 0.0 3.0": 16.946,
+    "RH 0.0 3.0": 16.932,
     "LH 0.0 6.0": 11.935,
-    "RH 0.0 6.0": 21.464
+    "RH 0.0 6.0": 21.284
   },
   "front_hanger_length_mm": {
     "LH": 125.0,
     "RH": 125.0
   },
-  "scope": "Steering checked at 141 ride-height poses. Pinion, locker cover and front stabilizer contacts deferred. Tie rod versus both radius arm bodies in 12 approximate suspension states per frame. Front gap uses a 110 mm diameter envelope projected from the pinion. Bar tubes versus axle hardware, frame members, moving damper cans and shields, and rear lower links. Selected link and tip parts versus moving shock bodies and rear lower link tubes and welds. Independent poses only. No tires, springs in motion or full hardware sweep."
+  "scope": "Steering checked at 141 ride-height poses. Third member trial at 272 mm front and 257 mm rear projection. Front stabilizer arms checked against tie rod meshes in the same 12 states per frame. Tie rod versus both radius arm bodies in 12 approximate suspension states per frame. Front gap uses a 110 mm diameter envelope projected from the pinion. Bar tubes versus axle hardware, frame members, moving damper cans and shields, and rear lower links. Selected link and tip parts versus moving shock bodies and rear lower link tubes and welds. Independent poses only. No tires, springs in motion or full hardware sweep."
 }

@@ -1,4 +1,4 @@
-"""Blender mesh checks on Complete 07. Use after kinematics.py."""
+"""Blender mesh checks on Complete 10. Use after kinematics.py."""
 import bpy,csv,math,json
 from pathlib import Path
 from mathutils import Vector as V, Matrix
@@ -116,6 +116,75 @@ def swivel_check(side):
         info['frames']+=1
     return info,check
 
+# Distance from the saved tie tube to stationary third-member surfaces.
+def third_member_check():
+    def surface(names,transform=None):
+        vertices=[]; faces=[]
+        for name in names:
+            offset=len(vertices)
+            vertices.extend(map(transform,points(name)) if transform else points(name))
+            faces.extend(tuple(offset+j for j in p.vertices) for p in objects[name].data.polygons)
+        assert faces
+        return BVHTree.FromPolygons(vertices,faces)
+    for ax,sign,projection in [('F',1,272),('R',-1,257)]:
+        axis=(center(ax+' Pinion nut')-center(ax+' Pinion seal')).normalized()
+        c=P[ax,'Carrier center']
+        normal=V((0,-axis.z*sign,axis.y*sign))
+        flange=center(ax+' Propeller flange')+axis*6
+        assert (flange-P[ax,'Companion flange face']).length<.02,(ax,flange)
+        assert abs((flange-c).dot(normal)-sign*50)<.02
+        assert abs((flange-c).dot(axis)-projection)<.02
+        assert len(find(ax+' Pressed shoulder web'))==4
+        assert len(find(ax+' Shoulder fillet weld'))==16
+    targets={
+        'casting':surface(find(('F Carrier ','F Cast pinion','F seal lip','F Pinion seal',
+                                'F Companion','F flange fillet','F Differential flange','F Locker pedestal'))),
+        'flange':surface(find(('F Propeller flange','F Pinion nut'))),
+        'locker':surface([n for n,o in objects.items() if o.users_collection[0].name.startswith('Front | E-locker')])}
+    # Point-to-surface distance changes by at most the length travelled.
+    # Bound the centerline minimum within 0.01 mm, then subtract the tube radius.
+    def measure(t,origin,unit,length):
+        def dist(x):
+            return t.find_nearest(origin+unit*x)[3]
+        best=min(dist(0),dist(length))
+        stack=[(0,length)]
+        while stack:
+            a,b=stack.pop()
+            mid=(a+b)/2
+            v=dist(mid)
+            best=min(best,v)
+            if v-(b-a)/2 < best-.01:
+                stack.extend(((a,mid),(mid,b)))
+        return best-15
+    # Same saddle shifts and lever interpolation as the suspension screen.
+    # Transform each bar back into axle coordinates to combine with all 141
+    # steering poses. Include the forged eyes and necks at both ends.
+    bar_states={}
+    pivot=P['front sway LH','D-bushing center']
+    C=(P['front','LH WMS']+P['front','RH WMS'])/2
+    for row in rows:
+        if row['axle']!='Front' or float(row['sector']):continue
+        R=Matrix([[float(row[f'r{i}{j}']) for j in range(3)] for i in range(3)])
+        delta=V([float(row[k]) for k in ('dx','dy','heave')])
+        shifts={side:V([float(row[side+'_saddle_d'+k]) for k in 'xyz']) for side in ('LH','RH')}
+        def relative(v):
+            f=max(0,min(1,.5+v.x/(2*pivot.x)))
+            w=rot(pivot,'X',f*float(row['LH_lever'])+(1-f)*float(row['RH_lever']))(v)
+            w+=shifts['LH']*f+shifts['RH']*(1-f)
+            return C+R.transposed()@(w-C-delta)
+        state=(float(row['heave']),float(row['roll']))
+        parts=find(('Front stabilizer 28mm bar','Front stabilizer forged tip','Front stabilizer forged neck'))
+        assert len(parts)==5
+        bar_states[state]=surface(parts,relative)
+    assert len(bar_states)==12
+    def check(frame):
+        ends=points('02 Tie rod cross tube')
+        assert len(ends)==128
+        a,b=[sum(r,V())/64 for r in (ends[:64],ends[64:])]
+        assert max(abs((p-c).length-15) for c,r in [(a,ends[:64]),(b,ends[64:])] for p in r)<.01
+        return [frame]+[measure(t,a,(b-a).normalized(),(b-a).length) for t in targets.values()]
+    return check,bar_states,measure
+
 def steering_validation():
     poses=[r for r in rows if r["sector"] and float(r["roll"])==float(r["heave"])==0]
     assert len(poses)==141
@@ -138,11 +207,20 @@ def steering_validation():
     path=[]
     def loc(key,point):return bpy.data.objects["Motion | "+key].matrix_world@(point*.001)*1000
     bpy.context.scene.frame_set(71)
+    measure_gap,bars,measure=third_member_check()
+    bar_gaps=[]
+    gaps=[]
     swivels={side:swivel_check(side) for side in ('LH','RH')}
     out['swivel']={side:info for side,(info,_) in swivels.items()}
     for frame,row in enumerate(poses,1):
         bpy.context.scene.frame_set(frame)
         for _,check in swivels.values():check(frame)
+        gaps.append(measure_gap(frame))
+        tube=points('02 Tie rod cross tube')
+        start,end=[sum(r,V())/64 for r in (tube[:64],tube[64:])]
+        for state,target in bars.items():
+            gap=measure(target,start,(end-start).normalized(),(end-start).length)
+            bar_gaps.append((gap,frame,*state))
         l,r=[loc(s,P["02 Tie rod",s+" ball center"]) for s in ("LH","RH")]
         d=loc("RH",P["05 Drag link","RH relay ball center"])
         pit=loc("Pitman",P["05 Drag link","pitman ball center"])
@@ -161,11 +239,29 @@ def steering_validation():
             t=tree(n)
             h=hits(t,targets)
             if n in tieparts:
+                for state,target in bars.items():
+                    assert not t.overlap(target),(frame,n,state)
                 for state,arm in arms.items():
                     if t.overlap(arm):arm_hits.append([frame,n,*state])
             for part in h:
                 collisions.setdefault(n+" / "+part,[]).append(frame)
     bpy.context.scene.frame_set(71)
+    def summary(data):
+        gap,frame,heave,roll=min(data)
+        return dict(gap_mm=round(gap,3),frame=frame,heave_mm=heave,roll_deg=roll)
+    out['front_bar_to_tie'] = dict(poses=len(bar_gaps),minimum=summary(bar_gaps),
+        ride=summary(g for g in bar_gaps if g[2:]==(0,0)),straight=summary(g for g in bar_gaps if g[1:]==(71,0,0)))
+    print(out['front_bar_to_tie'],flush=True)
+    assert len(bar_gaps)==1692 and min(bar_gaps)[0]>.01
+    out['tie_to_third_member_mm']={}
+    with (root/'validation/third_member_clearance_mm.csv').open('w',newline='') as fp:
+        writer=csv.writer(fp,lineterminator='\n')
+        writer.writerow(['frame','casting','flange','locker'])
+        writer.writerows([row[0]]+[round(v,3) for v in row[1:]] for row in gaps)
+    for j,name in enumerate(('casting','flange','locker'),1):
+        minimum,frame=min((row[j],row[0]) for row in gaps)
+        assert minimum>.01,(name,frame,minimum)
+        out['tie_to_third_member_mm'][name]=dict(minimum=round(minimum,3),frame=frame,center=round(gaps[70][j],3))
     out['steer_contacts']={pair:dict(count=len(fi),first=min(fi),last=max(fi)) for pair,fi in collisions.items()}
     out['tie_arm_combined_tests']=dict(poses=len(poses)*len(arms)//2,contacts=arm_hits)
     assert not arm_hits,arm_hits[:3]
@@ -356,12 +452,9 @@ for which,diam in [("Front",28),("Rear",25)]:
                 for item in hardware:
                     h+=["link vs "+n for n in hits(item,lower)]
         if h:out["lever_contacts"][which+" "+row["heave"]+" "+row["roll"]]=sorted(set(h))
-out["scope"]="Steering checked at 141 ride-height poses. Pinion, locker cover and front stabilizer contacts deferred. Tie rod versus both radius arm bodies in 12 approximate suspension states per frame. Front gap uses a 110 mm diameter envelope projected from the pinion. Bar tubes versus axle hardware, frame members, moving damper cans and shields, and rear lower links. Selected link and tip parts versus moving shock bodies and rear lower link tubes and welds. Independent poses only. No tires, springs in motion or full hardware sweep."
+out["scope"]="Steering checked at 141 ride-height poses. Third member trial at 272 mm front and 257 mm rear projection. Front stabilizer arms checked against tie rod meshes in the same 12 states per frame. Tie rod versus both radius arm bodies in 12 approximate suspension states per frame. Front gap uses a 110 mm diameter envelope projected from the pinion. Bar tubes versus axle hardware, frame members, moving damper cans and shields, and rear lower links. Selected link and tip parts versus moving shock bodies and rear lower link tubes and welds. Independent poses only. No tires, springs in motion or full hardware sweep."
 (root/"validation/screen.json").write_bytes((json.dumps(out,indent=2)+"\n").encode())
-for pair in out["steer_contacts"]:
-    part,obstacle=pair.split(' / ')
-    assert part=="02 Tie rod cross tube" and obstacle in {
-        "F Propeller flange","F Cast pinion snout","F seal lip","F Pinion seal",
-        "Front stabilizer 28mm bar","F cover bolt washer.002","F cover bolt.002","F drive cap"},pair
+assert not out["steer_contacts"],out["steer_contacts"]
 assert min(out["front_pinion_gap_mm"].values())>0 and min(out["front_arm_gap_mm"].values())>0
 assert not out["lever_contacts"]
+

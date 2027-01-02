@@ -1,4 +1,4 @@
-"""J80 digital chassis Complete 07. Blender 4.5. Dimensions in mm, exported in metres."""
+"""J80 digital chassis Complete 13. Blender 4.5. Dimensions in mm, exported in metres."""
 import bpy,bmesh,math,csv,json,sys
 from pathlib import Path
 from mathutils import Vector as V
@@ -267,7 +267,7 @@ def fast(n,p,a,r,h):
  rod(n+' bolt',p-a*h,p+a*(h+12),r,bolt)
  hexhead(n+' head',p-a*h,-a,r*1.6)
  hexhead(n+' nut',p+a*h,a,r*1.6)
-# Complete 07. All pickup locations below are in design-pose world mm.
+# Complete 13. All pickup locations below are in design-pose world mm.
 with (P.parents[1]/'data/current_design_points_mm.csv').open(encoding='utf-8-sig') as fp:
  design={(a,k):V(tuple(map(float,r[:3]))) for a,k,*r in list(csv.reader(fp))[1:]}
 
@@ -355,6 +355,7 @@ def ball_hanger(q,c,s):
  turn('ball hanger link',q,-Z,[(12.2,6.8),(16,10),(22,9),(length-9,9),(length-3,12),(length+.6,14)],steel)
  barclamp(c,14,34,Z,68)
 
+front_exit_slope=.11
 def axle_blade(p,s):
  # A forged, transverse eye fits between the 34 mm clevis ears.
  ring('eye sleeve',p,X,6.96,8.7,34,bush)
@@ -364,7 +365,7 @@ def axle_blade(p,s):
   ring('eye spacer',p+X*j*14.5,X,8.7,12,5,light)
  fast('clevis pin',p,X*s,6.8,21)
  outline=[(17.5*cos(i*pi/32),-17.5*sin(i*pi/32)) for i in range(33)]
- t=V((0,1,-.19)).normalized()
+ t=V((0,1,front_exit_slope)).normalized()
  normal=X.cross(t)
  plate('forged tip',p,normal,t,outline+[(-16,21),(-14,32),(14,32),(16,21)],20,enamel,[(p,X,24,50)],1.1)
  # Blend from a rounded rectangular forging to the round section.
@@ -390,7 +391,10 @@ def front_bar():
    u=min(1,t*1.48)
    v=start.lerp(stop,u*u*(3-2*u))
    v.y=start.y+(stop.y-start.y)*t
-   v.z-=.19*(stop.y-start.y)*t*(1-t)**2
+   # Keep the axle end above the moving tie rod, then turn down toward
+   # the fixed saddle. Match the forged neck and flatten at the elbow.
+   w=max(0,(t-.21)/.79)
+   v.z=start.z+front_exit_slope*(v.y-start.y)*(1-t)**2+(stop.z-start.z)*w*w*(3-2*w)
    pts.append(v)
   for j in range(1,25):
    t=j*pi/48
@@ -475,6 +479,9 @@ bend('25mm bar',rpath,12.5,enamel)
 bpy.context.view_layer.update()
 exec(compile((P/'steering.py').read_text(encoding='utf-8-sig'),str(P/'steering.py'),'exec'))
 bpy.context.view_layer.update()
+exec(compile((P/'differential.py').read_text(encoding='utf-8-sig'),str(P/'differential.py'),'exec'))
+bpy.context.view_layer.update()
+exec(compile((P/'gearbox.py').read_text(encoding='utf-8-sig'),str(P/'gearbox.py'),'exec'))
 # Check overlaps involving the new bars and straight tie rod against the rest.
 ts={o:tree(o) for o in scene.objects if o.type=='MESH' and not o.hide_render}
 hits={}
@@ -491,7 +498,13 @@ d=ctr('F Pinion nut')-ctr('F Pinion seal');print('front pinion nose up',math.deg
 if '--quick' not in sys.argv:
  steering_views()
 scene.render.filepath='//Steering.png'
-bpy.ops.wm.save_as_mainfile(filepath=str(O/'J80_Chassis_Complete_07.blend'),compress=True)
+exec(compile((P/'driveline.py').read_text(encoding='utf-8-sig'),str(P/'driveline.py'),'exec'))
+exec(compile((P/'case13.py').read_text(encoding='utf-8-sig'),str(P/'case13.py'),'exec'))
+bpy.ops.wm.save_as_mainfile(filepath=str(O/'J80_Chassis_Complete_13.blend'),compress=True)
+
+
+
+
 
 
 

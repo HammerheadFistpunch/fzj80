@@ -1,4 +1,4 @@
-"""Complete 07 steering stage. Run from final.py after suspension installation.
+"""Complete 09 steering stage. Run from final.py after suspension installation.
 All design points in mm. Rig transforms are relative to installed neutral.
 """
 from mathutils import Quaternion
@@ -261,7 +261,7 @@ for f,row in enumerate(poses,1):
   o.location=t.translation;o.rotation_quaternion=t.to_quaternion()
   for field in ('location','rotation_quaternion'):o.keyframe_insert(data_path=field,frame=f)
 scene.frame_set(71)
-scene['Steering 07']='Scrub 1-141. Neutral 71. Rigid steering closure at ride height. Pinion, front stabilizer and locker cover contacts retained.'
+scene['Steering 07']='Scrub 1-141. Neutral 71. Rigid steering closure at ride height. Check provisional third-member dimensions.'
 def steering_views():
  cam=view('Steering',(-1.43,-2.88,-.94),(0,-1.743,.12),2.05,1800,1060)
  viewport((0,-1.743,.12),1.32,cam)
